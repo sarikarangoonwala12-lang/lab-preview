@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400..800&amp;family=Bricolage+Grotesque:opsz,wght@12..96,200..800&amp;family=Caveat:wght@500;600&amp;family=Cormorant+Garamond:ital,wght@0,400..700;1,400..700&family=DM+Serif+Display&amp;family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400&amp;family=Geist:wght@400..700&amp;family=JetBrains+Mono:wght@400..800&amp;family=Newsreader:opsz,wght@6..72,400..600&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600&amp;family=Schibsted+Grotesk:wght@400..800&amp;family=Space+Grotesk:wght@400..700&amp;family=Unbounded:wght@200..900&amp;family=Young+Serif&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400..800&amp;family=Bricolage+Grotesque:opsz,wght@12..96,200..800&amp;family=Caveat:wght@500;600&amp;family=Cormorant+Garamond:ital,wght@0,400..700;1,400..700&family=DM+Serif+Display&amp;family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400&amp;family=Geist:wght@400..700&amp;family=Instrument+Sans:wght@400..700&amp;family=JetBrains+Mono:wght@400..800&amp;family=Montserrat:wght@400..700&amp;family=Newsreader:opsz,wght@6..72,400..600&amp;family=Playfair+Display:wght@400..700&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600&amp;family=Schibsted+Grotesk:wght@400..800&amp;family=Space+Grotesk:wght@400..700&amp;family=Unbounded:wght@200..900&amp;family=Young+Serif&amp;display=swap" rel="stylesheet">
 <style>
     :root {
       --bg-cream: #FAF6EE;
@@ -237,9 +237,18 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
 .pal-hex::selection{background:transparent;color:inherit}
 .pal-seg.is-sel .pal-hex{display:block}
 .pal-seg.is-sel .pal-hex:focus{border-bottom-color:currentColor;opacity:1}
+.pal-lock{position:absolute;top:6px;right:6px;width:20px;height:20px;padding:0;border:0;background:transparent;color:inherit;opacity:0.55;cursor:pointer;display:grid;place-items:center;border-radius:6px;transition:opacity .18s ease,background .18s ease;z-index:2}
+.pal-lock:hover{opacity:1;background:rgba(127,127,127,0.22)}
+.pal-lock:focus-visible{outline:none;opacity:1;box-shadow:0 0 0 1.5px currentColor}
+.pal-lock svg{width:12px;height:12px;display:block}
+.pal-lock .pal-lock-shut{display:none}
+.pal-seg.is-locked .pal-lock{opacity:1;background:rgba(127,127,127,0.24)}
+.pal-seg.is-locked .pal-lock-open{display:none}
+.pal-seg.is-locked .pal-lock-shut{display:block}
+.pal-seg.is-locked::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0.16;background:repeating-linear-gradient(45deg,transparent 0 7px,currentColor 7px 8px)}
 .pal-cell--font{background:var(--bg-warm-card);color:var(--text-main);box-shadow:inset 0 0 0 1px var(--border-warm);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1;white-space:nowrap;overflow:hidden;transition:box-shadow .18s ease;width:var(--pal-fontw)}
 .pal-cell--font .pal-aa{font-size:1.5rem;font-weight:500;letter-spacing:-0.01em}
-.pal-cell--font .pal-fn{font-size:0.58rem;font-weight:600;opacity:0.6;letter-spacing:0.01em;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.pal-cell--font .pal-fn{font-size:0.53rem;padding:0 4px;font-weight:600;opacity:0.6;letter-spacing:0.01em;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .pal-cell--font:hover{box-shadow:inset 0 0 0 1px var(--text-subtle)}
 .pal-cell--reset{background:var(--bg-warm-card);color:var(--text-muted);box-shadow:inset 0 0 0 1px var(--border-warm);cursor:pointer;display:grid;place-items:center;width:56px;height:56px;flex:0 0 auto;transition:box-shadow .18s ease}
 .pal-cell--reset:hover{color:var(--text-main);box-shadow:inset 0 0 0 1px var(--text-subtle)}
@@ -251,12 +260,32 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
 .pal-go:hover{opacity:.62}
 .pal-go:focus-visible{outline:none;box-shadow:0 0 0 2px var(--bg-warm-card),0 0 0 4px var(--text-subtle)}
 .pal-go svg{width:19px;height:19px;display:block;flex:0 0 auto;transition:transform .6s cubic-bezier(.22,1,.36,1)}
-.pal-meta{grid-column:1;grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) var(--pal-fontw) var(--pal-resetw);column-gap:var(--pal-seam);padding:0 var(--pal-pad);align-items:center}
+.pal-meta{grid-column:1;grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) calc(var(--pal-fontw) + var(--pal-resetw) + var(--pal-seam));column-gap:var(--pal-seam);padding:0 var(--pal-pad);align-items:end}
+.pal-col{display:flex;flex-direction:column;gap:3px;min-width:0}
+.pal-share{font-size:0.52rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1}
+.pal-share b{font-weight:700;color:var(--text-main);letter-spacing:0.04em}
+.pal-copyall{border:0;background:none;padding:0;justify-self:end;font-family:var(--font-sans);font-size:0.52rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);cursor:pointer;line-height:1.1;white-space:nowrap;transition:color .18s ease}
+.pal-copyall:hover{color:var(--text-main)}
+.pal-copyall.copied{color:var(--text-main);font-weight:700}
 .pal-code{border:0;background:none;padding:0;text-align:left;font-family:var(--font-sans);font-size:0.62rem;letter-spacing:0.05em;color:var(--text-muted);cursor:pointer;font-variant-numeric:tabular-nums;transition:opacity .2s ease}
 .pal-code:hover{color:var(--text-main)}
 .pal-code.copied{color:var(--text-main);font-weight:600}
 .pal-cap{grid-column:1;grid-row:3;font-size:0.62rem;color:var(--text-subtle);padding:0 var(--pal-pad)}
-@media (max-width:640px){.pal-wrap{--pal-h:64px;--pal-tool:52px;--pal-r:14px;--pal-pad:10px;--pal-fontw:auto;--pal-resetw:46px;--pal-seam:5px}.pal-bar{flex-direction:column}.pal-ctrl{width:100%}.pal-cell--font{flex:1;width:auto;flex-direction:row;gap:0.5rem}.pal-cell--font .pal-aa{font-size:1.15rem}.pal-cell--reset{width:46px;height:46px;align-self:center}.pal-meta{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:9px}.pal-seg small{top:7px;left:7px;font-size:0.44rem;letter-spacing:0.02em}.pal-seg small .pal-role{display:none}}
+.pal-cand{grid-column:1/-1;grid-row:4;min-width:0;padding:0 var(--pal-pad)}
+.pal-cand-head{display:flex;align-items:baseline;justify-content:space-between;gap:0.7rem;margin:0 0 7px}
+.pal-cand-title{font-size:0.56rem;letter-spacing:0.09em;text-transform:uppercase;color:var(--text-muted);font-weight:700}
+.pal-cand-note{font-size:0.54rem;letter-spacing:0.02em;color:var(--text-subtle)}
+.pal-cand-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--pal-seam)}
+.pal-opt{display:flex;flex-direction:column;gap:6px;min-width:0;text-align:left;background:var(--bg-warm-card);border:0;border-radius:14px;padding:10px 10px 11px;cursor:pointer;box-shadow:inset 0 0 0 1px var(--border-warm);transition:box-shadow .18s ease}
+.pal-opt:hover{box-shadow:inset 0 0 0 1px var(--text-subtle)}
+.pal-opt:focus-visible{outline:none;box-shadow:inset 0 0 0 1px var(--text-subtle),0 0 0 2px var(--bg-warm-card),0 0 0 3px var(--text-subtle)}
+.pal-opt.on{box-shadow:inset 0 0 0 2px var(--text-main)}
+.pal-opt-n{font-size:0.54rem;font-weight:700;letter-spacing:0.1em;color:var(--text-muted);line-height:1}
+.pal-opt-sws{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;height:30px}
+.pal-opt-sws i{display:block;border-radius:5px}
+.pal-opt-font{font-size:1.02rem;line-height:1.06;color:var(--text-main);letter-spacing:-0.01em;overflow-wrap:break-word}
+.pal-opt-hex{font-family:var(--font-sans);font-size:0.48rem;letter-spacing:0.02em;color:var(--text-muted);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:640px){.pal-wrap{--pal-h:64px;--pal-tool:52px;--pal-r:14px;--pal-pad:10px;--pal-fontw:auto;--pal-resetw:46px;--pal-seam:5px}.pal-bar{flex-direction:column}.pal-ctrl{width:100%}.pal-cell--font{flex:1;width:auto;flex-direction:row;gap:0.5rem}.pal-cell--font .pal-aa{font-size:1.15rem}.pal-cell--reset{width:46px;height:46px;align-self:center}.pal-meta{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:9px}.pal-seg small{top:7px;left:7px;font-size:0.44rem;letter-spacing:0.02em}.pal-seg small .pal-role{display:none}.pal-copyall{grid-column:1/-1;justify-self:start;margin-top:6px}.pal-share{font-size:0.46rem}.pal-opt{padding:8px}.pal-opt-font{font-size:0.8rem}.pal-opt-hex{font-size:0.42rem;white-space:normal;line-height:1.35}.pal-opt-sws{height:24px}.pal-cand-note{display:none}}
 @media (prefers-reduced-motion:reduce){.pal-tool,.pal-go,.pal-go svg{transition-duration:.16s}}
 
 </style>
@@ -268,7 +297,7 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
 <p class="pv-intro">Ten cards, all live. Press the palette card's Recolour key and this whole page repaints; drag, click and type in the rest. Everything is plain HTML, CSS and JavaScript - no libraries, no backend.</p>
 <p class="pv-note">Preview build for review. Not linked from the portfolio and not part of the Lab section yet.</p>
 <div class="pv-grid">
-<article class="lab-card pk pk1" data-widget="pk"><div class="lab-head"><span class="lab-num">01</span><span class="lab-name">Palette</span><span class="lab-kind">palette</span></div><p class="lab-line">Three colours, one Recolour key, hex codes you can copy. Press it and this whole page repaints; Reset puts the colours and the font back.</p><div class="lab-body"><div class="pal-wrap"><div class="pal-slab"><div class="pal-bar"><div class="pal-sws"><div class="pal-cell pal-seg" data-color="bg" role="button" tabindex="0" aria-label="Select the page colour"><input class="pal-hex" data-hexkey="bg" type="text" spellcheck="false" autocomplete="off" maxlength="7" aria-label="Type a hex for the page colour"></div><div class="pal-cell pal-seg" data-color="surface" role="button" tabindex="0" aria-label="Select the surface colour"><input class="pal-hex" data-hexkey="surface" type="text" spellcheck="false" autocomplete="off" maxlength="7" aria-label="Type a hex for the surface colour"></div><div class="pal-cell pal-seg" data-color="accent" role="button" tabindex="0" aria-label="Select the accent colour"><input class="pal-hex" data-hexkey="accent" type="text" spellcheck="false" autocomplete="off" maxlength="7" aria-label="Type a hex for the accent colour"></div></div><div class="pal-ctrl"><button class="pal-cell pal-cell--font" data-cycle-font type="button" aria-label="Change the page font" style="font-family:'Fraunces',serif"><span class="pal-aa">Aa</span><span class="pal-fn" data-fn>Fraunces</span></button><button class="pal-cell pal-cell--reset" data-act="reset" type="button" aria-label="Reset to the colours and font the page ships with" title="Reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.64-6.36"/><polyline points="3 21 3 15 9 15"/><circle cx="12" cy="12" r="2.4"/></svg></button></div></div></div><div class="pal-tool"><button class="pal-go" data-act="refresh" type="button" aria-label="New colours" title="New colours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></button></div><div class="pal-meta"><button class="pal-code" data-code="bg" type="button" aria-label="Copy the bg hex"></button><button class="pal-code" data-code="surface" type="button" aria-label="Copy the surface hex"></button><button class="pal-code" data-code="accent" type="button" aria-label="Copy the accent hex"></button></div></div></div></article>
+<article class="lab-card pk pk1" data-widget="pk"><div class="lab-head"><span class="lab-num">01</span><span class="lab-name">Palette</span><span class="lab-kind">palette</span></div><p class="lab-line">Three colours, one Recolour key, hex codes you can copy. Press it and this whole page repaints; Reset puts the colours and the font back.</p><div class="lab-body"><div class="pal-wrap"><div class="pal-slab"><div class="pal-bar"><div class="pal-sws"><div class="pal-cell pal-seg" data-color="bg" role="button" tabindex="0" aria-label="Select the page colour"><button class="pal-lock" data-lock="bg" type="button" aria-pressed="false" aria-label="Lock the page colour" title="Lock this colour"><span class="pal-lock-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4.6" y="10.6" width="14.8" height="9.8" rx="2.6"/><path d="M8.2 10.6V7.7a3.9 3.9 0 0 1 7.4-1.8"/></svg></span><span class="pal-lock-shut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4.6" y="10.6" width="14.8" height="9.8" rx="2.6"/><path d="M8.2 10.6V7.6a3.8 3.8 0 0 1 7.6 0v3"/></svg></span></button><input class="pal-hex" data-hexkey="bg" type="text" spellcheck="false" autocomplete="off" maxlength="7" aria-label="Type a hex for the page colour"></div><div class="pal-cell pal-seg" data-color="surface" role="button" tabindex="0" aria-label="Select the block colour"><button class="pal-lock" data-lock="surface" type="button" aria-pressed="false" aria-label="Lock the block colour" title="Lock this colour"><span class="pal-lock-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4.6" y="10.6" width="14.8" height="9.8" rx="2.6"/><path d="M8.2 10.6V7.7a3.9 3.9 0 0 1 7.4-1.8"/></svg></span><span class="pal-lock-shut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4.6" y="10.6" width="14.8" height="9.8" rx="2.6"/><path d="M8.2 10.6V7.6a3.8 3.8 0 0 1 7.6 0v3"/></svg></span></button><input class="pal-hex" data-hexkey="surface" type="text" spellcheck="false" autocomplete="off" maxlength="7" aria-label="Type a hex for the block colour"></div><div class="pal-cell pal-seg" data-color="accent" role="button" tabindex="0" aria-label="Select the accent colour"><button class="pal-lock" data-lock="accent" type="button" aria-pressed="false" aria-label="Lock the accent colour" title="Lock this colour"><span class="pal-lock-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4.6" y="10.6" width="14.8" height="9.8" rx="2.6"/><path d="M8.2 10.6V7.7a3.9 3.9 0 0 1 7.4-1.8"/></svg></span><span class="pal-lock-shut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4.6" y="10.6" width="14.8" height="9.8" rx="2.6"/><path d="M8.2 10.6V7.6a3.8 3.8 0 0 1 7.6 0v3"/></svg></span></button><input class="pal-hex" data-hexkey="accent" type="text" spellcheck="false" autocomplete="off" maxlength="7" aria-label="Type a hex for the accent colour"></div></div><div class="pal-ctrl"><button class="pal-cell pal-cell--font" data-cycle-font type="button" aria-label="Change the page font" style="font-family:'Fraunces',serif"><span class="pal-aa">Aa</span><span class="pal-fn" data-fn>Fraunces</span></button><button class="pal-cell pal-cell--reset" data-act="reset" type="button" aria-label="Reset to the colours and font the page ships with" title="Reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.64-6.36"/><polyline points="3 21 3 15 9 15"/><circle cx="12" cy="12" r="2.4"/></svg></button></div></div></div><div class="pal-tool"><button class="pal-go" data-act="refresh" type="button" aria-label="New colours" title="New colours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></button></div><div class="pal-meta"><div class="pal-col"><span class="pal-share"><b>60%</b> page</span><button class="pal-code" data-code="bg" type="button" aria-label="Copy the page hex"></button></div><div class="pal-col"><span class="pal-share"><b>30%</b> block</span><button class="pal-code" data-code="surface" type="button" aria-label="Copy the block hex"></button></div><div class="pal-col"><span class="pal-share"><b>10%</b> accent</span><button class="pal-code" data-code="accent" type="button" aria-label="Copy the accent hex"></button></div><button class="pal-copyall" data-act="copyall" type="button" aria-label="Copy all three hex codes as text"><span data-copyall-label>Copy all three</span></button></div><div class="pal-cand" data-cand-row></div></div></div></article>
 <article class="lab-card" data-widget="mess"><div class="lab-head"><span class="lab-num">02</span><span class="lab-name">Mess slider</span><span class="lab-kind">data cleaning</span></div><p class="lab-line">Drag mess into a clean revenue table: missing months, duplicates, one wild outlier. Watch the mean lie and the median hold.</p><div class="lab-body"><canvas class="lab-canvas"></canvas><input class="lab-range" type="range" min="0" max="100" value="16" aria-label="Mess level"><div class="lab-verdict" data-note>Clean: mean and median agree.</div></div><div class="lab-foot"><span class="lab-read">mean <b data-mean>0</b></span><span class="lab-read">median <b data-med>0</b></span><span class="lab-read">rows <b data-n>0</b></span></div></article>
 <article class="lab-card" data-widget="pareto"><div class="lab-head"><span class="lab-num">03</span><span class="lab-name">Pareto explorer</span><span class="lab-kind">distribution</span></div><p class="lab-line">Twenty products, sorted. Move the target and see how few products carry it.</p><div class="lab-body"><canvas class="lab-canvas"></canvas><input class="lab-range" type="range" min="60" max="95" value="80" aria-label="Target share"><div class="lab-read" data-out></div></div></article>
 <article class="lab-card" data-widget="corr"><div class="lab-head"><span class="lab-num">04</span><span class="lab-name">Correlation dial</span><span class="lab-kind">statistics</span></div><p class="lab-line">Turn the dial from -1 to 1 and watch the cloud tighten into a line, with r and the fit redrawn live.</p><div class="lab-body"><canvas class="lab-canvas"></canvas><input class="lab-range" type="range" min="-100" max="100" value="68" aria-label="Correlation"><div class="lab-verdict" data-note></div></div><div class="lab-foot"><span class="lab-read">r = <b data-r>0.68</b></span></div></article>
@@ -341,9 +370,12 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
     'Bricolage Grotesque': "'Bricolage Grotesque', -apple-system, sans-serif",
     'Unbounded': "'Unbounded', -apple-system, sans-serif",
     'Young Serif': "'Young Serif', Georgia, serif",
-    'Cormorant Garamond': "'Cormorant Garamond', Georgia, serif"
+    'Cormorant Garamond': "'Cormorant Garamond', Georgia, serif",
+    'Playfair Display': "'Playfair Display', Georgia, serif",
+    'Instrument Sans': "'Instrument Sans', -apple-system, sans-serif",
+    'Montserrat': "'Montserrat', -apple-system, sans-serif"
   };
-  var SHORT = { 'Space Grotesk': 'Grotesk', 'Schibsted Grotesk': 'Schibsted', 'Big Shoulders Display': 'Big Shoulders', 'DM Serif Display': 'DM Serif', 'Plus Jakarta': 'Jakarta', 'Bricolage Grotesque': 'Bricolage', 'Young Serif': 'Young Serif', 'Cormorant Garamond': 'Cormorant' };
+  var SHORT = { 'Space Grotesk': 'Grotesk', 'Schibsted Grotesk': 'Schibsted', 'Big Shoulders Display': 'Big Shoulders', 'DM Serif Display': 'DM Serif', 'Plus Jakarta': 'Jakarta', 'Bricolage Grotesque': 'Bricolage', 'Young Serif': 'Young Serif', 'Cormorant Garamond': 'Cormorant', 'Playfair Display': 'Playfair', 'Instrument Sans': 'Instrument Sans', 'Montserrat': 'Montserrat' };
   /* Seven sets. Every hex is read off @uxui_shrut's own palette posts (the
      account behind the reel); nothing here is generated. Roles follow the
      account's 60 / 30 / 10 order: page, surface, accent. The font on each set
@@ -359,6 +391,16 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
     { name: 'Warm ivory, burnt orange, soft black', bg: '#E6D5BD', surface: '#D5360C', accent: '#101010', font: 'Young Serif' }
   ];
 
+  /* Three candidates for slot 6, all read off @uxui_shrut's printed chips
+     (reel sources in src/palette-notes.md). Each is shown on the page at
+     position 6 until one is picked; the winner then replaces COMBOS[5]. */
+  var CAND = [
+    { short: 'Deep purple, magenta, white', bg: '#35006F', surface: '#F000D8', accent: '#FFFFFF', font: 'Playfair Display' },
+    { short: 'Black, turquoise, ochre', bg: '#000000', surface: '#13C4C2', accent: '#D4A017', font: 'Instrument Sans' },
+    { short: 'Black, warm grey, pixel lime', bg: '#080808', surface: '#D6D2CB', accent: '#D9FF36', font: 'Montserrat' }
+  ];
+  var LOCK = { bg: false, surface: false, accent: false };
+
   var PRESETS = [
     { name: 'Current', hex: null },
     { name: 'Ink and ochre', hex: '#C28E3A' },
@@ -367,7 +409,7 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
     { name: 'Sea glass', hex: '#2F7F7A' },
     { name: 'Rose clay', hex: '#B96A6A' }
   ];
-  var STATE = { base: '#2E5339', mode: 'original', font: 'Fraunces', combo: 0, slot: null };
+  var STATE = { base: '#2E5339', mode: 'original', font: 'Fraunces', combo: 0, slot: null, cand: null };
   /* a hex typed into the selected swatch, kept per slot until the
      palette changes again; cleared by Recolour and Reset */
   var OVER = { bg: null, surface: null, accent: null };
@@ -405,7 +447,8 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
   }
   function currentPalette() {
     var p;
-    if (STATE.mode === 'original') p = { bg: ORIGINAL_VARS['--bg-cream'], surface: ORIGINAL_VARS['--accent-moss'], accent: ORIGINAL_VARS['--accent-gold'], spare: ORIGINAL_VARS['--accent-amber'] };
+    if (STATE.cand != null) { var q = CAND[STATE.cand]; p = { bg: q.bg, surface: q.surface, accent: q.accent, spare: q.accent }; }
+    else if (STATE.mode === 'original') p = { bg: ORIGINAL_VARS['--bg-cream'], surface: ORIGINAL_VARS['--accent-moss'], accent: ORIGINAL_VARS['--accent-gold'], spare: ORIGINAL_VARS['--accent-amber'] };
     else { var c = COMBOS[STATE.combo]; p = { bg: c.bg, surface: c.surface, accent: c.accent, spare: c.accent }; }
     ['bg', 'surface', 'accent'].forEach(function (k) { if (OVER[k]) p[k] = OVER[k]; });
     return p;
@@ -426,11 +469,15 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
       el.style.background = v;
       el.style.color = inkOn(v);
       el.setAttribute('data-copy', v.toUpperCase());
-      var isSel = STATE.slot === el.getAttribute('data-color');
+      var key = el.getAttribute('data-color');
+      var isSel = STATE.slot === key, isLock = !!LOCK[key];
       el.classList.toggle('is-sel', isSel);
-      el.style.boxShadow = isSel
-        ? 'inset 0 0 0 3px ' + inkOn(v) + ', inset 0 0 0 4px ' + (lum(v) > 0.5 ? 'rgba(0,0,0,.10)' : 'rgba(255,255,255,.14)')
-        : 'inset 0 0 0 1px ' + (lum(v) > 0.5 ? 'rgba(0,0,0,.09)' : 'rgba(255,255,255,.12)');
+      el.classList.toggle('is-locked', isLock);
+      el.style.boxShadow = isLock
+        ? 'inset 0 0 0 2px ' + inkOn(v) + (isSel ? ', inset 0 0 0 5px ' + (lum(v) > 0.5 ? 'rgba(0,0,0,.12)' : 'rgba(255,255,255,.16)') : '')
+        : isSel
+          ? 'inset 0 0 0 3px ' + inkOn(v) + ', inset 0 0 0 4px ' + (lum(v) > 0.5 ? 'rgba(0,0,0,.10)' : 'rgba(255,255,255,.14)')
+          : 'inset 0 0 0 1px ' + (lum(v) > 0.5 ? 'rgba(0,0,0,.09)' : 'rgba(255,255,255,.12)');
       var hx = el.querySelector('.pal-hex');
       if (hx && document.activeElement !== hx) hx.value = v.toUpperCase();
       var lab = el.querySelector('[data-label]');
@@ -446,9 +493,11 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
       el.setAttribute('data-copy', v.toUpperCase());
     });
     document.querySelectorAll('[data-cap]').forEach(function (el) {
-      el.textContent = STATE.mode === 'original'
-        ? 'The set the page ships with \u00b7 Fraunces'
-        : 'Set ' + (STATE.combo + 1) + ' of ' + COMBOS.length + ' \u00b7 ' + COMBOS[STATE.combo].name + ' \u00b7 ' + STATE.font;
+      el.textContent = STATE.cand != null
+        ? 'Set 6 \u00b7 option ' + (STATE.cand + 1) + ' of 3 \u00b7 ' + CAND[STATE.cand].short + ' \u00b7 ' + STATE.font
+        : STATE.mode === 'original'
+          ? 'The set the page ships with \u00b7 Fraunces'
+          : 'Set ' + (STATE.combo + 1) + ' of ' + COMBOS.length + ' \u00b7 ' + COMBOS[STATE.combo].name + ' \u00b7 ' + STATE.font;
     });
     document.querySelectorAll('[data-hexof]').forEach(function (inp) {
       if (document.activeElement === inp) return;
@@ -469,6 +518,21 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
       b.classList.toggle('on', on);
     });
     document.querySelectorAll('.pk-font').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-font') === STATE.font); });
+    document.querySelectorAll('[data-lock]').forEach(function (b) {
+      var k = b.getAttribute('data-lock'), on = !!LOCK[k];
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.setAttribute('title', on ? 'Locked: Recolour keeps this colour' : 'Lock this colour');
+    });
+    document.querySelectorAll('.pal-opt').forEach(function (b) {
+      var on = STATE.cand === +b.getAttribute('data-cand');
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-cand-note]').forEach(function (el) {
+      el.textContent = STATE.cand != null
+        ? 'showing option ' + (STATE.cand + 1) + ' on the page'
+        : 'tap one to see it on the page';
+    });
     document.querySelectorAll('[data-cycle-font]').forEach(function (b) {
       var fn = b.querySelector('[data-fn]');
       var nm = SHORT[STATE.font] || STATE.font;
@@ -528,7 +592,30 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
     morphRaf = requestAnimationFrame(tick);
   }
 
+  function buildCandidates() {
+    var box = document.querySelector('[data-cand-row]');
+    if (!box || box.getAttribute('data-built')) return;
+    box.setAttribute('data-built', '1');
+    var html = '<div class="pal-cand-head"><span class="pal-cand-title">Set 6 \u00b7 three options</span>'
+      + '<span class="pal-cand-note" data-cand-note>tap one to see it on the page</span></div>'
+      + '<div class="pal-cand-grid">';
+    CAND.forEach(function (c, i) {
+      var ring = function (h) { return 'inset 0 0 0 1px ' + (lum(h) > 0.55 ? 'rgba(0,0,0,.18)' : 'rgba(255,255,255,.20)'); };
+      html += '<button class="pal-opt" data-cand="' + i + '" type="button" aria-pressed="false">'
+        + '<span class="pal-opt-n">' + (i + 1) + '</span>'
+        + '<span class="pal-opt-sws">'
+        + '<i style="background:' + c.bg + ';box-shadow:' + ring(c.bg) + '"></i>'
+        + '<i style="background:' + c.surface + ';box-shadow:' + ring(c.surface) + '"></i>'
+        + '<i style="background:' + c.accent + ';box-shadow:' + ring(c.accent) + '"></i></span>'
+        + '<span class="pal-opt-font" style="font-family:' + FONTS[c.font] + '">' + c.font + '</span>'
+        + '<span class="pal-opt-hex">' + c.bg.toUpperCase() + ' \u00b7 ' + c.surface.toUpperCase() + ' \u00b7 ' + c.accent.toUpperCase() + '</span>'
+        + '</button>';
+    });
+    box.innerHTML = html + '</div>';
+  }
+
   function wirePickers() {
+    buildCandidates();
     document.querySelectorAll('.pks,[data-code]').forEach(function (b) {
       b.addEventListener('click', function () {
         var hex = b.getAttribute('data-copy') || b.textContent.trim();
@@ -572,7 +659,7 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
     });
     document.querySelectorAll('[data-cycle-font]').forEach(function (b) {
       b.addEventListener('click', function () {
-        var order = ['Fraunces', 'Newsreader', 'Space Grotesk', 'JetBrains Mono', 'Bricolage Grotesque', 'DM Serif Display', 'Unbounded', 'Young Serif'];
+        var order = ['Fraunces', 'Newsreader', 'Space Grotesk', 'JetBrains Mono', 'Bricolage Grotesque', 'DM Serif Display', 'Unbounded', 'Young Serif', 'Playfair Display', 'Instrument Sans', 'Montserrat'];
         var i = order.indexOf(STATE.font);
         STATE.font = order[(i + 1) % order.length];
         apply();
@@ -607,8 +694,13 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
     });
     document.querySelectorAll('[data-act="refresh"]').forEach(function (b) {
       b.addEventListener('click', function () {
-        var next = STATE.mode === 'original' ? 0 : (STATE.combo + 1) % COMBOS.length;
-        OVER.bg = OVER.surface = OVER.accent = null;
+        var cur = currentPalette(), keep = {};
+        ['bg', 'surface', 'accent'].forEach(function (k) { if (LOCK[k]) keep[k] = cur[k]; });
+        var next = STATE.cand != null ? 6 : (STATE.mode === 'original' ? 0 : (STATE.combo + 1) % COMBOS.length);
+        OVER.bg = keep.bg || null;
+        OVER.surface = keep.surface || null;
+        OVER.accent = keep.accent || null;
+        STATE.cand = null;
         STATE.mode = 'combo';
         STATE.combo = next;
         STATE.base = COMBOS[next].bg;
@@ -617,7 +709,13 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
       });
     });
     document.querySelectorAll('[data-act="reset"]').forEach(function (b) {
-      b.addEventListener('click', function () { OVER.bg = OVER.surface = OVER.accent = null; STATE.mode = 'original'; STATE.base = '#2E5339'; STATE.combo = 0; STATE.font = 'Fraunces'; apply(); });
+      b.addEventListener('click', function () {
+        OVER.bg = OVER.surface = OVER.accent = null;
+        LOCK.bg = LOCK.surface = LOCK.accent = false;
+        STATE.cand = null;
+        STATE.mode = 'original'; STATE.base = '#2E5339'; STATE.combo = 0; STATE.font = 'Fraunces';
+        apply();
+      });
     });
     document.querySelectorAll('[data-color]').forEach(function (el) {
       if (el.classList.contains('tile')) {
@@ -629,6 +727,44 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
     });
     document.querySelectorAll('[data-tok]:not([data-tok="base"])').forEach(function (inp) {
       inp.addEventListener('change', function () { setBase(inp.value); });
+    });
+    /* a lock keeps that swatch through Recolour; the ring, the solid lock and
+       the hatch make the locked state visible at a glance */
+    document.querySelectorAll('.pal-lock').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var k = b.getAttribute('data-lock');
+        LOCK[k] = !LOCK[k];
+        renderPickers();
+      });
+    });
+    /* one button, all three hexes, ready to paste */
+    document.querySelectorAll('[data-act="copyall"]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var p = currentPalette();
+        var txt = [p.bg, p.surface, p.accent].map(function (v) { return v.toUpperCase(); }).join(', ');
+        var lab = b.querySelector('[data-copyall-label]');
+        try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt); } catch (e) { }
+        b.classList.add('copied');
+        if (lab) { lab.textContent = 'Copied'; }
+        setTimeout(function () { b.classList.remove('copied'); if (lab) lab.textContent = 'Copy all three'; }, 1100);
+      });
+    });
+    document.querySelectorAll('[data-cand]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var i = +b.getAttribute('data-cand');
+        if (STATE.cand === i) {
+          STATE.cand = null; STATE.mode = 'combo'; STATE.combo = 5;
+          STATE.base = COMBOS[5].bg; STATE.font = COMBOS[5].font;
+        } else {
+          var c = CAND[i];
+          STATE.cand = i;
+          OVER.bg = OVER.surface = OVER.accent = null;
+          STATE.mode = 'combo'; STATE.combo = 5;
+          STATE.base = c.bg; STATE.font = c.font;
+        }
+        apply();
+      });
     });
   }
 
@@ -976,10 +1112,16 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
     }
     [fg, bg].forEach(function (el) { el.addEventListener('input', draw); });
     simBtn.addEventListener('click', function () { sim = !sim; simBtn.classList.toggle('on', sim); simBtn.textContent = sim ? 'Deuteranopia: on' : 'Deuteranopia: off'; draw(); });
-    redraws.push(function () { if (!fg.dataset.touched) { fg.value = vars().ink; bg.value = vars().bg; } draw(); });
-    fg.addEventListener('input', function () { fg.dataset.touched = '1'; });
-    bg.addEventListener('input', function () { bg.dataset.touched = '1'; });
-    fg.value = vars().ink; bg.value = vars().bg;
+    /* the two samples are the live palette's accent set on its own page, so
+       every palette change (Recolour, a set, a typed hex, Reset) re-reads
+       them and recomputes the ratio and the verdicts. His own pick in either
+       field holds until the palette changes again. */
+    redraws.push(function () {
+      fg.value = vars().gold;
+      bg.value = vars().bg;
+      draw();
+    });
+    fg.value = vars().gold; bg.value = vars().bg;
     draw();
   }
 
