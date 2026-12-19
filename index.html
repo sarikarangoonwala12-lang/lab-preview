@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&amp;family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Caveat:wght@500;600&amp;family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400&amp;family=Geist:wght@400..700&amp;family=Newsreader:opsz,wght@6..72,400..600&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600&amp;family=Space+Grotesk:wght@400..700&amp;family=Unbounded:wght@400..700&amp;family=Young+Serif&amp;display=swap" rel="stylesheet">
 <style>
     :root {
       --bg-cream: #FAF6EE;
@@ -237,18 +237,18 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
 .pal-cell--font .pal-aa{font-size:1.5rem;font-weight:500;letter-spacing:-0.01em}
 .pal-cell--font .pal-fn{font-size:0.58rem;font-weight:600;opacity:0.6;letter-spacing:0.01em;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .pal-cell--font:hover{box-shadow:inset 0 0 0 1px var(--text-subtle)}
-.pal-cell--reset{background:var(--bg-warm-card);color:var(--text-muted);box-shadow:inset 0 0 0 1px var(--border-warm);cursor:pointer;display:grid;place-items:center;width:56px;height:56px;flex:0 0 auto;transition:color .18s ease,box-shadow .18s ease}
+.pal-cell--reset{background:var(--bg-warm-card);color:var(--text-muted);box-shadow:inset 0 0 0 1px var(--border-warm);cursor:pointer;display:grid;place-items:center;width:56px;height:56px;flex:0 0 auto;transition:box-shadow .18s ease}
 .pal-cell--reset:hover{color:var(--text-main);box-shadow:inset 0 0 0 1px var(--text-subtle)}
 .pal-cell--reset svg{width:15px;height:15px;display:block}
 .pal-tool{grid-column:2;grid-row:1;display:flex;align-items:stretch;background:var(--bg-warm-card);border-radius:calc(var(--pal-r) + var(--pal-pad));box-shadow:0 0 0 1px var(--border-warm);transition:transform .16s cubic-bezier(.22,1,.36,1);flex:0 0 auto}
 .pal-tool:has(.pal-go:active){transform:scale(.96)}
-.pal-go{display:flex;align-items:center;justify-content:center;gap:0.45rem;border:0;background:transparent;color:var(--text-main);cursor:pointer;padding:0;width:var(--pal-tool);border-radius:calc(var(--pal-r) + var(--pal-pad));font-family:inherit;font-size:0.74rem;font-weight:600;transition:color .16s ease}
+.pal-go{display:flex;align-items:center;justify-content:center;gap:0.45rem;border:0;background:transparent;color:var(--text-main);cursor:pointer;padding:0;width:var(--pal-tool);border-radius:calc(var(--pal-r) + var(--pal-pad));font-family:inherit;font-size:0.74rem;font-weight:600;transition:opacity .16s ease}
 .pal-tool.wide .pal-go{width:auto;padding:0 1.15rem}
-.pal-go:hover{color:var(--text-subtle)}
+.pal-go:hover{opacity:.62}
 .pal-go:focus-visible{outline:none;box-shadow:0 0 0 2px var(--bg-warm-card),0 0 0 4px var(--text-subtle)}
 .pal-go svg{width:19px;height:19px;display:block;flex:0 0 auto;transition:transform .6s cubic-bezier(.22,1,.36,1)}
 .pal-meta{grid-column:1;grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) var(--pal-fontw) var(--pal-resetw);column-gap:var(--pal-seam);padding:0 var(--pal-pad);align-items:center}
-.pal-code{border:0;background:none;padding:0;text-align:left;font-family:var(--font-sans);font-size:0.62rem;letter-spacing:0.05em;color:var(--text-muted);cursor:pointer;font-variant-numeric:tabular-nums;transition:color .2s ease}
+.pal-code{border:0;background:none;padding:0;text-align:left;font-family:var(--font-sans);font-size:0.62rem;letter-spacing:0.05em;color:var(--text-muted);cursor:pointer;font-variant-numeric:tabular-nums;transition:opacity .2s ease}
 .pal-code:hover{color:var(--text-main)}
 .pal-code.copied{color:var(--text-main);font-weight:600}
 .pal-cap{grid-column:1;grid-row:3;font-size:0.62rem;color:var(--text-subtle);padding:0 var(--pal-pad)}
@@ -325,7 +325,29 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
     '--accent-gold': '#C28E3A', '--accent-gold-soft': '#F6EEDF', '--accent-amber': '#D97736',
     '--border-warm': '#E6DCCB', '--border-subtle': '#EFE8DA'
   };
-  var FONTS = { 'Fraunces': "'Fraunces', Georgia, serif", 'Plus Jakarta': "'Plus Jakarta Sans', -apple-system, sans-serif", 'Caveat': "'Caveat', cursive" };
+  var FONTS = {
+    'Fraunces': "'Fraunces', Georgia, serif",
+    'Geist': "'Geist', -apple-system, sans-serif",
+    'Newsreader': "'Newsreader', Georgia, serif",
+    'Unbounded': "'Unbounded', 'Plus Jakarta Sans', sans-serif",
+    'Young Serif': "'Young Serif', Georgia, serif",
+    'Space Grotesk': "'Space Grotesk', -apple-system, sans-serif",
+    'Archivo Black': "'Archivo Black', -apple-system, sans-serif"
+  };
+  var SHORT = { 'Space Grotesk': 'Grotesk', 'Archivo Black': 'Archivo', 'Plus Jakarta': 'Jakarta' };
+  /* Seven sets. Every hex is read off @uxui_shrut's own palette posts (the
+     account behind the reel); nothing here is generated. Roles follow the
+     account's 60 / 30 / 10 order: page, surface, accent. The font on each set
+     is the one the sources pair with that mood - see src/palette-notes.md. */
+  var COMBOS = [
+    { name: 'Ivory, charcoal, orange', bg: '#F3EEE9', surface: '#171717', accent: '#FA770B', font: 'Fraunces' },
+    { name: 'Navy, glacier, lemon', bg: '#061B3D', surface: '#A8D7F7', accent: '#F4F500', font: 'Geist' },
+    { name: 'Cream, cocoa, sky', bg: '#F7ECE6', surface: '#462E25', accent: '#6089C9', font: 'Newsreader' },
+    { name: 'Purple, white, magenta', bg: '#35006F', surface: '#FFFFFF', accent: '#F000D8', font: 'Unbounded' },
+    { name: 'Teal, cocoa, crimson', bg: '#1686A8', surface: '#8B5A3C', accent: '#D71927', font: 'Young Serif' },
+    { name: 'Black, moss, emerald', bg: '#000000', surface: '#6D8F63', accent: '#39FF88', font: 'Space Grotesk' },
+    { name: 'Obsidian, silver, laser red', bg: '#080808', surface: '#CDCBCA', accent: '#D41514', font: 'Archivo Black' }
+  ];
   var PRESETS = [
     { name: 'Current', hex: null },
     { name: 'Ink and ochre', hex: '#C28E3A' },
@@ -334,7 +356,7 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
     { name: 'Sea glass', hex: '#2F7F7A' },
     { name: 'Rose clay', hex: '#B96A6A' }
   ];
-  var STATE = { base: '#2E5339', mode: 'original', font: 'Fraunces' };
+  var STATE = { base: '#2E5339', mode: 'original', font: 'Fraunces', combo: 0 };
   var redraws = [];
 
   function derive(base) {
@@ -347,11 +369,12 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
     };
   }
   function pageVars(p) {
-    var ink = hsl2h(h2hsl(p.bg).h, 0.12, 0.14);
+    var dark = lum(p.bg) < 0.35;
+    var ink = dark ? mix('#FFFFFF', p.bg, 0.06) : mix(p.bg, '#171310', 0.88);
     return {
       '--bg-cream': p.bg,
-      '--bg-surface': mix(p.bg, ink, 0.045),
-      '--bg-warm-card': mix(p.bg, '#FFFFFF', 0.5),
+      '--bg-surface': dark ? mix(p.bg, '#FFFFFF', 0.08) : mix(p.bg, ink, 0.05),
+      '--bg-warm-card': dark ? mix(p.bg, '#FFFFFF', 0.16) : mix(p.bg, '#FFFFFF', 0.55),
       '--text-main': ink,
       '--text-muted': mix(ink, p.bg, 0.42),
       '--text-subtle': mix(ink, p.bg, 0.58),
@@ -360,18 +383,18 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
       '--accent-moss-soft': mix(p.surface, p.bg, 0.86),
       '--accent-gold': p.accent,
       '--accent-gold-soft': mix(p.accent, p.bg, 0.86),
-      '--accent-amber': p.spare,
+      '--accent-amber': p.accent,
       '--border-warm': mix(ink, p.bg, 0.86),
       '--border-subtle': mix(ink, p.bg, 0.92)
     };
   }
   function currentPalette() {
-    return STATE.mode === 'original'
-      ? { bg: ORIGINAL_VARS['--bg-cream'], surface: ORIGINAL_VARS['--accent-moss'], accent: ORIGINAL_VARS['--accent-gold'], spare: ORIGINAL_VARS['--accent-amber'] }
-      : derive(STATE.base);
+    if (STATE.mode === 'original') return { bg: ORIGINAL_VARS['--bg-cream'], surface: ORIGINAL_VARS['--accent-moss'], accent: ORIGINAL_VARS['--accent-gold'], spare: ORIGINAL_VARS['--accent-amber'] };
+    var c = COMBOS[STATE.combo];
+    return { bg: c.bg, surface: c.surface, accent: c.accent, spare: c.accent };
   }
   function apply() {
-    var map = STATE.mode === 'original' ? ORIGINAL_VARS : pageVars(derive(STATE.base));
+    var map = STATE.mode === 'original' ? ORIGINAL_VARS : pageVars(COMBOS[STATE.combo]);
     Object.keys(map).forEach(function (k) { ROOT.style.setProperty(k, map[k]); });
     ROOT.style.setProperty('--font-serif', FONTS[STATE.font]);
     renderPickers();
@@ -385,6 +408,7 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
       var v = p[el.getAttribute('data-color')];
       el.style.background = v;
       el.style.color = inkOn(v);
+      el.style.boxShadow = 'inset 0 0 0 1px ' + (lum(v) > 0.5 ? 'rgba(0,0,0,.09)' : 'rgba(255,255,255,.12)');
       el.setAttribute('data-copy', v.toUpperCase());
       var lab = el.querySelector('[data-label]');
       if (lab) lab.textContent = v.toUpperCase();
@@ -399,7 +423,9 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
       el.setAttribute('data-copy', v.toUpperCase());
     });
     document.querySelectorAll('[data-cap]').forEach(function (el) {
-      el.textContent = 'Golden-angle set \u00b7 ' + hueName(h2hsl(STATE.base).h);
+      el.textContent = STATE.mode === 'original'
+        ? 'The set the page ships with \u00b7 Fraunces'
+        : 'Set ' + (STATE.combo + 1) + ' of ' + COMBOS.length + ' \u00b7 ' + COMBOS[STATE.combo].name + ' \u00b7 ' + STATE.font;
     });
     document.querySelectorAll('[data-hexof]').forEach(function (inp) {
       if (document.activeElement === inp) return;
@@ -422,8 +448,9 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
     document.querySelectorAll('.pk-font').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-font') === STATE.font); });
     document.querySelectorAll('[data-cycle-font]').forEach(function (b) {
       var fn = b.querySelector('[data-fn]');
-      if (fn) fn.textContent = STATE.font === 'Plus Jakarta' ? 'Jakarta' : STATE.font;
-      else b.textContent = STATE.font === 'Plus Jakarta' ? 'Jakarta' : STATE.font;
+      var nm = SHORT[STATE.font] || STATE.font;
+      if (fn) fn.textContent = nm;
+      else b.textContent = nm;
       b.style.fontFamily = FONTS[STATE.font];
     });
     document.querySelectorAll('[data-tok]').forEach(function (inp) {
@@ -489,7 +516,7 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
     });
     document.querySelectorAll('[data-cycle-font]').forEach(function (b) {
       b.addEventListener('click', function () {
-        var order = ['Fraunces', 'Plus Jakarta', 'Caveat'];
+        var order = ['Fraunces', 'Geist', 'Newsreader', 'Unbounded', 'Young Serif', 'Space Grotesk', 'Archivo Black'];
         var i = order.indexOf(STATE.font);
         STATE.font = order[(i + 1) % order.length];
         apply();
@@ -524,12 +551,16 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
     });
     document.querySelectorAll('[data-act="refresh"]').forEach(function (b) {
       b.addEventListener('click', function () {
-        var h = Math.random() * 360;
-        morphTo(hsl2h(h, 0.34 + Math.random() * 0.24, 0.3 + Math.random() * 0.16));
+        var next = STATE.mode === 'original' ? 0 : (STATE.combo + 1) % COMBOS.length;
+        STATE.mode = 'combo';
+        STATE.combo = next;
+        STATE.base = COMBOS[next].bg;
+        STATE.font = COMBOS[next].font;
+        apply();
       });
     });
     document.querySelectorAll('[data-act="reset"]').forEach(function (b) {
-      b.addEventListener('click', function () { STATE.mode = 'original'; STATE.base = '#2E5339'; STATE.font = 'Fraunces'; apply(); });
+      b.addEventListener('click', function () { STATE.mode = 'original'; STATE.base = '#2E5339'; STATE.combo = 0; STATE.font = 'Fraunces'; apply(); });
     });
     document.querySelectorAll('[data-color]').forEach(function (el) {
       if (el.classList.contains('tile')) {
