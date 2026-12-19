@@ -171,6 +171,9 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
 .lab-num-in:focus{border-color:var(--accent-moss)}
 .lab-verdict{font-size:0.7rem;line-height:1.5;color:var(--text-muted);padding:0.4rem 0.55rem;border-radius:8px;background:var(--accent-moss-soft);color:var(--accent-moss);font-weight:600}
 .lab-verdict.warn{background:rgba(217,119,54,0.14);color:var(--accent-amber)}
+.lab-alt{font-size:0.64rem;letter-spacing:0.02em;color:var(--text-subtle)}
+.lab-alt b{color:var(--text-main);font-weight:600}
+.lab-alt em{font-style:normal;color:var(--accent-amber);font-weight:600}
 .lab-swstrip{display:flex;gap:0.3rem}
 .lab-swstrip div{flex:1;height:26px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,0.08)}
 .lab-cols{display:grid;grid-template-columns:1fr 1fr;gap:0.4rem}
@@ -292,7 +295,7 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
 <article class="lab-card" data-widget="monte"><div class="lab-head"><span class="lab-num">07</span><span class="lab-name">Monte Carlo</span><span class="lab-kind">simulation</span></div><p class="lab-line">Roll five random numbers and average them, hundreds of times. The flat start becomes a bell curve.</p><div class="lab-body"><canvas class="lab-canvas"></canvas><div class="lab-btns"><button class="lab-btn" data-roll="100" type="button">+100</button><button class="lab-btn" data-roll="1000" type="button">+1000</button><button class="lab-btn" data-clear type="button">Reset</button></div></div><div class="lab-foot"><span class="lab-read">n <b data-n>0</b></span><span class="lab-read">mean <b data-m>0</b></span><span class="lab-read">sd <b data-s>0</b></span></div></article>
 <article class="lab-card" data-widget="econ"><div class="lab-head"><span class="lab-num">08</span><span class="lab-name">Unit economics</span><span class="lab-kind">business</span></div><p class="lab-line">Three sliders, one honest answer: what a customer is worth, what they cost, and how long until you get it back.</p><div class="lab-body"><div class="lab-ctl"><span style="width:4.2rem">Price</span><input class="lab-range" type="range" min="199" max="2999" step="50" value="999" data-price aria-label="Monthly price"><b data-price-l></b></div><div class="lab-ctl"><span style="width:4.2rem">CAC</span><input class="lab-range" type="range" min="200" max="6000" step="50" value="1800" data-cac aria-label="Acquisition cost"><b data-cac-l></b></div><div class="lab-ctl"><span style="width:4.2rem">Churn</span><input class="lab-range" type="range" min="1" max="100" step="1" value="4" data-churn aria-label="Monthly churn"><b data-churn-l></b></div><div class="lab-verdict" data-verdict></div></div><div class="lab-foot"><span class="lab-read">LTV <b data-ltv>0</b></span><span class="lab-read">LTV/CAC <b data-ratio>0</b></span><span class="lab-read">payback <b data-pay>0</b></span></div></article>
 <article class="lab-card" data-widget="ab"><div class="lab-head"><span class="lab-num">09</span><span class="lab-name">A/B verdict</span><span class="lab-kind">inference</span></div><p class="lab-line">Type two variants and read a real two-proportion z-test: ship it, or keep running until the evidence arrives.</p><div class="lab-body"><div class="lab-cols"><div><div class="lab-mini">A visitors</div><input class="lab-num-in" data-av value="4000" aria-label="A visitors"></div><div><div class="lab-mini">A signups</div><input class="lab-num-in" data-ac value="180" aria-label="A signups"></div><div><div class="lab-mini">B visitors</div><input class="lab-num-in" data-bv value="4000" aria-label="B visitors"></div><div><div class="lab-mini">B signups</div><input class="lab-num-in" data-bc value="232" aria-label="B signups"></div></div><div class="lab-verdict" data-verdict></div></div><div class="lab-foot"><span class="lab-read">p <b data-p>0</b></span><span class="lab-read">lift <b data-lift>0</b></span></div></article>
-<article class="lab-card" data-widget="contrast"><div class="lab-head"><span class="lab-num">10</span><span class="lab-name">Contrast check</span><span class="lab-kind">accessibility</span></div><p class="lab-line">Pick two colours and get the real WCAG ratio, AA and AAA verdicts, and a colour-blind simulation of the palette.</p><div class="lab-body"><div class="lab-ctl"><span>Text</span><input type="color" data-fg value="#2C2621" aria-label="Text colour"><span>Background</span><input type="color" data-bg value="#FAF6EE" aria-label="Background colour"></div><div class="lab-verdict" data-sample style="padding:0.6rem 0.7rem;border-radius:9px">Data is only as clear as its contrast</div><div class="lab-swstrip" data-strip></div><div class="lab-btns"><button class="lab-btn" data-sim type="button">Deuteranopia: off</button></div></div><div class="lab-foot"><span class="lab-read">ratio <b data-ratio>0</b></span><span class="lab-chip" data-aa>AA</span><span class="lab-chip" data-aaa>AAA</span></div></article>
+<article class="lab-card" data-widget="contrast"><div class="lab-head"><span class="lab-num">10</span><span class="lab-name">Contrast check</span><span class="lab-kind">accessibility</span></div><p class="lab-line">Opens on the page's own text on its ground, with the accent on the same ground underneath. Pick any two colours for the real WCAG ratio, AA and AAA verdicts, and a colour-blind simulation of the palette.</p><div class="lab-body"><div class="lab-ctl"><span>Text</span><input type="color" data-fg value="#2C2621" aria-label="Text colour"><span>Background</span><input type="color" data-bg value="#FAF6EE" aria-label="Background colour"></div><div class="lab-verdict" data-sample style="padding:0.6rem 0.7rem;border-radius:9px">Data is only as clear as its contrast</div><div class="lab-alt" data-alt></div><div class="lab-swstrip" data-strip></div><div class="lab-btns"><button class="lab-btn" data-sim type="button">Deuteranopia: off</button></div></div><div class="lab-foot"><span class="lab-read">ratio <b data-ratio>0</b></span><span class="lab-chip" data-aa>AA</span><span class="lab-chip" data-aaa>AAA</span></div></article>
 </div>
 <p class="pv-foot">Palette card and nine instruments. Reset on the palette card returns the page to its original colours and font.</p>
 </main>
@@ -1010,7 +1013,7 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
   function initContrast(card) {
     var fg = card.querySelector('[data-fg]'), bg = card.querySelector('[data-bg]');
     var ratioEl = card.querySelector('[data-ratio]'), aaEl = card.querySelector('[data-aa]'), aaaEl = card.querySelector('[data-aaa]'), sample = card.querySelector('[data-sample]');
-    var strip = card.querySelector('[data-strip]'), simBtn = card.querySelector('[data-sim]');
+    var strip = card.querySelector('[data-strip]'), simBtn = card.querySelector('[data-sim]'), altEl = card.querySelector('[data-alt]');
     var sim = false;
     function simHex(hex) {
       var c = h2r(hex);
@@ -1027,6 +1030,14 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
       sample.style.background = b; sample.style.color = a;
       sample.textContent = 'Data is only as clear as its contrast';
       var v = vars();
+      /* the second line is the palette's own accent on the page ground: the
+         ratio that decides whether the 10% colour can be used as text here.
+         It is always the live palette, never his override. */
+      var ar = contrast(v.gold, v.bg);
+      if (altEl) {
+        altEl.innerHTML = 'Accent on page <b>' + ar.toFixed(2) + ':1</b> \u00b7 ' +
+          (ar >= 4.5 ? 'AA pass' : '<em>AA fail</em>');
+      }
       var cols = [v.moss, v.gold, v.amber, v.mossLight, v.bg];
       strip.innerHTML = '';
       cols.forEach(function (c0) {
@@ -1042,11 +1053,11 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
        them and recomputes the ratio and the verdicts. His own pick in either
        field holds until the palette changes again. */
     redraws.push(function () {
-      fg.value = vars().gold;
+      fg.value = vars().ink;
       bg.value = vars().bg;
       draw();
     });
-    fg.value = vars().gold; bg.value = vars().bg;
+    fg.value = vars().ink; bg.value = vars().bg;
     draw();
   }
 
