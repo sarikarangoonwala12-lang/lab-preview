@@ -233,6 +233,10 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
 .pal-seg small i{font-style:normal}
 .pal-seg small .pal-role{opacity:0.85}
 .pal-seg.copied::after{content:'copied';position:absolute;right:10px;bottom:8px;font-size:0.48rem;letter-spacing:0.1em;text-transform:uppercase;opacity:0.8}
+.pal-hex{display:none;position:absolute;left:9px;right:9px;bottom:7px;width:calc(100% - 18px);background:transparent;border:0;border-bottom:1px solid currentColor;color:inherit;font-family:var(--font-sans);font-size:0.56rem;letter-spacing:0.06em;padding:0 0 2px;outline:none;font-variant-numeric:tabular-nums;opacity:0.92}
+.pal-hex::selection{background:transparent;color:inherit}
+.pal-seg.is-sel .pal-hex{display:block}
+.pal-seg.is-sel .pal-hex:focus{border-bottom-color:currentColor;opacity:1}
 .pal-cell--font{background:var(--bg-warm-card);color:var(--text-main);box-shadow:inset 0 0 0 1px var(--border-warm);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1;white-space:nowrap;overflow:hidden;transition:box-shadow .18s ease;width:var(--pal-fontw)}
 .pal-cell--font .pal-aa{font-size:1.5rem;font-weight:500;letter-spacing:-0.01em}
 .pal-cell--font .pal-fn{font-size:0.58rem;font-weight:600;opacity:0.6;letter-spacing:0.01em;max-width:100%;overflow:hidden;text-overflow:ellipsis}
@@ -264,7 +268,7 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
 <p class="pv-intro">Ten cards, all live. Press the palette card's Recolour key and this whole page repaints; drag, click and type in the rest. Everything is plain HTML, CSS and JavaScript - no libraries, no backend.</p>
 <p class="pv-note">Preview build for review. Not linked from the portfolio and not part of the Lab section yet.</p>
 <div class="pv-grid">
-<article class="lab-card pk pk1" data-widget="pk"><div class="lab-head"><span class="lab-num">01</span><span class="lab-name">Palette</span><span class="lab-kind">palette</span></div><p class="lab-line">Three colours, one Recolour key, hex codes you can copy. Press it and this whole page repaints; Reset puts the colours and the font back.</p><div class="lab-body"><div class="pal-wrap"><div class="pal-slab"><div class="pal-bar"><div class="pal-sws"><button class="pal-cell pal-seg" data-color="bg" type="button" aria-label="Copy the page hex"></button><button class="pal-cell pal-seg" data-color="surface" type="button" aria-label="Copy the surface hex"></button><button class="pal-cell pal-seg" data-color="accent" type="button" aria-label="Copy the accent hex"></button></div><div class="pal-ctrl"><button class="pal-cell pal-cell--font" data-cycle-font type="button" aria-label="Change the page font" style="font-family:'Fraunces',serif"><span class="pal-aa">Aa</span><span class="pal-fn" data-fn>Fraunces</span></button><button class="pal-cell pal-cell--reset" data-act="reset" type="button" aria-label="Reset to the colours and font the page ships with" title="Reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.64-6.36"/><polyline points="3 21 3 15 9 15"/><circle cx="12" cy="12" r="2.4"/></svg></button></div></div></div><div class="pal-tool"><button class="pal-go" data-act="refresh" type="button" aria-label="New colours" title="New colours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></button></div><div class="pal-meta"><button class="pal-code" data-code="bg" type="button" aria-label="Copy the bg hex"></button><button class="pal-code" data-code="surface" type="button" aria-label="Copy the surface hex"></button><button class="pal-code" data-code="accent" type="button" aria-label="Copy the accent hex"></button></div></div></div></article>
+<article class="lab-card pk pk1" data-widget="pk"><div class="lab-head"><span class="lab-num">01</span><span class="lab-name">Palette</span><span class="lab-kind">palette</span></div><p class="lab-line">Three colours, one Recolour key, hex codes you can copy. Press it and this whole page repaints; Reset puts the colours and the font back.</p><div class="lab-body"><div class="pal-wrap"><div class="pal-slab"><div class="pal-bar"><div class="pal-sws"><div class="pal-cell pal-seg" data-color="bg" role="button" tabindex="0" aria-label="Select the page colour"><input class="pal-hex" data-hexkey="bg" type="text" spellcheck="false" autocomplete="off" maxlength="7" aria-label="Type a hex for the page colour"></div><div class="pal-cell pal-seg" data-color="surface" role="button" tabindex="0" aria-label="Select the surface colour"><input class="pal-hex" data-hexkey="surface" type="text" spellcheck="false" autocomplete="off" maxlength="7" aria-label="Type a hex for the surface colour"></div><div class="pal-cell pal-seg" data-color="accent" role="button" tabindex="0" aria-label="Select the accent colour"><input class="pal-hex" data-hexkey="accent" type="text" spellcheck="false" autocomplete="off" maxlength="7" aria-label="Type a hex for the accent colour"></div></div><div class="pal-ctrl"><button class="pal-cell pal-cell--font" data-cycle-font type="button" aria-label="Change the page font" style="font-family:'Fraunces',serif"><span class="pal-aa">Aa</span><span class="pal-fn" data-fn>Fraunces</span></button><button class="pal-cell pal-cell--reset" data-act="reset" type="button" aria-label="Reset to the colours and font the page ships with" title="Reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.64-6.36"/><polyline points="3 21 3 15 9 15"/><circle cx="12" cy="12" r="2.4"/></svg></button></div></div></div><div class="pal-tool"><button class="pal-go" data-act="refresh" type="button" aria-label="New colours" title="New colours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></button></div><div class="pal-meta"><button class="pal-code" data-code="bg" type="button" aria-label="Copy the bg hex"></button><button class="pal-code" data-code="surface" type="button" aria-label="Copy the surface hex"></button><button class="pal-code" data-code="accent" type="button" aria-label="Copy the accent hex"></button></div></div></div></article>
 <article class="lab-card" data-widget="mess"><div class="lab-head"><span class="lab-num">02</span><span class="lab-name">Mess slider</span><span class="lab-kind">data cleaning</span></div><p class="lab-line">Drag mess into a clean revenue table: missing months, duplicates, one wild outlier. Watch the mean lie and the median hold.</p><div class="lab-body"><canvas class="lab-canvas"></canvas><input class="lab-range" type="range" min="0" max="100" value="16" aria-label="Mess level"><div class="lab-verdict" data-note>Clean: mean and median agree.</div></div><div class="lab-foot"><span class="lab-read">mean <b data-mean>0</b></span><span class="lab-read">median <b data-med>0</b></span><span class="lab-read">rows <b data-n>0</b></span></div></article>
 <article class="lab-card" data-widget="pareto"><div class="lab-head"><span class="lab-num">03</span><span class="lab-name">Pareto explorer</span><span class="lab-kind">distribution</span></div><p class="lab-line">Twenty products, sorted. Move the target and see how few products carry it.</p><div class="lab-body"><canvas class="lab-canvas"></canvas><input class="lab-range" type="range" min="60" max="95" value="80" aria-label="Target share"><div class="lab-read" data-out></div></div></article>
 <article class="lab-card" data-widget="corr"><div class="lab-head"><span class="lab-num">04</span><span class="lab-name">Correlation dial</span><span class="lab-kind">statistics</span></div><p class="lab-line">Turn the dial from -1 to 1 and watch the cloud tighten into a line, with r and the fit redrawn live.</p><div class="lab-body"><canvas class="lab-canvas"></canvas><input class="lab-range" type="range" min="-100" max="100" value="68" aria-label="Correlation"><div class="lab-verdict" data-note></div></div><div class="lab-foot"><span class="lab-read">r = <b data-r>0.68</b></span></div></article>
@@ -362,7 +366,11 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
     { name: 'Sea glass', hex: '#2F7F7A' },
     { name: 'Rose clay', hex: '#B96A6A' }
   ];
-  var STATE = { base: '#2E5339', mode: 'original', font: 'Fraunces', combo: 0 };
+  var STATE = { base: '#2E5339', mode: 'original', font: 'Fraunces', combo: 0, slot: null };
+  /* a hex typed into the selected swatch, kept per slot until the
+     palette changes again; cleared by Recolour and Reset */
+  var OVER = { bg: null, surface: null, accent: null };
+  function hasOver() { return !!(OVER.bg || OVER.surface || OVER.accent); }
   var redraws = [];
 
   function derive(base) {
@@ -395,12 +403,14 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
     };
   }
   function currentPalette() {
-    if (STATE.mode === 'original') return { bg: ORIGINAL_VARS['--bg-cream'], surface: ORIGINAL_VARS['--accent-moss'], accent: ORIGINAL_VARS['--accent-gold'], spare: ORIGINAL_VARS['--accent-amber'] };
-    var c = COMBOS[STATE.combo];
-    return { bg: c.bg, surface: c.surface, accent: c.accent, spare: c.accent };
+    var p;
+    if (STATE.mode === 'original') p = { bg: ORIGINAL_VARS['--bg-cream'], surface: ORIGINAL_VARS['--accent-moss'], accent: ORIGINAL_VARS['--accent-gold'], spare: ORIGINAL_VARS['--accent-amber'] };
+    else { var c = COMBOS[STATE.combo]; p = { bg: c.bg, surface: c.surface, accent: c.accent, spare: c.accent }; }
+    ['bg', 'surface', 'accent'].forEach(function (k) { if (OVER[k]) p[k] = OVER[k]; });
+    return p;
   }
   function apply() {
-    var map = STATE.mode === 'original' ? ORIGINAL_VARS : pageVars(COMBOS[STATE.combo]);
+    var map = (STATE.mode === 'original' && !hasOver()) ? ORIGINAL_VARS : pageVars(currentPalette());
     Object.keys(map).forEach(function (k) { ROOT.style.setProperty(k, map[k]); });
     ROOT.style.setProperty('--font-serif', FONTS[STATE.font]);
     renderPickers();
@@ -414,8 +424,14 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
       var v = p[el.getAttribute('data-color')];
       el.style.background = v;
       el.style.color = inkOn(v);
-      el.style.boxShadow = 'inset 0 0 0 1px ' + (lum(v) > 0.5 ? 'rgba(0,0,0,.09)' : 'rgba(255,255,255,.12)');
       el.setAttribute('data-copy', v.toUpperCase());
+      var isSel = STATE.slot === el.getAttribute('data-color');
+      el.classList.toggle('is-sel', isSel);
+      el.style.boxShadow = isSel
+        ? 'inset 0 0 0 3px ' + inkOn(v) + ', inset 0 0 0 4px ' + (lum(v) > 0.5 ? 'rgba(0,0,0,.10)' : 'rgba(255,255,255,.14)')
+        : 'inset 0 0 0 1px ' + (lum(v) > 0.5 ? 'rgba(0,0,0,.09)' : 'rgba(255,255,255,.12)');
+      var hx = el.querySelector('.pal-hex');
+      if (hx && document.activeElement !== hx) hx.value = v.toUpperCase();
       var lab = el.querySelector('[data-label]');
       if (lab) lab.textContent = v.toUpperCase();
     });
@@ -512,13 +528,46 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
   }
 
   function wirePickers() {
-    document.querySelectorAll('.pks,.pal-seg,[data-code]').forEach(function (b) {
+    document.querySelectorAll('.pks,[data-code]').forEach(function (b) {
       b.addEventListener('click', function () {
         var hex = b.getAttribute('data-copy') || b.textContent.trim();
         b.classList.add('copied');
         setTimeout(function () { b.classList.remove('copied'); }, 900);
         try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(hex); } catch (e) { }
       });
+    });
+    /* tapping a swatch selects it and hands it the hex field; only a full,
+       valid six-digit value repaints, so a half-typed one changes nothing */
+    function selectSeg(el) {
+      STATE.slot = el.getAttribute('data-color');
+      renderPickers();
+      var hx = el.querySelector('.pal-hex');
+      if (hx) { hx.focus(); hx.select(); }
+    }
+    document.querySelectorAll('.pal-seg').forEach(function (el) {
+      el.addEventListener('click', function (e) {
+        if (e.target && e.target.classList && e.target.classList.contains('pal-hex')) return;
+        selectSeg(el);
+      });
+      el.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectSeg(el); }
+      });
+    });
+    document.querySelectorAll('.pal-hex').forEach(function (inp) {
+      var key = inp.getAttribute('data-hexkey');
+      function read() {
+        var v = inp.value.replace(/[^0-9a-fA-F]/g, '').toUpperCase();
+        if (v.length !== 6) return;
+        OVER[key] = '#' + v;
+        apply();
+      }
+      inp.addEventListener('input', read);
+      inp.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { read(); inp.blur(); }
+        if (e.key === 'Escape') { inp.value = currentPalette()[key].toUpperCase(); inp.blur(); }
+      });
+      inp.addEventListener('blur', function () { inp.value = currentPalette()[key].toUpperCase(); });
+      inp.addEventListener('click', function (e) { e.stopPropagation(); });
     });
     document.querySelectorAll('[data-cycle-font]').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -558,6 +607,7 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
     document.querySelectorAll('[data-act="refresh"]').forEach(function (b) {
       b.addEventListener('click', function () {
         var next = STATE.mode === 'original' ? 0 : (STATE.combo + 1) % COMBOS.length;
+        OVER.bg = OVER.surface = OVER.accent = null;
         STATE.mode = 'combo';
         STATE.combo = next;
         STATE.base = COMBOS[next].bg;
@@ -566,7 +616,7 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
       });
     });
     document.querySelectorAll('[data-act="reset"]').forEach(function (b) {
-      b.addEventListener('click', function () { STATE.mode = 'original'; STATE.base = '#2E5339'; STATE.combo = 0; STATE.font = 'Fraunces'; apply(); });
+      b.addEventListener('click', function () { OVER.bg = OVER.surface = OVER.accent = null; STATE.mode = 'original'; STATE.base = '#2E5339'; STATE.combo = 0; STATE.font = 'Fraunces'; apply(); });
     });
     document.querySelectorAll('[data-color]').forEach(function (el) {
       if (el.classList.contains('tile')) {
