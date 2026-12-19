@@ -172,7 +172,7 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
 .lab-num-in:focus{border-color:var(--accent-moss)}
 .lab-verdict{font-size:0.7rem;line-height:1.5;color:var(--text-muted);padding:0.4rem 0.55rem;border-radius:8px;background:var(--accent-moss-soft);color:var(--accent-moss);font-weight:600}
 .lab-verdict.warn{background:rgba(217,119,54,0.14);color:var(--accent-amber)}
-.lab-cr-rows{display:grid;grid-template-columns:max-content max-content 3.9rem max-content max-content;justify-content:start;column-gap:0.42rem;row-gap:0.34rem;align-items:center;font-size:0.65rem;letter-spacing:0.02em;color:var(--text-subtle)}
+.lab-cr-rows{display:grid;grid-template-columns:max-content max-content 3.9rem max-content max-content;justify-content:space-between;column-gap:0.5rem;column-gap:0.42rem;row-gap:0.34rem;align-items:center;font-size:0.65rem;letter-spacing:0.02em;color:var(--text-subtle)}
 .lab-cr-row{display:contents}
 .lab-cr-lab{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lab-cr-dots{display:flex;justify-self:start}
@@ -181,6 +181,7 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
 .lab-cr-lab .lbl-short{display:none}
 @media (max-width:520px){
   .lab-cr-rows{grid-template-columns:max-content max-content 2.7rem max-content max-content;column-gap:0.26rem;row-gap:0.3rem;font-size:0.6rem}
+  .lab-cr-row .lab-chip:last-child{margin-right:0.2rem}
   .lab-cr-lab .lbl-long{display:none}
   .lab-cr-lab .lbl-short{display:inline}
   .lab-cr-row b{font-size:0.62rem}
@@ -192,6 +193,7 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
 .lab-cr-row .lab-chip{white-space:nowrap}
 .lab-cr-row b{font-size:0.68rem;font-weight:600;color:var(--text-main);font-variant-numeric:tabular-nums;text-align:right}
 .lab-cr-row .lab-chip{font-size:0.58rem;padding:0.14rem 0.34rem;border-radius:5px;justify-self:start}
+.lab-cr-row .lab-chip:last-child{margin-right:0.6rem}
 .lab-swstrip{display:flex;gap:0.3rem}
 .lab-swstrip div{flex:1;height:26px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,0.08)}
 .lab-cols{display:grid;grid-template-columns:1fr 1fr;gap:0.4rem}
