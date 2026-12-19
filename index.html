@@ -292,9 +292,9 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
 .pal-col{display:flex;flex-direction:column;gap:3px;min-width:0}
 .pal-share{font-size:0.52rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1}
 .pal-share b{font-weight:700;color:var(--text-main);letter-spacing:0.04em}
-.pal-copyall{border:0;background:none;padding:3px 8px;border-radius:7px;box-shadow:inset 0 0 0 1px var(--border-warm);margin-left:auto;flex:0 0 auto;font-family:var(--font-sans);font-size:0.52rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);cursor:pointer;line-height:1.1;white-space:nowrap;transition:color .18s ease}
-.pal-copyall:hover{color:var(--text-main);box-shadow:inset 0 0 0 1px var(--text-subtle)}
-.pal-copyall.copied{color:var(--text-main);font-weight:700;box-shadow:inset 0 0 0 1px var(--text-main)}
+.pal-copyall{border:0;padding:4px 10px;border-radius:7px;margin-left:auto;flex:0 0 auto;font-family:var(--font-sans);font-size:0.52rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;line-height:1.1;white-space:nowrap;transition:filter .18s ease,opacity .18s ease}
+.pal-copyall:hover{filter:brightness(0.94)}
+.pal-copyall.copied{font-weight:700;filter:brightness(0.9)}
 .pal-code{border:0;background:none;padding:0;text-align:left;font-family:var(--font-sans);font-size:0.62rem;letter-spacing:0.05em;color:var(--text-muted);cursor:pointer;font-variant-numeric:tabular-nums;transition:opacity .2s ease}
 .pal-code:hover{color:var(--text-main)}
 .pal-code.copied{color:var(--text-main);font-weight:600}
@@ -366,6 +366,9 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
   function mix(a, b, t) { var x = h2r(a), y = h2r(b); return r2h(x[0] + (y[0] - x[0]) * t, x[1] + (y[1] - x[1]) * t, x[2] + (y[2] - x[2]) * t); }
   function lum(hex) { var c = h2r(hex); var f = function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); }
   function inkOn(hex) { return lum(hex) > 0.45 ? '#241F19' : '#FBF8F1'; }
+  /* the label that reads best on a fill: the darker or the lighter of the two,
+     whichever actually measures higher, so a bright accent gets dark type */
+  function labelOn(hex) { return contrast('#241F19', hex) >= contrast('#FBF8F1', hex) ? '#241F19' : '#FBF8F1'; }
   function contrast(a, b) { var la = lum(a), lb = lum(b); return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05); }
   function vars() { var s = getComputedStyle(ROOT); var g = function (n) { return s.getPropertyValue(n).trim(); }; return { moss: g('--accent-moss'), gold: g('--accent-gold'), amber: g('--accent-amber'), ink: g('--text-main'), muted: g('--text-muted'), subtle: g('--text-subtle'), bg: g('--bg-cream'), card: g('--bg-warm-card'), surface: g('--bg-surface'), border: g('--border-warm'), soft: g('--accent-moss-soft'), mossLight: g('--accent-moss-light') }; }
 
@@ -497,6 +500,13 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
     document.querySelectorAll('[data-baseblock]').forEach(function (el) {
       el.style.background = STATE.base;
       el.style.color = inkOn(STATE.base);
+    });
+    /* Copy all 4 is filled with the set's accent, labelled in whichever of the
+       two inks reads best on it, so it looks the same on every set */
+    var accNow = getComputedStyle(ROOT).getPropertyValue('--accent-gold').trim();
+    document.querySelectorAll('[data-act="copyall"]').forEach(function (b) {
+      b.style.background = accNow;
+      b.style.color = labelOn(accNow);
     });
     document.querySelectorAll('[data-code]').forEach(function (el) {
       var k = el.getAttribute('data-code'), v = p[k] || '';
