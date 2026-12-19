@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400..800&amp;family=Bricolage+Grotesque:opsz,wght@12..96,200..800&amp;family=Caveat:wght@500;600&amp;family=Cormorant+Garamond:ital,wght@0,400..700;1,400..700&family=DM+Serif+Display&amp;family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400&amp;family=Geist:wght@400..700&amp;family=Instrument+Sans:wght@400..700&amp;family=JetBrains+Mono:wght@400..800&amp;family=Montserrat:wght@400..700&amp;family=Newsreader:opsz,wght@6..72,400..600&amp;family=Playfair+Display:wght@400..700&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600&amp;family=Schibsted+Grotesk:wght@400..800&amp;family=Space+Grotesk:wght@400..700&amp;family=Unbounded:wght@200..900&amp;family=Young+Serif&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400..800&amp;family=Bricolage+Grotesque:opsz,wght@12..96,200..800&amp;family=Caveat:wght@500;600&amp;family=Cormorant+Garamond:ital,wght@0,400..700;1,400..700&family=DM+Serif+Display&amp;family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400&amp;family=Geist:wght@400..700&amp;family=Instrument+Sans:wght@400..700&amp;family=JetBrains+Mono:wght@400..800&amp;family=Montserrat:wght@400..700&amp;family=Newsreader:opsz,wght@6..72,400..600&amp;family=Playfair+Display:wght@400..700&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600&amp;family=Schibsted+Grotesk:wght@400..800&amp;family=Source+Serif+4:opsz,wght@8..60,400..700&amp;family=Space+Grotesk:wght@400..700&amp;family=Unbounded:wght@200..900&amp;family=Young+Serif&amp;display=swap" rel="stylesheet">
 <style>
     :root {
       --bg-cream: #FAF6EE;
@@ -275,7 +275,7 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
 .pal-cand-head{display:flex;align-items:baseline;justify-content:space-between;gap:0.7rem;margin:0 0 7px}
 .pal-cand-title{font-size:0.56rem;letter-spacing:0.09em;text-transform:uppercase;color:var(--text-muted);font-weight:700}
 .pal-cand-note{font-size:0.54rem;letter-spacing:0.02em;color:var(--text-subtle)}
-.pal-cand-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--pal-seam)}
+.pal-cand-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--pal-seam)}
 .pal-opt{display:flex;flex-direction:column;gap:6px;min-width:0;text-align:left;background:var(--bg-warm-card);border:0;border-radius:14px;padding:10px 10px 11px;cursor:pointer;box-shadow:inset 0 0 0 1px var(--border-warm);transition:box-shadow .18s ease}
 .pal-opt:hover{box-shadow:inset 0 0 0 1px var(--text-subtle)}
 .pal-opt:focus-visible{outline:none;box-shadow:inset 0 0 0 1px var(--text-subtle),0 0 0 2px var(--bg-warm-card),0 0 0 3px var(--text-subtle)}
@@ -283,9 +283,9 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
 .pal-opt-n{font-size:0.54rem;font-weight:700;letter-spacing:0.1em;color:var(--text-muted);line-height:1}
 .pal-opt-sws{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;height:30px}
 .pal-opt-sws i{display:block;border-radius:5px}
-.pal-opt-font{font-size:1.02rem;line-height:1.06;color:var(--text-main);letter-spacing:-0.01em;overflow-wrap:break-word}
-.pal-opt-hex{font-family:var(--font-sans);font-size:0.48rem;letter-spacing:0.02em;color:var(--text-muted);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media (max-width:640px){.pal-wrap{--pal-h:64px;--pal-tool:52px;--pal-r:14px;--pal-pad:10px;--pal-fontw:auto;--pal-resetw:46px;--pal-seam:5px}.pal-bar{flex-direction:column}.pal-ctrl{width:100%}.pal-cell--font{flex:1;width:auto;flex-direction:row;gap:0.5rem}.pal-cell--font .pal-aa{font-size:1.15rem}.pal-cell--reset{width:46px;height:46px;align-self:center}.pal-meta{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:9px}.pal-seg small{top:7px;left:7px;font-size:0.44rem;letter-spacing:0.02em}.pal-seg small .pal-role{display:none}.pal-copyall{grid-column:1/-1;justify-self:start;margin-top:6px}.pal-share{font-size:0.46rem}.pal-opt{padding:8px}.pal-opt-font{font-size:0.8rem}.pal-opt-hex{font-size:0.42rem;white-space:normal;line-height:1.35}.pal-opt-sws{height:24px}.pal-cand-note{display:none}}
+.pal-opt-font{font-size:0.94rem;line-height:1.08;color:var(--text-main);letter-spacing:-0.01em;overflow-wrap:break-word}
+.pal-opt-hex{font-family:var(--font-sans);font-size:0.48rem;letter-spacing:0.02em;color:var(--text-muted);font-variant-numeric:tabular-nums;white-space:normal;line-height:1.4;overflow-wrap:normal}
+@media (max-width:640px){.pal-wrap{--pal-h:64px;--pal-tool:52px;--pal-r:14px;--pal-pad:10px;--pal-fontw:auto;--pal-resetw:46px;--pal-seam:5px}.pal-bar{flex-direction:column}.pal-ctrl{width:100%}.pal-cell--font{flex:1;width:auto;flex-direction:row;gap:0.5rem}.pal-cell--font .pal-aa{font-size:1.15rem}.pal-cell--reset{width:46px;height:46px;align-self:center}.pal-meta{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:9px}.pal-seg small{top:7px;left:7px;font-size:0.44rem;letter-spacing:0.02em}.pal-seg small .pal-role{display:none}.pal-copyall{grid-column:1/-1;justify-self:start;margin-top:6px}.pal-share{font-size:0.46rem}.pal-opt{padding:8px}.pal-opt-font{font-size:0.8rem}.pal-opt-hex{font-size:0.42rem;white-space:normal;line-height:1.35}.pal-opt-sws{height:24px}.pal-cand-note{display:none}.pal-cand-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.pal-tool,.pal-go,.pal-go svg{transition-duration:.16s}}
 
 </style>
@@ -373,9 +373,10 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
     'Cormorant Garamond': "'Cormorant Garamond', Georgia, serif",
     'Playfair Display': "'Playfair Display', Georgia, serif",
     'Instrument Sans': "'Instrument Sans', -apple-system, sans-serif",
-    'Montserrat': "'Montserrat', -apple-system, sans-serif"
+    'Montserrat': "'Montserrat', -apple-system, sans-serif",
+    'Source Serif 4': "'Source Serif 4', Georgia, serif"
   };
-  var SHORT = { 'Space Grotesk': 'Grotesk', 'Schibsted Grotesk': 'Schibsted', 'Big Shoulders Display': 'Big Shoulders', 'DM Serif Display': 'DM Serif', 'Plus Jakarta': 'Jakarta', 'Bricolage Grotesque': 'Bricolage', 'Young Serif': 'Young Serif', 'Cormorant Garamond': 'Cormorant', 'Playfair Display': 'Playfair', 'Instrument Sans': 'Instrument Sans', 'Montserrat': 'Montserrat' };
+  var SHORT = { 'Space Grotesk': 'Grotesk', 'Schibsted Grotesk': 'Schibsted', 'Big Shoulders Display': 'Big Shoulders', 'DM Serif Display': 'DM Serif', 'Plus Jakarta': 'Jakarta', 'Bricolage Grotesque': 'Bricolage', 'Young Serif': 'Young Serif', 'Cormorant Garamond': 'Cormorant', 'Playfair Display': 'Playfair', 'Instrument Sans': 'Instrument Sans', 'Montserrat': 'Montserrat', 'Source Serif 4': 'Source Serif' };
   /* Seven sets. Every hex is read off @uxui_shrut's own palette posts (the
      account behind the reel); nothing here is generated. Roles follow the
      account's 60 / 30 / 10 order: page, surface, accent. The font on each set
@@ -397,7 +398,8 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
   var CAND = [
     { short: 'Deep purple, magenta, white', bg: '#35006F', surface: '#F000D8', accent: '#FFFFFF', font: 'Playfair Display' },
     { short: 'Black, turquoise, ochre', bg: '#000000', surface: '#13C4C2', accent: '#D4A017', font: 'Instrument Sans' },
-    { short: 'Black, warm grey, pixel lime', bg: '#080808', surface: '#D6D2CB', accent: '#D9FF36', font: 'Montserrat' }
+    { short: 'Black, warm grey, pixel lime', bg: '#080808', surface: '#D6D2CB', accent: '#D9FF36', font: 'Montserrat' },
+    { short: 'Navy cobalt, midnight black, pure white', bg: '#173FAD', surface: '#050505', accent: '#FFFFFF', font: 'Source Serif 4' }
   ];
   var LOCK = { bg: false, surface: false, accent: false };
 
@@ -494,7 +496,7 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
     });
     document.querySelectorAll('[data-cap]').forEach(function (el) {
       el.textContent = STATE.cand != null
-        ? 'Set 6 \u00b7 option ' + (STATE.cand + 1) + ' of 3 \u00b7 ' + CAND[STATE.cand].short + ' \u00b7 ' + STATE.font
+        ? 'Set 6 \u00b7 option ' + (STATE.cand + 1) + ' of ' + CAND.length + ' \u00b7 ' + CAND[STATE.cand].short + ' \u00b7 ' + STATE.font
         : STATE.mode === 'original'
           ? 'The set the page ships with \u00b7 Fraunces'
           : 'Set ' + (STATE.combo + 1) + ' of ' + COMBOS.length + ' \u00b7 ' + COMBOS[STATE.combo].name + ' \u00b7 ' + STATE.font;
@@ -596,7 +598,8 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
     var box = document.querySelector('[data-cand-row]');
     if (!box || box.getAttribute('data-built')) return;
     box.setAttribute('data-built', '1');
-    var html = '<div class="pal-cand-head"><span class="pal-cand-title">Set 6 \u00b7 three options</span>'
+    var word = ['', 'one', 'two', 'three', 'four', 'five'][CAND.length] || String(CAND.length);
+    var html = '<div class="pal-cand-head"><span class="pal-cand-title">Set 6 \u00b7 ' + word + ' options</span>'
       + '<span class="pal-cand-note" data-cand-note>tap one to see it on the page</span></div>'
       + '<div class="pal-cand-grid">';
     CAND.forEach(function (c, i) {
