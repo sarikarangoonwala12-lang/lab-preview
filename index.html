@@ -302,14 +302,284 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
 @media (max-width:640px){.pal-wrap{--pal-h:64px;--pal-tool:52px;--pal-r:14px;--pal-pad:10px;--pal-fontw:auto;--pal-resetw:46px;--pal-seam:5px}.pal-bar{flex-direction:column}.pal-ctrl{width:100%}.pal-cell--font{flex:1;width:auto;flex-direction:row;gap:0.5rem}.pal-cell--font .pal-aa{font-size:1.15rem}.pal-cell--reset{width:46px;height:46px;align-self:center}.pal-meta{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:9px}.pal-seg small{top:7px;left:7px;font-size:0.44rem;letter-spacing:0.02em}.pal-seg small .pal-role{display:none}.pal-copyall{margin-left:auto}.pal-share{font-size:0.46rem}}
 @media (prefers-reduced-motion:reduce){.pal-tool,.pal-go,.pal-go svg{transition-duration:.16s}}
 
+
+/* ==========================================================================
+   CARDS 11-30  (tab bar, then one block per card)
+   Everything reads the page's own variables, so the palette card repaints it.
+   ========================================================================== */
+
+/* ---------- tab bar ---------- */
+.pv-tabs{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:.25rem;margin:0 0 1.5rem;padding:.5rem .1rem;background:var(--bg-cream);border-bottom:1px solid var(--border-warm);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.pv-tabs::-webkit-scrollbar{display:none}
+.pv-tab{position:relative;flex:0 0 auto;border:1px solid transparent;background:transparent;color:var(--text-muted);font-family:var(--font-sans);font-size:.78rem;font-weight:600;letter-spacing:.01em;padding:.42rem .7rem;border-radius:9px;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;transition:color .2s ease,background .2s ease,border-color .2s ease}
+.pv-tab:hover{color:var(--text-main)}
+.pv-tab[aria-selected="true"]{background:var(--bg-surface);border-color:var(--border-warm);color:var(--text-main)}
+.pv-tab i{font-style:normal;font-size:.58rem;font-weight:700;letter-spacing:.06em;color:var(--text-subtle);background:var(--bg-warm-card);border:1px solid var(--border-subtle);border-radius:5px;padding:.1rem .28rem;font-variant-numeric:tabular-nums}
+.pv-tab[aria-selected="true"] i{color:var(--accent-moss);border-color:var(--border-warm)}
+.pv-tab:focus-visible{outline:2px solid var(--accent-moss-light);outline-offset:2px}
+.pv-panel[hidden]{display:none}
+.pv-flash{animation:xflash 1.4s ease}
+@keyframes xflash{0%,100%{box-shadow:0 8px 24px rgba(44,38,33,.04)}18%{box-shadow:0 0 0 2px var(--accent-gold),0 10px 28px rgba(44,38,33,.10)}}
+
+/* ---------- shared bits ---------- */
+.x-lbl{font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-subtle);font-weight:600}
+.x-row{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.x-row.between{justify-content:space-between}
+.x-cp{display:inline-flex;align-items:center;gap:.32rem;border:1px solid var(--border-warm);background:var(--bg-warm-card);color:var(--text-muted);border-radius:8px;padding:.3rem .55rem;font-family:var(--font-sans);font-size:.62rem;font-weight:600;line-height:1;cursor:pointer;transition:all .18s ease;white-space:nowrap}
+.x-cp:hover{border-color:var(--accent-moss-light);color:var(--accent-moss)}
+.x-cp.ok{background:var(--accent-moss);border-color:var(--accent-moss);color:var(--bg-cream)}
+.x-cp svg{width:11px;height:11px;display:block}
+.x-code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.58rem;line-height:1.55;color:var(--text-muted);background:var(--bg-warm-card);border:1px solid var(--border-subtle);border-radius:8px;padding:.4rem .5rem;overflow:auto;white-space:pre-wrap;word-break:break-word;max-height:5.4rem}
+.x-num{font-variant-numeric:tabular-nums}
+.x-val{font-size:.68rem;font-weight:600;color:var(--text-main);font-variant-numeric:tabular-nums;min-width:3.2rem;text-align:right}
+.x-range{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:3px;background:var(--border-warm);outline:none;margin:.2rem 0}
+.x-range::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--accent-moss);border:2px solid var(--bg-warm-card);box-shadow:0 1px 4px rgba(0,0,0,.18);cursor:pointer}
+.x-range::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--accent-moss);border:2px solid var(--bg-warm-card);cursor:pointer}
+.x-seg{display:flex;gap:.25rem;flex-wrap:wrap}
+.x-seg button{border:1px solid var(--border-warm);background:var(--bg-warm-card);color:var(--text-muted);font-family:var(--font-sans);font-size:.6rem;font-weight:600;padding:.26rem .45rem;border-radius:7px;cursor:pointer;line-height:1.15;transition:all .16s ease}
+.x-seg button:hover{border-color:var(--accent-moss-light);color:var(--accent-moss)}
+.x-seg button.on{background:var(--accent-moss);border-color:var(--accent-moss);color:var(--bg-cream)}
+
+/* ---------- 11 type scale ---------- */
+.ts-scale{display:flex;flex-direction:column}
+.ts-row{display:flex;align-items:baseline;gap:.55rem;padding:.16rem 0;border-bottom:1px dashed var(--border-subtle);min-width:0}
+.ts-row:last-child{border-bottom:0}
+.ts-name{flex:0 0 3.5rem;font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-subtle)}
+.ts-sample{flex:1;min-width:0;font-family:var(--font-serif);color:var(--text-main);line-height:1.06;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ts-px{font-size:.56rem;color:var(--text-subtle);font-variant-numeric:tabular-nums}
+
+/* ---------- 12 accent ramp ---------- */
+.rp-bar{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+.rp-sw{height:44px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.07);position:relative;cursor:pointer;transition:transform .16s ease}
+.rp-sw:hover{transform:translateY(-2px)}
+.rp-sw b{position:absolute;left:0;right:0;bottom:3px;text-align:center;font-size:.44rem;font-weight:700;letter-spacing:.02em;font-family:var(--font-sans)}
+.rp-foot{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;margin-top:2px}
+.rp-foot span{font-size:.44rem;text-align:center;color:var(--text-subtle);font-variant-numeric:tabular-nums}
+.rp-use{display:flex;height:7px;border-radius:4px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);margin-top:.1rem}
+.rp-use i{box-shadow:inset 0 0 0 1px rgba(0,0,0,.10)}
+.rp-use i:nth-child(1){flex:60}.rp-use i:nth-child(2){flex:30}.rp-use i:nth-child(3){flex:10}
+.rp-key{display:flex;justify-content:space-between;font-size:.5rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-subtle)}
+
+/* ---------- 13 shadow stack ---------- */
+.sh-stage{background:var(--bg-surface);border-radius:12px;padding:1.1rem;display:flex;align-items:center;justify-content:center;min-height:104px}
+.sh-card{width:78%;max-width:200px;background:var(--bg-warm-card);border-radius:12px;padding:.7rem .8rem;transition:box-shadow .18s ease}
+.sh-card b{display:block;font-family:var(--font-serif);font-size:.82rem;color:var(--text-main);letter-spacing:-.01em}
+.sh-card span{display:block;font-size:.56rem;color:var(--text-subtle);margin-top:.15rem}
+
+/* ---------- 14 radius ---------- */
+.rd-stage{background:var(--bg-cream);border-radius:12px;padding:.9rem;display:flex;align-items:center;justify-content:center;min-height:112px}
+.rd-outer{background:var(--accent-moss-soft);border:1px solid var(--border-warm);transition:border-radius .18s ease,padding .18s ease;display:flex;align-items:center;justify-content:center}
+.rd-inner{background:var(--bg-warm-card);border:1px solid var(--border-warm);width:74px;height:52px;display:flex;align-items:center;justify-content:center;font-size:.54rem;color:var(--text-subtle);letter-spacing:.06em;transition:border-radius .18s ease}
+
+/* ---------- 15 button lab ---------- */
+.bl-stage{background:var(--bg-cream);border-radius:12px;padding:1.1rem .9rem;display:flex;align-items:center;justify-content:center;min-height:86px}
+.bl-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.5em;border:0;cursor:pointer;font-family:var(--font-sans);font-weight:600;font-size:.82rem;line-height:1.25;padding:.62em 1.05em;border-radius:9px;color:var(--bg-cream);background:var(--accent-moss);background-image:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 62%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.18),0 1px 2px rgba(0,0,0,.16),0 4px 12px rgba(0,0,0,.06);transition:transform .16s cubic-bezier(.22,1,.36,1),box-shadow .16s ease,filter .16s ease;max-width:100%}
+.bl-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.bl-btn:active{transform:scale(.96);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.22),0 1px 1px rgba(0,0,0,.14)}
+.bl-btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
+.bl-btn svg{width:.95em;height:.95em;flex:0 0 auto}
+.bl-btn .bl-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bl-btn.is-loading .bl-txt{opacity:.75}
+.bl-spin{width:.9em;height:.9em;border-radius:50%;border:1.6px solid rgba(255,255,255,.35);border-top-color:currentColor;animation:blspin .7s linear infinite}
+@keyframes blspin{to{transform:rotate(360deg)}}
+.bl-in{width:100%;border:1px solid var(--border-warm);background:var(--bg-warm-card);color:var(--text-main);font-family:var(--font-sans);font-size:.72rem;padding:.36rem .5rem;border-radius:8px;outline:none}
+.bl-in:focus{border-color:var(--accent-moss-light)}
+
+/* ---------- 16 easing ---------- */
+.ez-wrap{display:grid;grid-template-columns:1fr;gap:.5rem}
+.ez-graph{position:relative;background:var(--bg-warm-card);border:1px solid var(--border-subtle);border-radius:10px;padding:.35rem}
+.ez-graph svg{display:block;width:100%;max-width:264px;margin:0 auto;height:auto;touch-action:none;overflow:visible}
+.ez-track{position:relative;height:26px;background:var(--bg-warm-card);border:1px solid var(--border-subtle);border-radius:8px;overflow:hidden}
+.ez-dot{position:absolute;top:50%;left:6px;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--accent-moss)}
+.ez-ghost{position:absolute;top:50%;left:6px;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--accent-gold);opacity:.35}
+
+/* ---------- 17 oklch ---------- */
+.ok-grads{display:flex;flex-direction:column;gap:.4rem}
+.ok-g{height:30px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.ok-mid{display:flex;align-items:center;gap:.4rem;font-size:.56rem;color:var(--text-subtle);letter-spacing:.04em}
+.ok-mid i{width:16px;height:16px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);display:inline-block;flex:0 0 auto}
+.ok-in{display:flex;align-items:center;gap:.35rem}
+.ok-in input[type=color]{width:30px;height:24px;border:1px solid var(--border-warm);border-radius:6px;background:var(--bg-warm-card);padding:0;cursor:pointer}
+
+/* ---------- 18 palette ---------- */
+.cp-field{display:flex;align-items:center;gap:.45rem;border:1px solid var(--border-warm);background:var(--bg-warm-card);border-radius:9px;padding:.35rem .5rem}
+.cp-field svg{width:13px;height:13px;color:var(--text-subtle);flex:0 0 auto}
+.cp-field input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-family:var(--font-sans);font-size:.74rem;color:var(--text-main)}
+.cp-field kbd{font-family:var(--font-sans);font-size:.52rem;letter-spacing:.06em;color:var(--text-subtle);border:1px solid var(--border-subtle);border-radius:4px;padding:.1rem .25rem;background:var(--bg-cream)}
+.cp-list{list-style:none;margin:0;padding:0;max-height:166px;overflow-y:auto;border:1px solid var(--border-subtle);border-radius:9px;background:var(--bg-warm-card)}
+.cp-list li{display:flex;align-items:center;gap:.45rem;padding:.3rem .5rem;font-size:.68rem;color:var(--text-muted);cursor:pointer;border-bottom:1px solid var(--border-subtle)}
+.cp-list li:last-child{border-bottom:0}
+.cp-list li b{font-weight:600;color:var(--text-main);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cp-list li em{font-style:normal;font-size:.52rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-subtle)}
+.cp-list li[aria-selected="true"]{background:var(--accent-moss-soft);color:var(--text-main)}
+.cp-list li[aria-selected="true"] b{color:var(--accent-moss)}
+.cp-empty{padding:.5rem;font-size:.64rem;color:var(--text-subtle)}
+
+/* ---------- 19 hold to confirm ---------- */
+.hc-stage{display:flex;align-items:center;gap:.8rem;background:var(--bg-cream);border-radius:12px;padding:.85rem .9rem}
+.hc-btn{position:relative;flex:0 0 auto;width:62px;height:62px;border-radius:50%;border:1px solid var(--border-warm);background:var(--bg-warm-card);color:var(--accent-amber);display:grid;place-items:center;cursor:pointer;padding:0;touch-action:none;transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s cubic-bezier(.22,1,.36,1)}
+.hc-btn:active{transform:scale(.97)}
+.hc-btn svg.hc-ico{width:20px;height:20px;display:block}
+.hc-ring{position:absolute;inset:-1px;transform:rotate(-90deg);pointer-events:none}
+.hc-ring circle{fill:none;stroke-width:2.5;stroke-linecap:round}
+.hc-ring .hc-bg{stroke:var(--border-warm)}
+.hc-ring .hc-fg{stroke:currentColor;stroke-dasharray:186;stroke-dashoffset:186;transition:stroke-dashoffset .05s linear}
+.hc-btn.done{background:var(--accent-moss);border-color:var(--accent-moss);color:var(--bg-cream)}
+.hc-txt{min-width:0}
+.hc-txt b{display:block;font-family:var(--font-serif);font-size:.86rem;color:var(--text-main);letter-spacing:-.01em}
+.hc-txt span{display:block;font-size:.62rem;color:var(--text-subtle);margin-top:.15rem;line-height:1.4}
+
+/* ---------- 20 toasts ---------- */
+.to-stage{position:relative;background:var(--bg-cream);border-radius:12px;padding:.7rem;min-height:94px;display:flex;flex-direction:column;justify-content:flex-end;gap:.35rem;overflow:hidden}
+.to-item{display:flex;align-items:flex-start;gap:.45rem;background:var(--bg-warm-card);border:1px solid var(--border-warm);border-left:3px solid var(--accent-moss);border-radius:9px;padding:.42rem .5rem;box-shadow:0 6px 16px rgba(44,38,33,.07);animation:toin .32s cubic-bezier(.22,1,.36,1) both;transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .3s ease}
+.to-item.warn{border-left-color:var(--accent-amber)}
+.to-item.info{border-left-color:var(--accent-gold)}
+.to-item.out{opacity:0;transform:translateY(6px) scale(.98)}
+.to-item svg{width:13px;height:13px;flex:0 0 auto;margin-top:.1rem;color:var(--accent-moss)}
+.to-item.warn svg{color:var(--accent-amber)}
+.to-item.info svg{color:var(--accent-gold)}
+.to-item p{margin:0;font-size:.64rem;line-height:1.4;color:var(--text-main);flex:1;min-width:0}
+.to-item button{border:0;background:transparent;color:var(--text-subtle);cursor:pointer;padding:0;line-height:1;font-size:.7rem;flex:0 0 auto}
+.to-item:has(+ .to-item){transform:translateY(-1px)}
+@keyframes toin{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+
+/* ---------- 21 count-up ---------- */
+.cu-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
+.cu-cell{background:var(--bg-warm-card);border:1px solid var(--border-subtle);border-radius:9px;padding:.5rem .55rem;min-width:0}
+.cu-cell b{display:block;font-family:var(--font-serif);font-size:1.35rem;line-height:1.1;color:var(--text-main);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cu-cell span{display:block;font-size:.52rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-subtle);margin-top:.2rem}
+
+/* ---------- 22 marquee ---------- */
+.mq{position:relative;overflow:hidden;padding:.15rem 0;mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent)}
+.mq-track{display:flex;width:max-content;gap:0}
+.mq-run{display:flex;gap:.4rem;padding-right:.4rem;animation:mqmove var(--mq-dur,26s) linear infinite}
+.mq.rev .mq-run{animation-direction:reverse}
+.mq:hover .mq-run,.mq:focus-within .mq-run{animation-play-state:paused}
+.mq-chip{display:inline-flex;align-items:center;gap:.3rem;white-space:nowrap;font-size:.62rem;font-weight:600;letter-spacing:.02em;color:var(--text-muted);background:var(--bg-warm-card);border:1px solid var(--border-subtle);border-radius:7px;padding:.26rem .5rem}
+.mq-chip svg{width:11px;height:11px;color:var(--accent-moss)}
+@keyframes mqmove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- 23 3d ring ---------- */
+.r3-view{position:relative;height:190px;perspective:620px;overflow:hidden;background:var(--bg-cream);border-radius:12px;touch-action:pan-y;cursor:grab}
+.r3-view:active{cursor:grabbing}
+.r3-stage{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(-150px) rotateY(var(--rot,0deg));transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.r3-face{position:absolute;left:50%;top:50%;width:96px;height:112px;margin:-56px 0 0 -48px;background:var(--bg-warm-card);border:1px solid var(--border-warm);border-radius:10px;padding:.45rem .5rem;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 6px 16px rgba(44,38,33,.06)}
+.r3-face b{font-family:var(--font-serif);font-size:.68rem;color:var(--text-main);line-height:1.15}
+.r3-face span{font-size:.5rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-subtle)}
+.r3-face i{display:block;height:26px;border-radius:5px;background:var(--accent-moss-soft)}
+.r3-face:nth-child(3n+2) i{background:var(--accent-gold-soft)}
+.r3-face:nth-child(3n) i{background:var(--border-warm)}
+.r3-nav{display:flex;justify-content:center;gap:.3rem}
+
+/* ---------- 24 scroll header ---------- */
+.sdr-view{position:relative;height:214px;overflow-y:auto;background:var(--bg-warm-card);border:1px solid var(--border-warm);border-radius:12px;overscroll-behavior:contain}
+.sdr-head{position:sticky;top:0;z-index:2;background:var(--bg-surface);border-bottom:1px solid var(--border-warm);border-radius:11px 11px 0 0;display:flex;align-items:center;gap:.45rem;padding:.7rem .7rem;transition:padding .2s ease}
+.sdr-head b{font-family:var(--font-serif);font-size:.9rem;color:var(--text-main);letter-spacing:-.01em;transition:font-size .2s ease}
+.sdr-head svg{width:14px;height:14px;color:var(--accent-moss)}
+.sdr-body{padding:.7rem;display:flex;flex-direction:column;gap:.5rem}
+.sdr-body p{margin:0;font-size:.64rem;line-height:1.5;color:var(--text-muted)}
+.sdr-body div{min-height:36px;padding:.42rem .55rem;border-radius:8px;background:var(--bg-warm-card);border:1px solid var(--border-subtle);display:flex;align-items:center;justify-content:space-between;font-size:.6rem;color:var(--text-subtle);font-variant-numeric:tabular-nums}
+@supports (animation-timeline:scroll()){
+  .sdr-view{scroll-timeline:--sdr block}
+  .sdr-head{animation:sdrshrink linear both;animation-timeline:--sdr;animation-range:0 70px}
+}
+@keyframes sdrshrink{to{padding:.34rem .7rem}}
+.sdr-head.small{padding:.34rem .7rem}
+.sdr-head.small b{font-size:.72rem}
+
+/* ---------- 25 wave loader ---------- */
+.wv-bar{position:relative;height:18px;border-radius:9px;background:var(--accent-moss-soft);overflow:hidden}
+.wv-fill{position:absolute;inset:0 auto 0 0;width:0%;background:var(--accent-moss);mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'><path d='M0 7 C3.3 2 6.7 2 10 7 C13.3 12 16.7 12 20 7 V20 H0 Z' fill='%23000'/></svg>");mask-size:20px 100%;mask-repeat:repeat-x;-webkit-mask-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'><path d='M0 7 C3.3 2 6.7 2 10 7 C13.3 12 16.7 12 20 7 V20 H0 Z' fill='%23000'/></svg>");-webkit-mask-size:20px 100%;-webkit-mask-repeat:repeat-x;animation:wvwave 1.1s linear infinite;transition:width .25s linear}
+@keyframes wvwave{from{mask-position:0 0;-webkit-mask-position:0 0}to{mask-position:20px 0;-webkit-mask-position:20px 0}}
+
+/* ---------- 26 gradient border ---------- */
+.gb-stage{display:flex;align-items:center;justify-content:center;background:var(--bg-cream);border-radius:12px;padding:1.2rem .8rem;min-height:96px}
+@property --gb-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+.gb-btn{position:relative;display:inline-flex;align-items:center;gap:.45rem;border:2px solid transparent;border-radius:11px;padding:.55rem 1rem;font-family:var(--font-sans);font-size:.74rem;font-weight:600;color:var(--text-main);background:var(--bg-warm-card);cursor:pointer;isolation:isolate}
+.gb-btn.new{border-color:transparent;background:linear-gradient(var(--bg-warm-card),var(--bg-warm-card)) padding-box,conic-gradient(from var(--gb-a),var(--accent-moss),var(--accent-gold),var(--accent-moss)) border-box;animation:gbspin 5s linear infinite}
+@keyframes gbspin{to{--gb-a:360deg}}
+.gb-btn.old{background:var(--bg-warm-card);box-shadow:0 0 0 2px var(--border-warm)}
+.gb-btn.old::before{content:'';position:absolute;inset:-2px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--gb-a),var(--accent-moss),var(--accent-gold),var(--accent-moss));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:gbspin 5s linear infinite;z-index:-1}
+.gb-btn svg{width:13px;height:13px}
+
+/* ---------- 27 split text ---------- */
+.sx-head{margin:0;font-family:var(--font-serif);font-size:clamp(1.05rem,3.4vw,1.5rem);line-height:1.18;letter-spacing:-.02em;color:var(--text-main)}
+.sx-head .sx-w{display:inline-block;overflow:hidden;vertical-align:top}
+.sx-head.sx-ready .sx-i{display:inline-block;transform:translateY(105%);opacity:.001;transition:transform .62s cubic-bezier(.22,1,.36,1),opacity .4s ease}
+.sx-head .sx-i{display:inline-block;transition:transform .62s cubic-bezier(.22,1,.36,1),opacity .4s ease}
+.sx-head.in .sx-i{transform:none;opacity:1}
+
+/* ---------- 28 before/after ---------- */
+.ba-view{position:relative;height:186px;border-radius:12px;overflow:hidden;background:var(--bg-cream);touch-action:pan-y;cursor:ew-resize;user-select:none}
+.ba-layer{position:absolute;inset:0;padding:.7rem;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ba-after{background:var(--bg-cream)}
+.ba-before{background:var(--bg-surface);clip-path:inset(0 calc(100% - var(--ba,50%)) 0 0)}
+.ba-tag{position:absolute;top:.45rem;font-size:.5rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;padding:.14rem .34rem;border-radius:5px;background:var(--bg-warm-card);color:var(--text-subtle);border:1px solid var(--border-subtle)}
+.ba-tag.l{left:.45rem}.ba-tag.r{right:.45rem}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--ba,50%);width:2px;background:var(--bg-warm-card);box-shadow:0 0 0 1px rgba(0,0,0,.10);z-index:3}
+.ba-handle::after{content:'';position:absolute;top:50%;left:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--bg-warm-card);border:1px solid var(--border-warm);box-shadow:0 2px 8px rgba(0,0,0,.14)}
+.ba-handle::before{content:'';position:absolute;top:50%;left:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-left:1.4px solid var(--text-subtle);border-right:1.4px solid var(--text-subtle);z-index:1}
+.ba-mock{width:min(302px,88%);background:var(--bg-warm-card);border:1px solid var(--border-warm);border-radius:9px;padding:.6rem .65rem;display:flex;flex-direction:column;gap:.3rem}
+.ba-mock b{font-family:var(--font-serif);font-size:.8rem;color:var(--text-main);letter-spacing:-.01em}
+.ba-row{display:flex;align-items:baseline;justify-content:space-between;gap:.4rem}
+.ba-row i{font-style:normal;font-size:.5rem;letter-spacing:.04em;color:var(--text-subtle);font-variant-numeric:tabular-nums}
+.ba-mock span{font-size:.56rem;line-height:1.4;color:var(--text-subtle)}
+.ba-mock .ba-pill{align-self:flex-start;font-size:.5rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-moss);background:var(--accent-moss-soft);border-radius:5px;padding:.14rem .32rem}
+.ba-mock .ba-cta{align-self:flex-start;font-size:.56rem;font-weight:600;color:var(--bg-cream);background:var(--accent-moss);border-radius:6px;padding:.24rem .5rem}
+.ba-mock.dirty .ba-pill{color:var(--text-subtle);background:var(--bg-cream);border:1px dashed var(--border-warm)}
+.ba-mock.dirty .ba-cta{background:transparent;color:var(--text-subtle);border:1px solid var(--border-warm)}
+
+/* ---------- 29 card stack ---------- */
+.st-view{position:relative;height:200px;background:var(--bg-cream);border-radius:12px;touch-action:pan-y;overflow:hidden}
+.st-card{position:absolute;left:50%;top:50%;width:186px;height:132px;margin:-66px 0 0 -93px;background:var(--bg-warm-card);border:1px solid var(--border-warm);border-radius:12px;padding:.6rem .65rem;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 22px rgba(44,38,33,.08);transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .3s ease;cursor:grab;will-change:transform}
+.st-card:active{cursor:grabbing}
+.st-card b{font-family:var(--font-serif);font-size:.84rem;color:var(--text-main);letter-spacing:-.01em}
+.st-card span{font-size:.56rem;line-height:1.4;color:var(--text-subtle)}
+.st-card em{font-style:normal;font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-moss);font-weight:700}
+.st-card.top{box-shadow:0 14px 30px rgba(44,38,33,.12)}
+.st-card > *{transition:opacity .22s ease}
+.st-card:not(.top) > *{opacity:0}
+
+/* ---------- 30 masked shapes ---------- */
+.ms-view{display:flex;align-items:center;gap:.9rem;background:var(--bg-cream);border-radius:12px;padding:.7rem .8rem}
+.ms-tile{width:86px;height:86px;flex:0 0 auto;background:var(--accent-moss);display:grid;place-items:center;color:var(--bg-cream);font-family:var(--font-serif);font-size:1.05rem;transition:mask-image .25s ease,-webkit-mask-image .25s ease}
+.ms-av{width:34px;height:34px;flex:0 0 auto;background:var(--accent-gold);display:grid;place-items:center;color:var(--bg-cream);font-size:.6rem;font-weight:700}
+.ms-chips{display:flex;gap:.25rem;flex-wrap:wrap}
+.ms-chips button{border:1px solid var(--border-warm);background:var(--bg-warm-card);border-radius:7px;padding:.26rem .42rem;font-family:var(--font-sans);font-size:.58rem;font-weight:600;color:var(--text-muted);cursor:pointer}
+.ms-chips button.on{background:var(--accent-moss);border-color:var(--accent-moss);color:var(--bg-cream)}
+
+/* ---------- phone ---------- */
+@media (max-width:520px){
+  .pv-tabs{gap:.15rem;padding:.45rem 0}
+  .pv-tab{font-size:.72rem;padding:.38rem .55rem}
+  .cu-row{grid-template-columns:1fr 1fr}
+  .cu-cell:last-child{grid-column:1/-1}
+  .r3-view{height:150px}
+  .ba-view{height:170px}
+  .st-card{width:168px;height:124px;margin:-62px 0 0 -84px}
+  .rp-sw{height:38px}
+  .bl-btn{font-size:.78rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .mq-run,.gb-btn.new,.gb-btn.old::before,.wv-fill,.bl-spin{animation:none !important}
+  .sx-head .sx-i{transition-duration:.01s}
+  .st-card,.r3-stage,.to-item{transition-duration:.01s}
+}
+
 </style>
 </head>
 <body>
 <main class="pv">
 <div class="pv-eyebrow">Lab / preview</div>
 <h1>Small Interactive Experiments</h1>
-<p class="pv-intro">Ten cards, all live. Press the palette card's Recolour key and this whole page repaints; drag, click and type in the rest. Everything is plain HTML, CSS and JavaScript - no libraries, no backend.</p>
+<p class="pv-intro">Thirty cards, all live, in three tabs: data instruments, design parts and motion studies. Press the palette card's Recolour key and this whole page repaints; drag, click and type in the rest. Everything is plain HTML, CSS and JavaScript - no libraries, no backend.</p>
 <p class="pv-note">Preview build for review. Not linked from the portfolio and not part of the Lab section yet.</p>
+<div class="pv-tabs" role="tablist" aria-label="Lab cards">
+<button class="pv-tab" type="button" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" data-tab="1">Data<i>01&ndash;10</i></button>
+<button class="pv-tab" type="button" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" data-tab="2" tabindex="-1">Design<i>11&ndash;20</i></button>
+<button class="pv-tab" type="button" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" data-tab="3" tabindex="-1">Motion<i>21&ndash;30</i></button>
+</div>
+<section class="pv-panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
 <div class="pv-grid">
 <article class="lab-card pk pk1" data-widget="pk"><div class="lab-head"><span class="lab-num">01</span><span class="lab-name">Palette</span><span class="lab-kind">palette</span></div><p class="lab-line">Three colours, one Recolour key, hex codes you can copy. Press it and this whole page repaints; Reset puts the colours and the font back.</p><div class="lab-body"><div class="pal-wrap"><div class="pal-slab"><div class="pal-bar"><div class="pal-sws"><div class="pal-cell pal-seg" data-color="bg" role="button" tabindex="0" aria-label="Select the background colour"><button class="pal-lock" data-lock="bg" type="button" aria-pressed="false" aria-label="Lock the background colour" title="Lock this colour"><span class="pal-lock-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4.6" y="10.6" width="14.8" height="9.8" rx="2.6"/><path d="M8.2 10.6V7.7a3.9 3.9 0 0 1 7.4-1.8"/></svg></span><span class="pal-lock-shut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4.6" y="10.6" width="14.8" height="9.8" rx="2.6"/><path d="M8.2 10.6V7.6a3.8 3.8 0 0 1 7.6 0v3"/></svg></span></button><input class="pal-hex" data-hexkey="bg" type="text" spellcheck="false" autocomplete="off" maxlength="7" aria-label="Type a hex for the background colour"></div><div class="pal-cell pal-seg" data-color="surface" role="button" tabindex="0" aria-label="Select the card colour"><button class="pal-lock" data-lock="surface" type="button" aria-pressed="false" aria-label="Lock the card colour" title="Lock this colour"><span class="pal-lock-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4.6" y="10.6" width="14.8" height="9.8" rx="2.6"/><path d="M8.2 10.6V7.7a3.9 3.9 0 0 1 7.4-1.8"/></svg></span><span class="pal-lock-shut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4.6" y="10.6" width="14.8" height="9.8" rx="2.6"/><path d="M8.2 10.6V7.6a3.8 3.8 0 0 1 7.6 0v3"/></svg></span></button><input class="pal-hex" data-hexkey="surface" type="text" spellcheck="false" autocomplete="off" maxlength="7" aria-label="Type a hex for the card colour"></div><div class="pal-cell pal-seg" data-color="accent" role="button" tabindex="0" aria-label="Select the accent colour"><button class="pal-lock" data-lock="accent" type="button" aria-pressed="false" aria-label="Lock the accent colour" title="Lock this colour"><span class="pal-lock-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4.6" y="10.6" width="14.8" height="9.8" rx="2.6"/><path d="M8.2 10.6V7.7a3.9 3.9 0 0 1 7.4-1.8"/></svg></span><span class="pal-lock-shut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4.6" y="10.6" width="14.8" height="9.8" rx="2.6"/><path d="M8.2 10.6V7.6a3.8 3.8 0 0 1 7.6 0v3"/></svg></span></button><input class="pal-hex" data-hexkey="accent" type="text" spellcheck="false" autocomplete="off" maxlength="7" aria-label="Type a hex for the accent colour"></div></div><div class="pal-ctrl"><button class="pal-cell pal-cell--font" data-cycle-font type="button" aria-label="Change the page font" style="font-family:'Fraunces',serif"><span class="pal-aa">Aa</span><span class="pal-fn" data-fn>Fraunces</span></button><button class="pal-cell pal-cell--reset" data-act="reset" type="button" aria-label="Reset to the colours and font the page ships with" title="Reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.64-6.36"/><polyline points="3 21 3 15 9 15"/><circle cx="12" cy="12" r="2.4"/></svg></button></div></div></div><div class="pal-tool"><button class="pal-go" data-act="refresh" type="button" aria-label="New colours" title="New colours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></button></div><div class="pal-meta"><div class="pal-col"><span class="pal-share"><b>60%</b> background</span><button class="pal-code" data-code="bg" type="button" aria-label="Copy the background hex"></button></div><div class="pal-col"><span class="pal-share"><b>30%</b> card</span><button class="pal-code" data-code="surface" type="button" aria-label="Copy the card hex"></button></div><div class="pal-col"><span class="pal-share"><b>10%</b> accent</span><button class="pal-code" data-code="accent" type="button" aria-label="Copy the accent hex"></button></div></div><div class="pal-textrow"><span class="pal-tlab">text</span><i class="pal-tdot" data-textdot></i><span class="pal-thex" data-texthex></span><button class="pal-copyall" data-act="copyall" type="button" aria-label="Copy all four hex codes as labelled text"><span data-copyall-label>Copy all four</span></button></div></div></div></article>
 <article class="lab-card" data-widget="contrast"><div class="lab-head"><span class="lab-num">02</span><span class="lab-name">Contrast check</span><span class="lab-kind">accessibility</span></div><p class="lab-line">Page text on the page and card text on the card, each with its WCAG ratio, AA and AAA verdicts. Pick any two colours to check your own site's pair.
@@ -323,7 +593,58 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
 <article class="lab-card" data-widget="econ"><div class="lab-head"><span class="lab-num">09</span><span class="lab-name">Unit economics</span><span class="lab-kind">business</span></div><p class="lab-line">Three sliders, one honest answer: what a customer is worth, what they cost, and how long until you get it back.</p><div class="lab-body"><div class="lab-ctl"><span style="width:4.2rem">Price</span><input class="lab-range" type="range" min="199" max="2999" step="50" value="999" data-price aria-label="Monthly price"><b data-price-l></b></div><div class="lab-ctl"><span style="width:4.2rem">CAC</span><input class="lab-range" type="range" min="200" max="6000" step="50" value="1800" data-cac aria-label="Acquisition cost"><b data-cac-l></b></div><div class="lab-ctl"><span style="width:4.2rem">Churn</span><input class="lab-range" type="range" min="1" max="100" step="1" value="4" data-churn aria-label="Monthly churn"><b data-churn-l></b></div><div class="lab-verdict" data-verdict></div></div><div class="lab-foot"><span class="lab-read">LTV <b data-ltv>0</b></span><span class="lab-read">LTV/CAC <b data-ratio>0</b></span><span class="lab-read">payback <b data-pay>0</b></span></div></article>
 <article class="lab-card" data-widget="ab"><div class="lab-head"><span class="lab-num">10</span><span class="lab-name">A/B verdict</span><span class="lab-kind">inference</span></div><p class="lab-line">Type two variants and read a real two-proportion z-test: ship it, or keep running until the evidence arrives.</p><div class="lab-body"><div class="lab-cols"><div><div class="lab-mini">A visitors</div><input class="lab-num-in" data-av value="4000" aria-label="A visitors"></div><div><div class="lab-mini">A signups</div><input class="lab-num-in" data-ac value="180" aria-label="A signups"></div><div><div class="lab-mini">B visitors</div><input class="lab-num-in" data-bv value="4000" aria-label="B visitors"></div><div><div class="lab-mini">B signups</div><input class="lab-num-in" data-bc value="232" aria-label="B signups"></div></div><div class="lab-verdict" data-verdict></div></div><div class="lab-foot"><span class="lab-read">p <b data-p>0</b></span><span class="lab-read">lift <b data-lift>0</b></span></div></article>
 </div>
-<p class="pv-foot">Palette card and nine instruments. Reset on the palette card returns the page to its original colours and font.</p>
+</section>
+<section class="pv-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+<div class="pv-grid">
+
+<article class="lab-card" data-widget="ts"><div class="lab-head"><span class="lab-num">11</span><span class="lab-name">Type scale</span><span class="lab-kind">type</span></div><p class="lab-line">Base size and a ratio in, a whole scale out, ready to paste. Built from the reel rule that every font size snaps to one scale.</p><div class="lab-body"><div class="x-row between"><span class="x-lbl">Base size</span><span class="x-val" data-ts-base>16px</span></div><input class="x-range" type="range" min="14" max="20" step="1" value="16" data-ts-range aria-label="Base font size"><div class="x-seg" data-ts-ratios><button type="button" data-r="1.125">1.125</button><button type="button" data-r="1.2">1.2</button><button type="button" data-r="1.25" class="on">1.25</button><button type="button" data-r="1.333">1.333</button><button type="button" data-r="1.5">1.5</button></div><div class="ts-scale" data-ts-out></div></div><div class="lab-foot"><button class="x-cp" type="button" data-ts-copy>Copy CSS</button><span class="lab-read">ratio <b data-ts-ratio>1.25</b></span></div></article>
+
+<article class="lab-card" data-widget="rp"><div class="lab-head"><span class="lab-num">12</span><span class="lab-name">Accent ramp</span><span class="lab-kind">colour</span></div><p class="lab-line">One hue, nine steps, and where each one goes on a 60/30/10 page. The reel rule that a screen keeps one accent ramp from a single hue.</p><div class="lab-body"><div class="x-row between"><span class="x-lbl">Hue</span><span class="x-val" data-rp-huev>152</span></div><input class="x-range" type="range" min="0" max="360" step="1" value="152" data-rp-hue aria-label="Hue"><div><div class="rp-bar" data-rp-bar></div><div class="rp-foot" data-rp-foot></div></div><div><div class="rp-use"><i data-rp-bg></i><i data-rp-surface></i><i data-rp-accent></i></div><div class="rp-key"><span>60 background</span><span>30 surface</span><span>10 accent</span></div></div></div><div class="lab-foot"><button class="x-cp" type="button" data-rp-copy>Copy variables</button><span class="lab-read">tap a step <b>to copy it</b></span></div></article>
+
+<article class="lab-card" data-widget="sh"><div class="lab-head"><span class="lab-num">13</span><span class="lab-name">Shadow stack</span><span class="lab-kind">css</span></div><p class="lab-line">One elevation slider over three faint shadows instead of one big one. The shadow rule from the reels, made adjustable.</p><div class="lab-body"><div class="sh-stage"><div class="sh-card" data-sh-card><b>Project card</b><span>Shadow, rebuilt</span></div></div><div class="x-row between"><span class="x-lbl">Elevation</span><span class="x-val" data-sh-val>2.0</span></div><input class="x-range" type="range" min="0" max="4" step="0.25" value="2" data-sh-range aria-label="Elevation"><div class="x-code" data-sh-code></div></div><div class="lab-foot"><button class="x-cp" type="button" data-sh-copy>Copy box-shadow</button><span class="lab-read">layers <b>3</b></span></div></article>
+
+<article class="lab-card" data-widget="rd"><div class="lab-head"><span class="lab-num">14</span><span class="lab-name">Nested radius</span><span class="lab-kind">layout</span></div><p class="lab-line">Outer radius and padding in, the inner radius out, so the corners sit concentric. The reel rule: inner = outer minus padding.</p><div class="lab-body"><div class="rd-stage"><div class="rd-outer" data-rd-outer><div class="rd-inner" data-rd-inner>inner</div></div></div><div class="x-row between"><span class="x-lbl">Outer radius</span><span class="x-val" data-rd-ov>28px</span></div><input class="x-range" type="range" min="0" max="44" step="1" value="28" data-rd-outer-in aria-label="Outer radius"><div class="x-row between"><span class="x-lbl">Padding</span><span class="x-val" data-rd-pv>16px</span></div><input class="x-range" type="range" min="0" max="28" step="1" value="16" data-rd-pad aria-label="Padding"><div class="lab-read" data-rd-out></div></div><div class="lab-foot"><button class="x-cp" type="button" data-rd-copy>Copy values</button><span class="lab-read">concentric <b>corners</b></span></div></article>
+
+<article class="lab-card" data-widget="bl"><div class="lab-head"><span class="lab-num">15</span><span class="lab-name">Button lab</span><span class="lab-kind">component</span></div><p class="lab-line">Type any label and the button keeps its shape, because the padding is in ems. Four shadows, and every state. Both rules from the reels.</p><div class="lab-body"><div class="bl-stage"><button class="bl-btn" type="button" data-bl-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="bl-txt" data-bl-txt>Save changes</span></button></div><input class="bl-in" type="text" value="Save changes" maxlength="42" data-bl-in aria-label="Button label"><div class="x-seg" data-bl-states><button type="button" data-bl-state="idle" class="on">Idle</button><button type="button" data-bl-state="loading">Loading</button><button type="button" data-bl-state="long">Long label</button><button type="button" data-bl-state="off">Disabled</button></div></div><div class="lab-foot"><button class="x-cp" type="button" data-bl-copy>Copy CSS</button><span class="lab-read">padding <b>.62em / 1.05em</b></span></div></article>
+
+<article class="lab-card" data-widget="ez"><div class="lab-head"><span class="lab-num">16</span><span class="lab-name">Easing curve</span><span class="lab-kind">motion</span></div><p class="lab-line">Drag either handle and the same 900ms run changes character. The start-fast-land-soft curve from the reels, cubic-bezier(.22, 1, .36, 1).</p><div class="lab-body"><div class="ez-wrap"><div class="ez-graph"><svg viewBox="0 0 200 122" data-ez-svg aria-label="Bezier curve editor" role="img"><line x1="0" y1="110" x2="200" y2="110" stroke="var(--border-warm)" stroke-width="1"/><line x1="0" y1="10" x2="200" y2="10" stroke="var(--border-subtle)" stroke-width="1"/><line x1="0" y1="10" x2="0" y2="110" stroke="var(--border-warm)" stroke-width="1"/><line x1="200" y1="10" x2="200" y2="110" stroke="var(--border-subtle)" stroke-width="1"/><line data-ez-l1 x1="0" y1="110" x2="0" y2="110" stroke="var(--border-warm)" stroke-width="1" stroke-dasharray="3 3"/><line data-ez-l2 x1="200" y1="10" x2="200" y2="10" stroke="var(--border-warm)" stroke-width="1" stroke-dasharray="3 3"/><path data-ez-path d="" fill="none" stroke="var(--accent-moss)" stroke-width="2"/><circle data-ez-h1 cx="44" cy="10" r="6" fill="var(--bg-warm-card)" stroke="var(--accent-moss)" stroke-width="2" style="cursor:grab"/><circle data-ez-h2 cx="72" cy="10" r="6" fill="var(--bg-warm-card)" stroke="var(--accent-gold)" stroke-width="2" style="cursor:grab"/></svg></div><div class="ez-track"><span class="ez-ghost" data-ez-ghost></span><span class="ez-dot" data-ez-dot></span></div><div class="x-seg" data-ez-presets><button type="button" data-c=".22,1,.36,1" class="on">Standard</button><button type="button" data-c=".4,0,.2,1">Gentle</button><button type="button" data-c=".16,1,.3,1">Snap</button><button type="button" data-c=".34,1.4,.64,1">Spring</button><button type="button" data-c="0,0,1,1">Linear</button></div><div class="x-code" data-ez-code></div></div></div><div class="lab-foot"><button class="x-cp" type="button" data-ez-copy>Copy cubic-bezier</button><span class="lab-read">duration <b>900ms</b></span></div></article>
+
+<article class="lab-card" data-widget="ok"><div class="lab-head"><span class="lab-num">17</span><span class="lab-name">Colour blend</span><span class="lab-kind">colour</span></div><p class="lab-line">The same two colours blended in sRGB and in OKLCH. The grey in the middle is the one the reel warns about, and it shows up in the lower bar.</p><div class="lab-body"><div class="x-row between"><span class="x-lbl">From and to</span><div class="ok-in"><input type="color" value="#1E5AA8" data-ok-a aria-label="First colour"><input type="color" value="#E8C24A" data-ok-b aria-label="Second colour"></div></div><div class="ok-grads"><div><div class="ok-g" data-ok-g-srgb></div><div class="ok-mid"><span>sRGB middle</span><i data-ok-mid-srgb></i><b class="x-num" data-ok-hex-srgb></b></div></div><div><div class="ok-g" data-ok-g-oklch></div><div class="ok-mid"><span>OKLCH middle</span><i data-ok-mid-oklch></i><b class="x-num" data-ok-hex-oklch></b></div></div></div></div><div class="lab-foot"><button class="x-cp" type="button" data-ok-copy>Copy gradient</button><span class="lab-read">12 stops <b>each</b></span></div></article>
+
+<article class="lab-card" data-widget="cpl"><div class="lab-head"><span class="lab-num">18</span><span class="lab-name">Jump palette</span><span class="lab-kind">pattern</span></div><p class="lab-line">Type a few letters to jump to any card on this page, arrow keys to move, Enter to go. No library, about sixty lines of plain JavaScript.</p><div class="lab-body"><div class="cp-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input type="text" placeholder="Jump to a card" data-cpl-in aria-label="Jump to a card"><kbd>&#8984;K</kbd></div><ul class="cp-list" data-cpl-list role="listbox" aria-label="Cards"></ul></div><div class="lab-foot"><span class="lab-read"><b data-cpl-count>30</b> cards indexed</span><span class="lab-read">Esc <b>closes</b></span></div></article>
+
+<article class="lab-card" data-widget="hc"><div class="lab-head"><span class="lab-num">19</span><span class="lab-name">Hold to confirm</span><span class="lab-kind">pattern</span></div><p class="lab-line">Press and hold for a second; let go early and nothing happens. The hold-to-confirm button from React Bits, rebuilt without React.</p><div class="lab-body"><div class="hc-stage"><button class="hc-btn" type="button" data-hc-btn aria-label="Hold for one second to delete"><svg class="hc-ring" viewBox="0 0 62 62" aria-hidden="true"><circle class="hc-bg" cx="31" cy="31" r="29.5"/><circle class="hc-fg" cx="31" cy="31" r="29.5" data-hc-ring/></svg><svg class="hc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9.5 7V5.2h5V7"/><path d="M6.4 7l.8 12.1h9.6L17.6 7"/><path d="M10.4 10.6v5.6M13.6 10.6v5.6"/></svg></button><div class="hc-txt"><b data-hc-title>Delete project</b><span data-hc-msg>Hold the button for one second.</span></div></div></div><div class="lab-foot"><span class="lab-read">hold <b>1.0s</b></span><span class="lab-read">release <b>cancels</b></span></div></article>
+
+<article class="lab-card" data-widget="to"><div class="lab-head"><span class="lab-num">20</span><span class="lab-name">Toast stack</span><span class="lab-kind">pattern</span></div><p class="lab-line">Fire a toast and the one above it gives way, using :has(). The notification nudge from the reels, at card size.</p><div class="lab-body"><div class="to-stage" data-to-stage aria-live="polite" aria-label="Notifications"><div class="to-item" data-to-seed><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><p>Saved to your projects.</p><button type="button" aria-label="Dismiss">&#10005;</button></div></div><div class="x-seg" data-to-btns><button type="button" data-to="ok">Saved</button><button type="button" data-to="warn">Warning</button><button type="button" data-to="info">Info</button></div></div><div class="lab-foot"><span class="lab-read">dismiss <b>4s</b></span><span class="lab-read">stack <b>4 deep</b></span></div></article>
+
+</div>
+</section>
+<section class="pv-panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+<div class="pv-grid">
+
+<article class="lab-card" data-widget="cu"><div class="lab-head"><span class="lab-num">21</span><span class="lab-name">Count up</span><span class="lab-kind">motion</span></div><p class="lab-line">Three figures that count up when the card comes into view, in tabular digits so nothing shifts. Magic UI's number ticker, rebuilt in plain JavaScript.</p><div class="lab-body"><div class="cu-row"><div class="cu-cell"><b data-cu-n="1284">0</b><span>rows cleaned</span></div><div class="cu-cell"><b data-cu-n="94.2" data-cu-dec="1" data-cu-suf="%">0</b><span>model accuracy</span></div><div class="cu-cell"><b data-cu-n="6">0</b><span>live dashboards</span></div></div></div><div class="lab-foot"><button class="x-cp" type="button" data-cu-replay>Replay</button><span class="lab-read">starts <b>on view</b></span></div></article>
+
+<article class="lab-card" data-widget="mq"><div class="lab-head"><span class="lab-num">22</span><span class="lab-name">Marquee</span><span class="lab-kind">motion</span></div><p class="lab-line">Two rows running opposite ways with their edges faded by a mask, paused the moment you touch or hover. Magic UI's marquee, in plain CSS.</p><div class="lab-body"><div class="mq" data-mq><div class="mq-track"><div class="mq-run" data-mq-run></div></div></div><div class="mq rev" data-mq><div class="mq-track"><div class="mq-run" data-mq-run></div></div></div><div class="x-row between"><span class="x-lbl">Speed</span><span class="x-val" data-mq-sv>26s</span></div><input class="x-range" type="range" min="10" max="50" step="2" value="26" data-mq-speed aria-label="Marquee speed"></div><div class="lab-foot"><span class="lab-read">hover <b>pauses</b></span><span class="lab-read">edges <b>masked</b></span></div></article>
+
+<article class="lab-card" data-widget="r3"><div class="lab-head"><span class="lab-num">23</span><span class="lab-name">3D ring</span><span class="lab-kind">motion</span></div><p class="lab-line">Eight panels on a ring, spun by dragging. A parent with preserve-3d and one rotateY per panel, from the carousel reel.</p><div class="lab-body"><div class="r3-view" data-r3-view><div class="r3-stage" data-r3-stage></div></div><div class="r3-nav"><button class="x-cp" type="button" data-r3-prev aria-label="Spin left">&#8592;</button><button class="x-cp" type="button" data-r3-next aria-label="Spin right">&#8594;</button></div></div><div class="lab-foot"><span class="lab-read">panels <b>8</b></span><span class="lab-read">drag <b>to spin</b></span></div></article>
+
+<article class="lab-card" data-widget="sdr"><div class="lab-head"><span class="lab-num">24</span><span class="lab-name">Scroll header</span><span class="lab-kind">motion</span></div><p class="lab-line">Scroll inside the panel and the header shrinks, driven by the scroll position rather than a listener. From the reels, with a small fallback for older browsers.</p><div class="lab-body"><div class="sdr-view" data-sdr><div class="sdr-head" data-sdr-head><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg><b>Projects</b></div><div class="sdr-body"><p>Churn model, flight fares, Nassau Candy, coffee telemetry. Scroll the panel and the bar above closes up.</p><div><span>Churn model</span><span>7,204 rows</span></div><div><span>Flight fares</span><span>1,860 rows</span></div><div><span>Nassau Candy</span><span>4,410 rows</span></div><p>Past seventy pixels the header stays closed until you scroll back up, and it opens again on the way back. No listener runs: the animation is attached to the scroll position of this panel, so it costs nothing on the main thread while the rest of the page is busy. The fallback does the same thing with a scroll handler for browsers that do not have it yet.</p></div></div></div><div class="lab-foot"><span class="lab-read">range <b>0–70px</b></span><span class="lab-read">driver <b data-sdr-mode>CSS</b></span></div></article>
+
+<article class="lab-card" data-widget="wv"><div class="lab-head"><span class="lab-num">25</span><span class="lab-name">Wave loader</span><span class="lab-kind">motion</span></div><p class="lab-line">A wave cut out of the bar with a mask and moved exactly one wave per loop, so the seam never shows. From the wavy-loading-bar reel.</p><div class="lab-body"><div class="wv-bar"><div class="wv-fill" data-wv-fill></div></div><div class="x-row between"><button class="x-cp" type="button" data-wv-run>Run</button><span class="lab-read">progress <b data-wv-p>0%</b></span></div></div><div class="lab-foot"><span class="lab-read">mask <b>20px</b></span><span class="lab-read">step <b>one wave</b></span></div></article>
+
+<article class="lab-card" data-widget="gb"><div class="lab-head"><span class="lab-num">26</span><span class="lab-name">Border spin</span><span class="lab-kind">css</span></div><p class="lab-line">A gradient that paints only the border and turns, with the middle still see-through. The border-area trick from the reels, plus the fallback it needs today.</p><div class="lab-body"><div class="gb-stage"><button class="gb-btn" type="button" data-gb-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>Get the template</button></div><div class="x-seg" data-gb-seg><button type="button" data-gb="new" class="on">border-area</button><button type="button" data-gb="old">Fallback</button></div></div><div class="lab-foot"><span class="lab-read">support <b data-gb-support>checking</b></span><span class="lab-read">angle <b>360deg</b></span></div></article>
+
+<article class="lab-card" data-widget="sx"><div class="lab-head"><span class="lab-num">27</span><span class="lab-name">Word reveal</span><span class="lab-kind">motion</span></div><p class="lab-line">A headline that rises word by word when it comes into view. React Bits' split text, rebuilt with plain CSS transitions and no dependency.</p><div class="lab-body"><h3 class="sx-head" data-sx-head>Data work that reads like a story, not a spreadsheet.</h3></div><div class="lab-foot"><button class="x-cp" type="button" data-sx-replay>Replay</button><span class="lab-read">stagger <b>55ms</b></span></div></article>
+
+<article class="lab-card" data-widget="ba"><div class="lab-head"><span class="lab-num">28</span><span class="lab-name">Before and after</span><span class="lab-kind">pattern</span></div><p class="lab-line">Drag the divider to see one card twice: once with the AI tells from your reels, once with them taken out.</p><div class="lab-body"><div class="ba-view" data-ba-view><div class="ba-layer ba-after"><span class="ba-tag r">after</span><div class="ba-mock"><div class="ba-row"><b>Churn, by tenure</b><i>7,204</i></div><span>New accounts leave first, and the drop is steepest in month one.</span><span class="ba-cta">Read the model</span></div></div><div class="ba-layer ba-before"><span class="ba-tag l">before</span><div class="ba-mock dirty"><span class="ba-pill">Insights</span><div class="ba-row"><b>Churn, by tenure</b><i>7,204</i></div><span>Seamlessly leveraging data to unlock real insights.</span><span class="ba-cta">Click here &rarr;</span></div></div><div class="ba-handle" data-ba-handle></div></div></div><div class="lab-foot"><span class="lab-read">drag <b>the line</b></span><span class="lab-read">two <b>layers</b></span></div></article>
+
+<article class="lab-card" data-widget="st"><div class="lab-head"><span class="lab-num">29</span><span class="lab-name">Card stack</span><span class="lab-kind">pattern</span></div><p class="lab-line">Four cards; throw the top one aside and it drops to the back. Drag it or use the arrow keys, with no library behind it.</p><div class="lab-body"><div class="st-view" data-st-view></div></div><div class="lab-foot"><span class="lab-read">drag <b>or arrows</b></span><span class="lab-read">cards <b>4</b></span></div></article>
+
+<article class="lab-card" data-widget="ms"><div class="lab-head"><span class="lab-num">30</span><span class="lab-name">Cut shapes</span><span class="lab-kind">creative</span></div><p class="lab-line">A tile and two avatars cut into Material's shapes with an SVG mask rather than a polygon. From the mask reel; each shape is one line of CSS.</p><div class="lab-body"><div class="ms-view"><div class="ms-tile" data-ms-tile>PR</div><div><div class="x-row" style="gap:.4rem"><span class="ms-av" data-ms-av1>DS</span><span class="ms-av" data-ms-av2>ML</span></div><div class="ms-chips" data-ms-chips style="margin-top:.4rem"></div></div></div></div><div class="lab-foot"><button class="x-cp" type="button" data-ms-copy>Copy mask</button><span class="lab-read">mask <b>not clip-path</b></span></div></article>
+
+</div>
+</section>
+<p class="pv-foot">Thirty cards in three tabs. Reset on the palette card returns the page to its original colours and font.</p>
 </main>
 <script>
 (function () {
@@ -1119,6 +1440,794 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
     apply();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+
+</script>
+<script>
+/* ==========================================================================
+   CARDS 11-30  behaviour. No libraries: plain DOM, one init per card.
+   ========================================================================== */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+  var REDUCE = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  function copyText(t) { try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t); } catch (e) { } }
+  function copyBtn(btn, getText) {
+    if (!btn) return;
+    var label = btn.textContent;
+    btn.addEventListener('click', function () {
+      copyText(getText());
+      btn.classList.add('ok'); btn.textContent = 'Copied';
+      setTimeout(function () { btn.classList.remove('ok'); btn.textContent = label; }, 1100);
+    });
+  }
+  function commas(n, dec) {
+    var s = (dec ? n.toFixed(dec) : String(Math.round(n))).split('.');
+    s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return s.join('.');
+  }
+  function hsl2hex(h, s, l) {
+    h = ((h % 360) + 360) % 360; s = clamp(s, 0, 100) / 100; l = clamp(l, 0, 100) / 100;
+    var c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2, r = 0, g = 0, b = 0;
+    if (h < 60) { r = c; g = x; } else if (h < 120) { r = x; g = c; } else if (h < 180) { g = c; b = x; }
+    else if (h < 240) { g = x; b = c; } else if (h < 300) { r = x; b = c; } else { r = c; b = x; }
+    var p = function (v) { var q = Math.round(clamp((v + m) * 255, 0, 255)).toString(16); return q.length === 1 ? '0' + q : q; };
+    return '#' + p(r) + p(g) + p(b);
+  }
+  function hex2rgb(h) {
+    h = h.replace('#', ''); if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  }
+  function lum(hex) {
+    var c = hex2rgb(hex).map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  function inkOn(hex) { return lum(hex) > 0.5 ? '#241F19' : '#FBF8F1'; }
+
+  /* ---------------- tab bar ---------------- */
+  var tabs = $$('.pv-tab'), panels = $$('.pv-panel');
+  function showTab(n) {
+    n = String(n);
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('data-tab') === n;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach(function (p) { p.hidden = p.id !== 'panel-' + n; });
+    try { history.replaceState(null, '', location.pathname + location.search + (n === '1' ? '' : '#' + n)); } catch (e) { }
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { showTab(t.getAttribute('data-tab')); });
+    t.addEventListener('keydown', function (e) {
+      var j = null;
+      if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+      if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+      if (e.key === 'Home') j = 0;
+      if (e.key === 'End') j = tabs.length - 1;
+      if (j !== null) { e.preventDefault(); tabs[j].focus(); showTab(tabs[j].getAttribute('data-tab')); }
+    });
+  });
+  if (location.hash === '#2' || location.hash === '#3') showTab(location.hash.slice(1));
+
+  /* ---------------- 11 type scale ---------------- */
+  function initTS(card) {
+    var out = $('[data-ts-out]', card), range = $('[data-ts-range]', card);
+    var base = 16, ratio = 1.25;
+    var rows = [['Display', 4], ['H1', 3], ['H2', 2], ['H3', 1], ['Body', 0], ['Caption', -1]];
+    function render() {
+      $('[data-ts-base]', card).textContent = base + 'px';
+      $('[data-ts-ratio]', card).textContent = ratio;
+      out.innerHTML = rows.map(function (r) {
+        var px = Math.round(base * Math.pow(ratio, r[1]));
+        return '<div class="ts-row"><span class="ts-name">' + r[0] + '</span>' +
+          '<span class="ts-sample" style="font-size:' + px + 'px">Handgloves</span>' +
+          '<span class="ts-px">' + px + 'px</span></div>';
+      }).join('');
+    }
+    range.addEventListener('input', function () { base = +range.value; render(); });
+    $$('[data-ts-ratios] button', card).forEach(function (b) {
+      b.addEventListener('click', function () {
+        ratio = parseFloat(b.getAttribute('data-r'));
+        $$('[data-ts-ratios] button', card).forEach(function (x) { x.classList.toggle('on', x === b); });
+        render();
+      });
+    });
+    copyBtn($('[data-ts-copy]', card), function () {
+      var names = ['display', 'h1', 'h2', 'h3', 'body', 'caption'];
+      return ':root {\n' + rows.map(function (r, i) {
+        return '  --fs-' + names[i] + ': ' + Math.round(base * Math.pow(ratio, r[1])) + 'px;';
+      }).join('\n') + '\n}';
+    });
+    render();
+  }
+
+  /* ---------------- 12 accent ramp ---------------- */
+  function initRP(card) {
+    var bar = $('[data-rp-bar]', card), foot = $('[data-rp-foot]', card), hue = $('[data-rp-hue]', card);
+    var steps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900];
+    var L = [96, 92, 86, 79, 70, 60, 50, 40, 31, 22];
+    var S = [34, 42, 50, 56, 58, 58, 56, 52, 46, 40];
+    var hexes = [];
+    function render() {
+      var h = +hue.value;
+      $('[data-rp-huev]', card).textContent = h + '\u00B0';
+      hexes = L.map(function (l, i) { return hsl2hex(h, S[i], l); });
+      bar.innerHTML = hexes.map(function (c, i) {
+        return '<div class="rp-sw" data-hex="' + c.toUpperCase() + '" style="background:' + c + ';color:' + inkOn(c) + '" title="' + c.toUpperCase() + '"><b>' + steps[i] + '</b></div>';
+      }).join('');
+      foot.innerHTML = hexes.map(function (c) { return '<span>' + c.toUpperCase().replace('#', '') + '</span>'; }).join('');
+      $('[data-rp-bg]', card).style.background = hexes[2];
+      $('[data-rp-surface]', card).style.background = hexes[9];
+      $('[data-rp-accent]', card).style.background = hexes[6];
+      $$('.rp-sw', bar).forEach(function (sw) {
+        sw.addEventListener('click', function () {
+          copyText(sw.getAttribute('data-hex'));
+          var b = $('b', sw), t = b.textContent;
+          b.textContent = 'copied'; setTimeout(function () { b.textContent = t; }, 800);
+        });
+      });
+    }
+    hue.addEventListener('input', render);
+    copyBtn($('[data-rp-copy]', card), function () {
+      return ':root {\n' + steps.map(function (s, i) { return '  --accent-' + s + ': ' + hexes[i].toUpperCase() + ';'; }).join('\n') + '\n}';
+    });
+    render();
+  }
+
+  /* ---------------- 13 shadow stack ---------------- */
+  function initSH(card) {
+    var range = $('[data-sh-range]', card), stageCard = $('[data-sh-card]', card), code = $('[data-sh-code]', card);
+    function build(e) {
+      var a = Math.max(0, e);
+      return [
+        '0 ' + (1 * a).toFixed(1) + 'px ' + (2 * a).toFixed(1) + 'px rgba(0,0,0,.05)',
+        '0 ' + (2 * a).toFixed(1) + 'px ' + (6 * a).toFixed(1) + 'px rgba(0,0,0,.05)',
+        '0 ' + (5 * a).toFixed(1) + 'px ' + (14 * a).toFixed(1) + 'px rgba(0,0,0,.06)'
+      ];
+    }
+    function render() {
+      var e = parseFloat(range.value), layers = build(e);
+      $('[data-sh-val]', card).textContent = e.toFixed(1);
+      stageCard.style.boxShadow = layers.join(', ');
+      code.textContent = 'box-shadow:\n  ' + layers.join(',\n  ') + ';';
+    }
+    range.addEventListener('input', render);
+    copyBtn($('[data-sh-copy]', card), function () { return 'box-shadow: ' + build(parseFloat(range.value)).join(', ') + ';'; });
+    render();
+  }
+
+  /* ---------------- 14 nested radius ---------------- */
+  function initRD(card) {
+    var outerIn = $('[data-rd-outer-in]', card), padIn = $('[data-rd-pad]', card);
+    var outerEl = $('[data-rd-outer]', card), innerEl = $('[data-rd-inner]', card), out = $('[data-rd-out]', card);
+    function render() {
+      var o = +outerIn.value, p = +padIn.value, inner = Math.max(0, o - p);
+      $('[data-rd-ov]', card).textContent = o + 'px';
+      $('[data-rd-pv]', card).textContent = p + 'px';
+      outerEl.style.borderRadius = o + 'px';
+      outerEl.style.padding = p + 'px';
+      innerEl.style.borderRadius = inner + 'px';
+      out.innerHTML = 'inner = ' + o + ' \u2212 ' + p + ' = <b>' + inner + 'px</b>';
+    }
+    outerIn.addEventListener('input', render);
+    padIn.addEventListener('input', render);
+    copyBtn($('[data-rd-copy]', card), function () {
+      var o = +outerIn.value, p = +padIn.value;
+      return 'border-radius: ' + o + 'px;\npadding: ' + p + 'px;\n/* inner */ border-radius: ' + Math.max(0, o - p) + 'px;';
+    });
+    render();
+  }
+
+  /* ---------------- 15 button lab ---------------- */
+  function initBL(card) {
+    var btn = $('[data-bl-btn]', card), txt = $('[data-bl-txt]', card), input = $('[data-bl-in]', card);
+    var icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    var busy = false;
+    function setIdle() {
+      busy = false;
+      btn.classList.remove('is-loading');
+      btn.disabled = false;
+      btn.innerHTML = icon + '<span class="bl-txt" data-bl-txt>' + (input.value || 'Save changes') + '</span>';
+      txt = $('[data-bl-txt]', card);
+    }
+    function setLoading() {
+      busy = true;
+      btn.classList.add('is-loading');
+      btn.innerHTML = '<span class="bl-spin" aria-hidden="true"></span><span class="bl-txt" data-bl-txt>Saving</span>';
+    }
+    function setOff() { btn.disabled = true; btn.classList.remove('is-loading'); }
+    input.addEventListener('input', function () { if (!busy) { var t = $('.bl-txt', btn); if (t) t.textContent = input.value || 'Save changes'; } });
+    btn.addEventListener('click', function () {
+      if (busy || btn.disabled) return;
+      setLoading();
+      setTimeout(setIdle, 1200);
+    });
+    $$('[data-bl-states] button', card).forEach(function (b) {
+      b.addEventListener('click', function () {
+        $$('[data-bl-states] button', card).forEach(function (x) { x.classList.toggle('on', x === b); });
+        var s = b.getAttribute('data-bl-state');
+        if (s === 'loading') setLoading();
+        else if (s === 'off') { setOff(); btn.innerHTML = icon + '<span class="bl-txt">' + (input.value || 'Save changes') + '</span>'; }
+        else if (s === 'long') { input.value = 'Save these changes and publish them now'; setIdle(); }
+        else { setIdle(); }
+      });
+    });
+    copyBtn($('[data-bl-copy]', card), function () {
+      return '.btn {\n  padding: .62em 1.05em;   /* sides follow the text */\n  border-radius: 9px;\n  background-image: linear-gradient(180deg, rgba(255,255,255,.14), transparent 62%);\n  box-shadow: inset 0 1px 0 rgba(255,255,255,.22),\n              inset 0 -1px 0 rgba(0,0,0,.18),\n              0 1px 2px rgba(0,0,0,.16),\n              0 4px 12px rgba(0,0,0,.06);\n}\n.btn:active { transform: scale(.96); }';
+    });
+  }
+
+  /* ---------------- 16 easing curve ---------------- */
+  function initEZ(card) {
+    var svg = $('[data-ez-svg]', card), path = $('[data-ez-path]', card);
+    var h1 = $('[data-ez-h1]', card), h2 = $('[data-ez-h2]', card);
+    var l1 = $('[data-ez-l1]', card), l2 = $('[data-ez-l2]', card);
+    var code = $('[data-ez-code]', card), dot = $('[data-ez-dot]', card), ghost = $('[data-ez-ghost]', card);
+    var track = $('.ez-track', card);
+    var P = [0.22, 1, 0.36, 1];
+    var anim = null, animG = null;
+    function px(x) { return x * 200; }
+    function py(y) { return 110 - y * 100; }
+    function draw() {
+      path.setAttribute('d', 'M0 110 C' + px(P[0]) + ' ' + py(P[1]) + ', ' + px(P[2]) + ' ' + py(P[3]) + ', 200 10');
+      h1.setAttribute('cx', px(P[0])); h1.setAttribute('cy', py(P[1]));
+      h2.setAttribute('cx', px(P[2])); h2.setAttribute('cy', py(P[3]));
+      l1.setAttribute('x2', px(P[0])); l1.setAttribute('y2', py(P[1]));
+      l2.setAttribute('x2', px(P[2])); l2.setAttribute('y2', py(P[3]));
+      var e = 'cubic-bezier(' + P.map(function (v) { return Math.round(v * 100) / 100; }).join(', ') + ')';
+      code.textContent = 'animation-timing-function: ' + e + ';';
+      run(e);
+    }
+    function run(easing) {
+      if (!dot.animate) return;
+      if (anim) { anim.cancel(); anim = null; }
+      if (animG) { animG.cancel(); animG = null; }
+      var w = Math.max(40, track.clientWidth - 26);
+      if (REDUCE) { dot.style.transform = 'translateX(0px)'; return; }
+      anim = dot.animate([{ transform: 'translateX(0px)' }, { transform: 'translateX(' + w + 'px)' }], { duration: 900, easing: easing, iterations: Infinity, fill: 'both' });
+      animG = ghost.animate([{ transform: 'translateX(0px)' }, { transform: 'translateX(' + w + 'px)' }], { duration: 900, easing: 'linear', iterations: Infinity, fill: 'both' });
+    }
+    function toSvg(e) {
+      var r = svg.getBoundingClientRect();
+      return { x: clamp((e.clientX - r.left) / r.width, 0, 1), y: clamp(1 - (e.clientY - r.top) / r.height, -0.25, 1.25) };
+    }
+    function drag(handle, idx) {
+      handle.addEventListener('pointerdown', function (e) {
+        e.preventDefault();
+        handle.setPointerCapture(e.pointerId);
+        function move(ev) {
+          var p = toSvg(ev);
+          P[idx * 2] = Math.round(p.x * 100) / 100;
+          P[idx * 2 + 1] = Math.round(p.y * 100) / 100;
+          draw();
+        }
+        function up() {
+          handle.removeEventListener('pointermove', move);
+          handle.removeEventListener('pointerup', up);
+        }
+        handle.addEventListener('pointermove', move);
+        handle.addEventListener('pointerup', up);
+      });
+    }
+    drag(h1, 0); drag(h2, 1);
+    $$('[data-ez-presets] button', card).forEach(function (b) {
+      b.addEventListener('click', function () {
+        P = b.getAttribute('data-c').split(',').map(parseFloat);
+        $$('[data-ez-presets] button', card).forEach(function (x) { x.classList.toggle('on', x === b); });
+        draw();
+      });
+    });
+    copyBtn($('[data-ez-copy]', card), function () {
+      return 'cubic-bezier(' + P.map(function (v) { return Math.round(v * 100) / 100; }).join(', ') + ')';
+    });
+    window.addEventListener('resize', function () { run('cubic-bezier(' + P.join(',') + ')'); });
+    draw();
+  }
+
+  /* ---------------- 17 colour blend ---------------- */
+  function initOK(card) {
+    var a = $('[data-ok-a]', card), b = $('[data-ok-b]', card);
+    function s2l(c) { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+    function l2s(c) { var v = c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055; return clamp(Math.round(v * 255), 0, 255); }
+    function toOk(rgb) {
+      var R = s2l(rgb[0]), G = s2l(rgb[1]), B = s2l(rgb[2]);
+      var l = 0.4122214708 * R + 0.5363325363 * G + 0.0514459929 * B;
+      var m = 0.2119034982 * R + 0.6806995451 * G + 0.1073969566 * B;
+      var s = 0.0883024619 * R + 0.2817188376 * G + 0.6299787005 * B;
+      var l_ = Math.cbrt(l), m_ = Math.cbrt(m), s_ = Math.cbrt(s);
+      return [0.2104542553 * l_ + 0.7936177850 * m_ - 0.0040720468 * s_,
+        1.9779984951 * l_ - 2.4285922050 * m_ + 0.4505937099 * s_,
+        0.0259040371 * l_ + 0.7827717662 * m_ - 0.8086757660 * s_];
+    }
+    function fromOk(lab) {
+      var l_ = lab[0] + 0.3963377774 * lab[1] + 0.2158037573 * lab[2];
+      var m_ = lab[0] - 0.1055613458 * lab[1] - 0.0638541728 * lab[2];
+      var s_ = lab[0] - 0.0894841775 * lab[1] - 1.2914855480 * lab[2];
+      var l = l_ * l_ * l_, m = m_ * m_ * m_, s = s_ * s_ * s_;
+      return [l2s(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s),
+        l2s(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s),
+        l2s(-0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s)];
+    }
+    function hex(rgb) {
+      return '#' + rgb.map(function (v) { var s = clamp(Math.round(v), 0, 255).toString(16); return s.length === 1 ? '0' + s : s; }).join('').toUpperCase();
+    }
+    function polar(lab) { var C = Math.sqrt(lab[1] * lab[1] + lab[2] * lab[2]); var H = Math.atan2(lab[2], lab[1]) * 180 / Math.PI; if (H < 0) H += 360; return [lab[0], C, H]; }
+    function fromPolar(q) { var r = q[2] * Math.PI / 180; return [q[0], Math.cos(r) * q[1], Math.sin(r) * q[1]]; }
+    function render() {
+      var A = hex2rgb(a.value), B = hex2rgb(b.value);
+      var srgb = [], oklab = [];
+      var pa = polar(toOk(A)), pb = polar(toOk(B));
+      var dh = ((pb[2] - pa[2] + 540) % 360) - 180;
+      for (var i = 0; i <= 12; i++) {
+        var t = i / 12;
+        srgb.push(hex([A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t, A[2] + (B[2] - A[2]) * t]));
+        oklab.push(hex(fromOk(fromPolar([pa[0] + (pb[0] - pa[0]) * t, pa[1] + (pb[1] - pa[1]) * t, pa[2] + dh * t]))));
+      }
+      $('[data-ok-g-srgb]', card).style.background = 'linear-gradient(90deg,' + srgb.join(',') + ')';
+      $('[data-ok-g-oklch]', card).style.background = 'linear-gradient(90deg,' + oklab.join(',') + ')';
+      $('[data-ok-mid-srgb]', card).style.background = srgb[6];
+      $('[data-ok-mid-oklch]', card).style.background = oklab[6];
+      $('[data-ok-hex-srgb]', card).textContent = srgb[6];
+      $('[data-ok-hex-oklch]', card).textContent = oklab[6];
+    }
+    a.addEventListener('input', render); b.addEventListener('input', render);
+    copyBtn($('[data-ok-copy]', card), function () {
+      return 'background: linear-gradient(90deg in oklch, ' + a.value.toUpperCase() + ', ' + b.value.toUpperCase() + ');';
+    });
+    render();
+  }
+
+  /* ---------------- 18 jump palette ---------------- */
+  function initCPL(card) {
+    var input = $('[data-cpl-in]', card), list = $('[data-cpl-list]', card);
+    var items = $$('.lab-card').map(function (c) {
+      var nm = $('.lab-name', c), nu = $('.lab-num', c);
+      var panel = c.closest('.pv-panel');
+      return { name: nm ? nm.textContent : '', num: nu ? nu.textContent : '', tab: panel ? panel.id.replace('panel-', '') : '1', el: c };
+    }).filter(function (i) { return i.name; });
+    $('[data-cpl-count]', card).textContent = items.length;
+    var shown = [], active = 0;
+    function render() {
+      var q = input.value.trim().toLowerCase();
+      shown = items.filter(function (i) { return !q || i.name.toLowerCase().indexOf(q) > -1 || i.num.indexOf(q) > -1; }).slice(0, 8);
+      if (active >= shown.length) active = Math.max(0, shown.length - 1);
+      if (!shown.length) { list.innerHTML = '<li class="cp-empty" aria-disabled="true">No card by that name</li>'; return; }
+      list.innerHTML = shown.map(function (i, k) {
+        return '<li role="option" data-k="' + k + '" aria-selected="' + (k === active) + '"><span class="x-lbl">' + i.num + '</span><b>' + i.name + '</b><em>tab ' + i.tab + '</em></li>';
+      }).join('');
+      $$('li[data-k]', list).forEach(function (li) {
+        li.addEventListener('mousedown', function (e) { e.preventDefault(); go(shown[+li.getAttribute('data-k')]); });
+        li.addEventListener('mouseenter', function () { active = +li.getAttribute('data-k'); paint(); });
+      });
+    }
+    function paint() {
+      $$('li[data-k]', list).forEach(function (li) { li.setAttribute('aria-selected', +li.getAttribute('data-k') === active); });
+    }
+    function go(item) {
+      if (!item) return;
+      showTab(item.tab);
+      setTimeout(function () {
+        try { item.el.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'center' }); } catch (e) { item.el.scrollIntoView(); }
+        item.el.classList.add('pv-flash');
+        setTimeout(function () { item.el.classList.remove('pv-flash'); }, 1500);
+      }, 60);
+      input.value = ''; active = 0; render();
+      input.blur();
+    }
+    input.addEventListener('input', function () { active = 0; render(); });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); active = Math.min(shown.length - 1, active + 1); paint(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); active = Math.max(0, active - 1); paint(); }
+      else if (e.key === 'Enter') { e.preventDefault(); go(shown[active]); }
+      else if (e.key === 'Escape') { input.value = ''; active = 0; render(); input.blur(); }
+    });
+    document.addEventListener('keydown', function (e) {
+      if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) {
+        var t = e.target;
+        if (t && /input|textarea/i.test(t.tagName)) return;
+        e.preventDefault();
+        showTab(card.closest('.pv-panel').id.replace('panel-', ''));
+        input.focus(); input.select();
+      }
+    });
+    render();
+  }
+
+  /* ---------------- 19 hold to confirm ---------------- */
+  function initHC(card) {
+    var btn = $('[data-hc-btn]', card), ring = $('[data-hc-ring]', card);
+    var title = $('[data-hc-title]', card), msg = $('[data-hc-msg]', card);
+    var LEN = 1000, raf = 0, t0 = 0, done = false;
+    var CIRC = 186;
+    function setP(p) { ring.style.strokeDashoffset = String(CIRC * (1 - p)); }
+    function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } setP(0); }
+    function tick(now) {
+      var p = clamp((now - t0) / LEN, 0, 1);
+      setP(p);
+      if (p < 1) { raf = requestAnimationFrame(tick); return; }
+      raf = 0; done = true;
+      btn.classList.add('done');
+      title.textContent = 'Project deleted';
+      msg.textContent = 'That is what a held action looks like. It resets in a moment.';
+      setTimeout(function () {
+        done = false; btn.classList.remove('done');
+        title.textContent = 'Delete project';
+        msg.textContent = 'Hold the button for one second.';
+        setP(0);
+      }, 2600);
+    }
+    function start(e) {
+      if (done) return;
+      if (e && e.cancelable) e.preventDefault();
+      t0 = performance.now(); raf = requestAnimationFrame(tick);
+      msg.textContent = 'Keep holding\u2026';
+    }
+    function cancel() { if (!done) { stop(); msg.textContent = 'Let go early and nothing happens.'; } }
+    btn.addEventListener('pointerdown', start);
+    btn.addEventListener('pointerup', cancel);
+    btn.addEventListener('pointerleave', cancel);
+    btn.addEventListener('pointercancel', cancel);
+    btn.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); start(); } });
+    btn.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Enter') cancel(); });
+    btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  }
+
+  /* ---------------- 20 toast stack ---------------- */
+  function initTO(card) {
+    var stage = $('[data-to-stage]', card);
+    var icons = {
+      ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+      warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5l8.5 15h-17z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg>',
+      info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 8h.01"/></svg>'
+    };
+    var text = {
+      ok: 'Saved to your projects.',
+      warn: 'That file is too large to upload.',
+      info: 'Two more cards are in tab three.'
+    };
+    function dismiss(el) {
+      if (!el || el.classList.contains('out')) return;
+      el.classList.add('out');
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 320);
+    }
+    function wire(el) {
+      var x = $('button', el);
+      if (x) x.addEventListener('click', function () { dismiss(el); });
+      setTimeout(function () { dismiss(el); }, 4000);
+    }
+    $$('.to-item', stage).forEach(function (el) {
+      var x = $('button', el);
+      if (x) x.addEventListener('click', function () { dismiss(el); });
+    });
+    $$('[data-to]', card).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var kind = b.getAttribute('data-to');
+        var el = document.createElement('div');
+        el.className = 'to-item' + (kind === 'ok' ? '' : ' ' + kind);
+        el.innerHTML = icons[kind] + '<p>' + text[kind] + '</p><button type="button" aria-label="Dismiss">&#10005;</button>';
+        var live = $$('.to-item', stage).filter(function (n) { return !n.classList.contains('out'); });
+        if (live.length >= 4) dismiss(live[0]);
+        stage.appendChild(el);
+        wire(el);
+      });
+    });
+  }
+
+  /* ---------------- 21 count up ---------------- */
+  function initCU(card) {
+    var cells = $$('[data-cu-n]', card);
+    function play() {
+      cells.forEach(function (el) {
+        var to = parseFloat(el.getAttribute('data-cu-n'));
+        var dec = +(el.getAttribute('data-cu-dec') || 0);
+        var suf = el.getAttribute('data-cu-suf') || '';
+        var t0 = performance.now(), dur = 1150;
+        function step(now) {
+          var p = clamp((now - t0) / dur, 0, 1);
+          var e = 1 - Math.pow(1 - p, 3);
+          el.textContent = commas(to * e, dec) + suf;
+          if (p < 1) requestAnimationFrame(step);
+          else el.textContent = commas(to, dec) + suf;
+        }
+        requestAnimationFrame(step);
+      });
+    }
+    var replay = $('[data-cu-replay]', card);
+    if (replay) replay.addEventListener('click', play);
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (en) { if (en.isIntersecting) { play(); io.disconnect(); } });
+      }, { threshold: 0.35 });
+      io.observe(card);
+    } else { play(); }
+  }
+
+  /* ---------------- 22 marquee ---------------- */
+  function initMQ(card) {
+    var chips = ['8pt grid', 'tabular-nums', ':has()', 'cubic-bezier(.22,1,.36,1)', 'mask-image', '@starting-style', 'scroll-timeline', 'OKLCH', 'text-wrap: balance', 'nested radius', 'one accent ramp', 'three spacing values'];
+    var rows = $$('[data-mq-run]', card);
+    rows.forEach(function (run) {
+      var html = chips.map(function (c) { return '<span class="mq-chip">' + c + '</span>'; }).join('');
+      run.innerHTML = html + html;
+    });
+    var speed = $('[data-mq-speed]', card);
+    function apply() {
+      var v = +speed.value;
+      $('[data-mq-sv]', card).textContent = v + 's';
+      $$('.mq', card).forEach(function (m) { m.style.setProperty('--mq-dur', v + 's'); });
+    }
+    if (speed) { speed.addEventListener('input', apply); apply(); }
+  }
+
+  /* ---------------- 23 3D ring ---------------- */
+  function initR3(card) {
+    var view = $('[data-r3-view]', card), stage = $('[data-r3-stage]', card);
+    var faces = ['Churn', 'Flight fares', 'Nassau', 'Coffee', 'Attendance', 'Portfolio', 'Reels', 'Lab'];
+    var rot = 0, drag = null;
+    stage.innerHTML = faces.map(function (f, i) {
+      return '<div class="r3-face" data-i="' + i + '"><b>' + f + '</b><i></i><span>' + String(i + 1).padStart(2, '0') + ' / 08</span></div>';
+    }).join('');
+    var els = $$('.r3-face', stage);
+    function radius() { return clamp(view.clientWidth * 0.40, 104, 158); }
+    function place() {
+      var R = radius();
+      stage.style.transform = 'translateZ(-' + R + 'px) rotateY(' + rot + 'deg)';
+      els.forEach(function (el, i) { el.style.transform = 'rotateY(' + (i * 45) + 'deg) translateZ(' + R + 'px)'; });
+    }
+    function spin(d) { rot += d; place(); }
+    view.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, r: rot }; view.setPointerCapture(e.pointerId); });
+    view.addEventListener('pointermove', function (e) { if (!drag) return; rot = drag.r + (e.clientX - drag.x) * 0.45; place(); });
+    view.addEventListener('pointerup', function () { drag = null; });
+    view.addEventListener('pointercancel', function () { drag = null; });
+    view.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); spin(-45); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); spin(45); }
+    });
+    view.tabIndex = 0;
+    $('[data-r3-prev]', card).addEventListener('click', function () { spin(-45); });
+    $('[data-r3-next]', card).addEventListener('click', function () { spin(45); });
+    window.addEventListener('resize', place);
+    place();
+  }
+
+  /* ---------------- 24 scroll header ---------------- */
+  function initSDR(card) {
+    var view = $('[data-sdr]', card), head = $('[data-sdr-head]', card);
+    var mode = $('[data-sdr-mode]', card);
+    var native = !!(window.CSS && CSS.supports && CSS.supports('animation-timeline', 'scroll()'));
+    if (native) { mode.textContent = 'CSS'; return; }
+    mode.textContent = 'JS';
+    view.addEventListener('scroll', function () {
+      head.classList.toggle('small', view.scrollTop > 40);
+    }, { passive: true });
+  }
+
+  /* ---------------- 25 wave loader ---------------- */
+  function initWV(card) {
+    var fill = $('[data-wv-fill]', card), out = $('[data-wv-p]', card), run = $('[data-wv-run]', card);
+    var raf = 0;
+    function go() {
+      if (raf) cancelAnimationFrame(raf);
+      var t0 = performance.now(), dur = 2400;
+      function step(now) {
+        var p = clamp((now - t0) / dur, 0, 1);
+        fill.style.width = (p * 100).toFixed(1) + '%';
+        out.textContent = Math.round(p * 100) + '%';
+        if (p < 1) raf = requestAnimationFrame(step);
+        else {
+          raf = 0;
+          setTimeout(function () { fill.style.width = '0%'; out.textContent = '0%'; }, 700);
+        }
+      }
+      raf = requestAnimationFrame(step);
+    }
+    var loop = 0, visible = false;
+    function cycle() { if (!visible) return; go(); loop = setTimeout(cycle, 3400); }
+    run.addEventListener('click', function () { clearTimeout(loop); go(); });
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (en) {
+          visible = en.isIntersecting;
+          if (visible) { if (!loop) cycle(); }
+          else { clearTimeout(loop); loop = 0; }
+        });
+      }, { threshold: 0.3 });
+      io.observe(card);
+    } else { visible = true; cycle(); }
+  }
+
+  /* ---------------- 26 gradient border ---------------- */
+  function initGB(card) {
+    var btn = $('[data-gb-btn]', card), support = $('[data-gb-support]', card);
+    var ok = !!(window.CSS && CSS.supports && (CSS.supports('background-clip', 'border-area') || CSS.supports('background-clip', 'border-area ') || CSS.supports('-webkit-background-clip', 'border-area')));
+    support.textContent = ok ? 'yes' : 'no, fallback';
+    function set(kind) {
+      btn.classList.toggle('new', kind === 'new');
+      btn.classList.toggle('old', kind === 'old');
+      $$('[data-gb]', card).forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-gb') === kind); });
+    }
+    $$('[data-gb]', card).forEach(function (b) {
+      b.addEventListener('click', function () { set(b.getAttribute('data-gb')); });
+    });
+    set(ok ? 'new' : 'old');
+  }
+
+  /* ---------------- 27 word reveal ---------------- */
+  function initSX(card) {
+    var head = $('[data-sx-head]', card);
+    var words = head.textContent.trim().split(/\s+/);
+    head.innerHTML = words.map(function (w, i) {
+      return '<span class="sx-w"><span class="sx-i" style="transition-delay:' + (i * 55) + 'ms">' + w + '</span></span>' + (i < words.length - 1 ? ' ' : '');
+    }).join('');
+    head.classList.add('sx-ready');
+    function play() { head.classList.add('in'); }
+    function reset() { head.classList.remove('in'); }
+    setTimeout(play, 2200);
+    var replay = $('[data-sx-replay]', card);
+    replay.addEventListener('click', function () {
+      reset();
+      setTimeout(play, REDUCE ? 10 : 60);
+    });
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (en) { if (en.isIntersecting) { play(); io.disconnect(); } });
+      }, { threshold: 0.4 });
+      io.observe(head);
+    } else { play(); }
+  }
+
+  /* ---------------- 28 before and after ---------------- */
+  function initBA(card) {
+    var view = $('[data-ba-view]', card);
+    var dragging = false;
+    function set(p) { view.style.setProperty('--ba', clamp(p, 0, 100) + '%'); }
+    function fromEvent(e) {
+      var r = view.getBoundingClientRect();
+      set(((e.clientX - r.left) / r.width) * 100);
+    }
+    view.addEventListener('pointerdown', function (e) { dragging = true; view.setPointerCapture(e.pointerId); fromEvent(e); });
+    view.addEventListener('pointermove', function (e) { if (dragging) fromEvent(e); });
+    view.addEventListener('pointerup', function () { dragging = false; });
+    view.addEventListener('pointercancel', function () { dragging = false; });
+    view.tabIndex = 0;
+    view.setAttribute('role', 'slider');
+    view.setAttribute('aria-label', 'Before and after divider');
+    view.setAttribute('aria-valuemin', '0');
+    view.setAttribute('aria-valuemax', '100');
+    view.addEventListener('keydown', function (e) {
+      var cur = parseFloat(getComputedStyle(view).getPropertyValue('--ba')) || 50;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); set(cur - 5); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); set(cur + 5); }
+    });
+    set(50);
+  }
+
+  /* ---------------- 29 card stack ---------------- */
+  function initST(card) {
+    var view = $('[data-st-view]', card);
+    var data = [
+      { t: 'Churn model', s: 'Gradient boosting on a 7k-row customer table.', k: 'Project' },
+      { t: 'Flight fares', s: 'A month of fares, scraped and compared.', k: 'Project' },
+      { t: 'Nassau Candy', s: 'Margin by region, on one screen.', k: 'Dashboard' },
+      { t: 'Coffee telemetry', s: 'Sensor readings, cleaned and charted.', k: 'Study' }
+    ];
+    view.innerHTML = data.map(function (d) {
+      return '<div class="st-card"><em>' + d.k + '</em><b>' + d.t + '</b><span>' + d.s + '</span></div>';
+    }).join('');
+    var cards = $$('.st-card', view);
+    var order = cards.slice();
+    function layout() {
+      order.forEach(function (c, i) {
+        var d = Math.min(i, 3);
+        c.style.transform = 'translateY(' + (d * 13) + 'px) scale(' + (1 - d * 0.055) + ') rotate(' + (d ? (d % 2 ? 2 : -2) : 0) + 'deg)';
+        c.style.zIndex = String(20 - i);
+        c.style.opacity = i > 3 ? '0' : '1';
+        c.classList.toggle('top', i === 0);
+      });
+    }
+    function throwOut(dir) {
+      var top = order[0];
+      top.style.transition = 'transform .34s cubic-bezier(.22,1,.36,1), opacity .3s ease';
+      top.style.transform = 'translate(' + (dir * 190) + 'px, 10px) rotate(' + (dir * 14) + 'deg)';
+      top.style.opacity = '0';
+      setTimeout(function () {
+        top.style.transition = 'none';
+        order.push(order.shift());
+        layout();
+        setTimeout(function () { top.style.transition = ''; }, 20);
+      }, REDUCE ? 0 : 300);
+    }
+    var drag = null;
+    view.addEventListener('pointerdown', function (e) {
+      drag = { x: e.clientX, y: e.clientY, moved: 0 };
+      order[0].style.transition = 'none';
+      view.setPointerCapture(e.pointerId);
+    });
+    view.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      drag.moved = Math.max(drag.moved, Math.abs(dx));
+      order[0].style.transform = 'translate(' + dx + 'px,' + dy * 0.35 + 'px) rotate(' + dx * 0.05 + 'deg)';
+    });
+    view.addEventListener('pointerup', function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x;
+      order[0].style.transition = '';
+      drag = null;
+      if (Math.abs(dx) > 62) throwOut(dx > 0 ? 1 : -1);
+      else { layout(); if (Math.abs(dx) < 6) throwOut(1); }
+    });
+    view.addEventListener('pointercancel', function () { if (drag) { drag = null; layout(); } });
+    view.tabIndex = 0;
+    view.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); throwOut(-1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); throwOut(1); }
+    });
+    layout();
+  }
+
+  /* ---------------- 30 cut shapes ---------------- */
+  function initMS(card) {
+    var svg = function (inner, vb) {
+      return "url(\"data:image/svg+xml;utf8," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 " + (vb || '100 100') + "'>" + inner + "</svg>") + "\")";
+    };
+    var petal = '';
+    for (var i = 0; i < 8; i++) {
+      var a = i * Math.PI / 4;
+      petal += "<circle cx='" + (50 + Math.cos(a) * 27).toFixed(1) + "' cy='" + (50 + Math.sin(a) * 27).toFixed(1) + "' r='23' fill='%23000'/>";
+    }
+    var scallop = '';
+    for (var j = 0; j < 12; j++) {
+      var b = j * Math.PI / 6;
+      scallop += "<circle cx='" + (50 + Math.cos(b) * 33).toFixed(1) + "' cy='" + (50 + Math.sin(b) * 33).toFixed(1) + "' r='16' fill='%23000'/>";
+    }
+    var shapes = {
+      Flower: svg("<g fill='%23000'>" + petal + "<circle cx='50' cy='50' r='34'/></g>"),
+      Scallop: svg("<g fill='%23000'>" + scallop + "<circle cx='50' cy='50' r='40'/></g>"),
+      Squircle: svg("<path d='M50 2 C86 2 98 14 98 50 C98 86 86 98 50 98 C14 98 2 86 2 50 C2 14 14 2 50 2 Z' fill='%23000'/>"),
+      Arch: svg("<path d='M0 100 V46 A50 44 0 0 1 100 46 V100 Z' fill='%23000'/>"),
+      Leaf: svg("<path d='M50 2 C88 22 98 62 50 98 C2 62 12 22 50 2 Z' fill='%23000'/>"),
+      Blob: svg("<path d='M52 3 C76 1 96 18 96 44 C96 72 74 97 47 97 C21 97 3 76 4 50 C5 24 28 5 52 3 Z' fill='%23000'/>")
+    };
+    var tile = $('[data-ms-tile]', card), av1 = $('[data-ms-av1]', card), av2 = $('[data-ms-av2]', card);
+    var chips = $('[data-ms-chips]', card), current = 'Flower';
+    chips.innerHTML = Object.keys(shapes).map(function (k) {
+      return '<button type="button" data-s="' + k + '"' + (k === current ? ' class="on"' : '') + '>' + k + '</button>';
+    }).join('');
+    function apply(name) {
+      current = name;
+      var v = shapes[name];
+      [tile, av1, av2].forEach(function (el) {
+        el.style.maskImage = v; el.style.webkitMaskImage = v;
+        el.style.maskSize = '100% 100%'; el.style.webkitMaskSize = '100% 100%';
+        el.style.maskRepeat = 'no-repeat'; el.style.webkitMaskRepeat = 'no-repeat';
+      });
+      $$('[data-ms-chips] button', card).forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-s') === name); });
+    }
+    chips.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      apply(b.getAttribute('data-s'));
+    });
+    copyBtn($('[data-ms-copy]', card), function () {
+      return 'mask-image: ' + shapes[current] + ';\nmask-size: 100% 100%;\nmask-repeat: no-repeat;';
+    });
+    apply(current);
+  }
+
+  /* ---------------- boot ---------------- */
+  var inits = {
+    ts: initTS, rp: initRP, sh: initSH, rd: initRD, bl: initBL, ez: initEZ, ok: initOK,
+    cpl: initCPL, hc: initHC, to: initTO,
+    cu: initCU, mq: initMQ, r3: initR3, sdr: initSDR, wv: initWV, gb: initGB, sx: initSX,
+    ba: initBA, st: initST, ms: initMS
+  };
+  $$('[data-widget]').forEach(function (card) {
+    var fn = inits[card.getAttribute('data-widget')];
+    if (fn) { try { fn(card); } catch (e) { console.error('lab card', card.getAttribute('data-widget'), e); } }
+  });
 })();
 
 </script>
