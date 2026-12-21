@@ -159,8 +159,10 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
 .pk5 .big div{flex:1;border-radius:9px;height:38px;display:flex;align-items:center;justify-content:center;font-family:var(--font-sans);font-size:0.62rem;font-weight:600;letter-spacing:0.08em;box-shadow:inset 0 0 0 1px rgba(0,0,0,0.07)}
 
 /* ---------- experiment controls ---------- */
-.lab-range{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:3px;background:var(--border-warm);outline:none;margin:0.35rem 0}
-.lab-range::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:var(--accent-moss);border:2px solid var(--bg-warm-card);box-shadow:0 1px 5px rgba(0,0,0,0.18);cursor:pointer}
+.lab-range{-webkit-appearance:none;appearance:none;width:100%;height:24px;border-radius:0;background:transparent;outline:none;margin:-.2rem 0;cursor:pointer;touch-action:pan-y}
+.lab-range::-webkit-slider-runnable-track{height:4px;border-radius:3px;background:var(--border-warm)}
+.lab-range::-moz-range-track{height:4px;border-radius:3px;background:var(--border-warm)}
+.lab-range::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;margin-top:-5.5px;border-radius:50%;background:var(--accent-moss);border:2px solid var(--bg-warm-card);box-shadow:0 1px 5px rgba(0,0,0,0.18);cursor:pointer}
 .lab-range::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--accent-moss);border:2px solid var(--bg-warm-card);cursor:pointer}
 .lab-ctl{display:flex;align-items:center;gap:0.55rem;font-size:0.68rem;color:var(--text-subtle);letter-spacing:0.04em}
 .lab-ctl b{color:var(--text-main);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:4.6rem;text-align:right}
@@ -574,18 +576,108 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
   .st-card,.r3-stage,.to-item{transition-duration:.01s}
 }
 
+
+/* ---------- rebuilt card parts: spacing, floating label, slider, squircle ---------- */
+.sp-demo{display:flex;flex-direction:column;border:1px dashed var(--border-warm);border-radius:10px;padding:.6rem;background:var(--bg-warm-card)}
+.sp-demo.grid{background-image:repeating-linear-gradient(to bottom,var(--border-subtle) 0 1px,transparent 1px 8px)}
+.sp-group{display:flex;flex-direction:column}
+.sp-lab{font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-subtle)}
+.sp-field{border:1px solid var(--border-warm);border-radius:7px;padding:.34rem .5rem;font-size:.62rem;color:var(--text-muted);background:var(--bg-cream)}
+.sp-note{margin:.1rem 0 0;font-size:.58rem;line-height:1.5;color:var(--text-subtle)}
+.sp-note.warn{color:var(--accent-amber)}
+.fl-field{position:relative;display:block;border:1px solid var(--border-warm);border-radius:8px;background:var(--bg-warm-card);padding:.72rem .6rem .38rem}
+.fl-input{width:100%;border:0;outline:0;background:transparent;font-family:var(--font-sans);font-size:.72rem;color:var(--text-main);padding:0}
+.fl-label{position:absolute;left:.6rem;top:.56rem;font-size:.68rem;color:var(--text-subtle);pointer-events:none;transform-origin:left top;transition:transform .18s ease,color .18s ease}
+.fl-field:focus-within .fl-label,.fl-input:not(:placeholder-shown)+.fl-label{transform:translateY(-.62rem) scale(.78);color:var(--accent-moss)}
+.fl-line{position:absolute;left:.6rem;right:.6rem;bottom:-1px;height:2px;background:var(--accent-moss);transform:scaleX(0);transform-origin:center;transition:transform .24s cubic-bezier(.22,1,.36,1)}
+.fl-field:focus-within .fl-line{transform:scaleX(1)}
+.fl-field.origin-left .fl-line{transform-origin:left center}
+.sl-wrap{position:relative;padding:.9rem 0 .7rem}
+.sl-track{position:relative;height:16px;border-radius:8px;background:var(--border-warm)}
+.sl-fill{position:absolute;inset:0 auto 0 0;width:var(--p,40%);border-radius:8px;background:var(--accent-moss)}
+.sl-handle{position:absolute;top:50%;left:calc(6px + (100% - 12px) * var(--pf,.4));width:4px;height:44px;margin-top:-22px;border-radius:2px;background:var(--text-main);transform:translateX(-50%);transition:box-shadow .15s ease}
+.sl-wrap:has(.sl-input:focus-visible) .sl-handle{box-shadow:0 0 0 3px var(--accent-moss-light)}
+.sl-input{position:absolute;left:0;top:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;-webkit-appearance:none;appearance:none;background:transparent}
+.sq-stage{display:flex;align-items:center;justify-content:center;padding:.5rem 0}
+.sq-box{width:104px;height:104px;background:var(--accent-moss);border-radius:28px;corner-shape:superellipse(2)}
+
+/* ---------- 15 button maths ---------- */
+.bm-stage{display:flex;justify-content:center;padding:.55rem 0 .4rem}
+.bm-btn{position:relative;display:inline-flex;align-items:center;gap:.42em;border:1px solid var(--accent-moss);border-radius:10px;background:var(--accent-moss);color:var(--bg-cream);font-family:var(--font-sans);font-size:15px;font-weight:600;line-height:1.15;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.18),0 2px 4px rgba(0,0,0,.16),0 10px 24px -10px var(--accent-moss);transition:transform .12s ease,filter .16s ease,opacity .16s ease}
+.bm-btn .bm-ico{width:1em;height:1em;flex:0 0 auto}
+.bm-btn.is-hover{filter:brightness(1.08)}
+.bm-btn.is-press{transform:scale(.96);box-shadow:inset 0 2px 6px rgba(0,0,0,.24),0 1px 2px rgba(0,0,0,.18)}
+.bm-btn.is-load [data-bm-label]{opacity:.35}
+.bm-btn.is-off{opacity:.45;cursor:not-allowed}
+.bm-spin{display:none;width:.85em;height:.85em;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;animation:bmspin .7s linear infinite}
+.bm-btn.is-load .bm-spin{display:inline-block}
+@keyframes bmspin{to{transform:rotate(360deg)}}
+.bm-text{width:100%;border:1px solid var(--border-warm);border-radius:8px;padding:.36rem .5rem;font-family:var(--font-sans);font-size:.66rem;color:var(--text-main);background:var(--bg-warm-card);margin-top:.1rem}
+.bm-math{display:flex;gap:.55rem;flex-wrap:wrap;font-size:.56rem;color:var(--text-subtle)}
+.bm-math b{color:var(--text-main);font-variant-numeric:tabular-nums}
+/* ---------- 21 twenty tells ---------- */
+.ba-stage{border-radius:10px;overflow:hidden}
+.ba-mock{position:relative;border-radius:10px;padding:.75rem .8rem;background:var(--bg-cream);border:1px solid transparent;overflow:hidden;transition:background .2s ease}
+.ba-mock.cream{background:#F7EFE0}
+.ba-mock.cardframe{border-color:var(--border-warm);box-shadow:0 8px 20px rgba(44,38,33,.09)}
+.ba-mock.serif .ba-h{font-family:Georgia,'Times New Roman',serif;font-style:normal}
+.ba-mock.fade{opacity:.6}
+.ba-glow{position:absolute;top:-46px;right:-34px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(194,142,58,.42),transparent 70%);filter:blur(16px);pointer-events:none}
+.ba-num{position:absolute;top:.45rem;right:.7rem;font-size:.5rem;letter-spacing:.14em;color:var(--text-subtle)}
+.ba-pill{display:inline-block;font-size:.45rem;letter-spacing:.1em;text-transform:uppercase;padding:.13rem .4rem;border-radius:999px;background:var(--accent-moss-soft);color:var(--accent-moss)}
+.ba-eyebrow{font-size:.45rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-moss);margin-top:.4rem}
+.ba-h{font-family:var(--font-serif);font-size:.98rem;line-height:1.14;margin:.24rem 0;color:var(--text-main);letter-spacing:-.012em}
+.ba-ital{font-style:italic;font-family:Georgia,serif}
+.ba-p{margin:0 0 .42rem;font-size:.6rem;color:var(--text-muted)}
+.ba-dot{color:var(--text-subtle);padding:0 .12em}
+.ba-stats{display:flex;align-items:center;gap:.42rem;margin-bottom:.45rem}
+.ba-stats b{font-family:var(--font-serif);font-size:.82rem;color:var(--text-main)}
+.ba-pulse{width:6px;height:6px;border-radius:50%;background:#37C46A;box-shadow:0 0 0 0 rgba(55,196,106,.6);animation:bapulse 1.6s ease-out infinite}
+@keyframes bapulse{to{box-shadow:0 0 0 10px rgba(55,196,106,0)}}
+.ba-spark{color:var(--accent-gold);font-size:.72rem}
+.ba-cta{border:0;border-radius:8px;background:var(--accent-moss);color:var(--bg-cream);font-family:var(--font-sans);font-size:.6rem;font-weight:600;padding:.42rem .62rem;cursor:pointer;min-height:28px}
+.ba-cards{display:flex;gap:.35rem;margin-top:.5rem}
+.ba-mini{flex:1;border:1px solid var(--border-warm);border-radius:7px;padding:.32rem;font-size:.5rem;color:var(--text-subtle);background:var(--bg-warm-card)}
+.ba-mini i{display:block;width:12px;height:12px;border-radius:3px;background:var(--accent-moss-soft);margin-bottom:.22rem}
+.ba-edge{position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent-gold)}
+.ba-dither{position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.16) 1px,transparent 1px);background-size:4px 4px;opacity:.18;pointer-events:none}
+.ba-chips{display:flex;flex-wrap:wrap;gap:.22rem;margin:.5rem 0 .1rem}
+.ba-chip{border:1px solid var(--border-warm);background:var(--bg-warm-card);color:var(--text-muted);font-family:var(--font-sans);font-size:.5rem;padding:.18rem .36rem;border-radius:6px;cursor:pointer;line-height:1.25;min-height:22px}
+.ba-chip:hover{border-color:var(--accent-moss-light);color:var(--accent-moss)}
+.ba-chip.off{opacity:.4;text-decoration:line-through}
+/* ---------- 26 unfolding FAB ---------- */
+.fb-stage{display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;gap:.45rem;padding:.5rem .1rem;min-height:158px}
+.fb-pills{display:flex;flex-direction:column;align-items:flex-end;gap:.38rem}
+.fb-pill{display:none;border:1px solid var(--border-warm);background:var(--bg-warm-card);color:var(--text-main);font-family:var(--font-sans);font-size:.62rem;font-weight:600;padding:.42rem .72rem;border-radius:999px;cursor:pointer;box-shadow:0 6px 16px rgba(44,38,33,.10);opacity:1;transform:none;transition:opacity .24s ease,transform .24s cubic-bezier(.22,1,.36,1),display .24s allow-discrete;transition-delay:calc(var(--i) * 45ms)}
+.fb-open .fb-pill{display:block}
+@starting-style{.fb-open .fb-pill{opacity:0;transform:translateY(12px) scale(.94)}}
+.fb-fab{width:52px;height:52px;border-radius:50%;border:0;background:var(--accent-moss);color:var(--bg-cream);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 22px -8px var(--accent-moss);transition:transform .2s ease}
+.fb-fab svg{width:22px;height:22px;transition:transform .26s cubic-bezier(.22,1,.36,1)}
+.fb-open .fb-fab svg{transform:rotate(45deg)}
+/* ---------- 27 frosted panel ---------- */
+.fr-stage{position:relative;border-radius:10px;overflow:hidden;min-height:158px;display:grid;place-items:center;padding:.7rem;isolation:isolate}
+.fr-bg{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px}
+.fr-bg span{display:grid;place-items:center;border-radius:8px;font-family:var(--font-serif);font-size:1rem;color:rgba(255,255,255,.92)}
+.fr-bg span:nth-child(1){background:#2E5339}.fr-bg span:nth-child(2){background:#C28E3A}.fr-bg span:nth-child(3){background:#B96A6A}
+.fr-bg span:nth-child(4){background:#2F7F7A}.fr-bg span:nth-child(5){background:#1D3A5F}.fr-bg span:nth-child(6){background:#6B4A32}
+.fr-panel{position:relative;z-index:1;width:min(238px,94%);border-radius:12px;padding:.72rem .82rem;background:rgba(250,246,238,.42);border:1px solid rgba(255,255,255,.5);box-shadow:0 10px 30px rgba(0,0,0,.2);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);transition:filter .2s ease,background .2s ease}
+.fr-panel b{font-family:var(--font-serif);font-size:.82rem;color:#231F1B}
+.fr-panel i{float:right;font-style:normal;font-size:.62rem;color:#231F1B}
+.fr-panel p{margin:.32rem 0 0;font-size:.58rem;line-height:1.42;color:#2C2621}
+.fr-stage.mode-filter .fr-panel{backdrop-filter:none;-webkit-backdrop-filter:none;filter:blur(5px)}
+.fr-stage.mode-none .fr-panel{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg-warm-card)}
 </style>
 </head>
 <body>
 <main class="pv">
 <div class="pv-eyebrow">Lab / preview</div>
 <h1>Small Interactive Experiments</h1>
-<p class="pv-intro">Thirty cards, all live, in three tabs: data instruments, design parts and motion studies. Press the palette card's Recolour key and this whole page repaints; drag, click and type in the rest. Everything is plain HTML, CSS and JavaScript - no libraries, no backend.</p>
+<p class="pv-intro">Twenty-seven cards, all live, in three tabs: data instruments, design parts and motion studies. Press the palette card's Recolour key and this whole page repaints; drag, click and type in the rest. Everything is plain HTML, CSS and JavaScript - no libraries, no backend.</p>
 <p class="pv-note">Preview build for review. Not linked from the portfolio and not part of the Lab section yet.</p>
 <div class="pv-tabs" role="tablist" aria-label="Lab cards">
 <button class="pv-tab" type="button" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" data-tab="1">Data<i>01&ndash;10</i></button>
-<button class="pv-tab" type="button" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" data-tab="2" tabindex="-1">Design<i>11&ndash;20</i></button>
-<button class="pv-tab" type="button" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" data-tab="3" tabindex="-1">Motion<i>21&ndash;30</i></button>
+<button class="pv-tab" type="button" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" data-tab="2" tabindex="-1">Design<i>11&ndash;21</i></button>
+<button class="pv-tab" type="button" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" data-tab="3" tabindex="-1">Motion<i>22&ndash;27</i></button>
 </div>
 <section class="pv-panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
 <div class="pv-grid">
@@ -605,54 +697,116 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
 <section class="pv-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
 <div class="pv-grid">
 
-<article class="lab-card" data-widget="ts"><div class="lab-head"><span class="lab-num">11</span><span class="lab-name">Type scale</span><span class="lab-kind">type</span></div><p class="lab-line">Base size and a ratio in, a whole scale out, ready to paste. Built from the reel rule that every font size snaps to one scale.</p><div class="lab-body"><div class="x-row between"><span class="x-lbl">Base size</span><span class="x-val" data-ts-base>16px</span></div><input class="x-range" type="range" min="14" max="20" step="1" value="16" data-ts-range aria-label="Base font size"><div class="x-seg" data-ts-ratios><button type="button" data-r="1.125">1.125</button><button type="button" data-r="1.2">1.2</button><button type="button" data-r="1.25" class="on">1.25</button><button type="button" data-r="1.333">1.333</button><button type="button" data-r="1.5">1.5</button></div><div class="ts-scale" data-ts-out></div></div><div class="lab-foot"><button class="x-cp" type="button" data-ts-copy>Copy CSS</button><span class="lab-read">ratio <b data-ts-ratio>1.25</b></span></div></article>
+<article class="lab-card" data-widget="rp"><div class="lab-head"><span class="lab-num">11</span><span class="lab-name">Accent ramp</span><span class="lab-kind">colour</span></div><p class="lab-line">One hue, ten steps, and where each one goes on a 60/30/10 page. The reel rule that a screen keeps one accent ramp from a single hue.</p><div class="lab-body"><div class="x-row between"><span class="x-lbl">Hue</span><span class="x-val" data-rp-huev>152</span></div><input class="x-range" type="range" min="0" max="360" step="1" value="152" data-rp-hue aria-label="Hue"><div><div class="rp-bar" data-rp-bar></div><div class="rp-foot" data-rp-foot></div></div><div><div class="rp-use"><i data-rp-bg></i><i data-rp-surface></i><i data-rp-accent></i></div><div class="rp-key"><span>60 bg &middot; 100</span><span>30 surface &middot; 50</span><span>10 accent &middot; 800</span></div></div><div class="rp-read"><span class="x-lbl">step</span><b data-rp-sel>800</b><code data-rp-selhex>#2B7351</code><em data-rp-rate>AA 4.8:1</em></div></div><div class="lab-foot"><button class="x-cp" type="button" data-rp-copy>Copy variables</button><span class="lab-read">tap a step <b>rates and copies</b></span></div></article>
 
-<article class="lab-card" data-widget="rp"><div class="lab-head"><span class="lab-num">12</span><span class="lab-name">Accent ramp</span><span class="lab-kind">colour</span></div><p class="lab-line">One hue, ten steps, and where each one goes on a 60/30/10 page. The reel rule that a screen keeps one accent ramp from a single hue.</p><div class="lab-body"><div class="x-row between"><span class="x-lbl">Hue</span><span class="x-val" data-rp-huev>152</span></div><input class="x-range" type="range" min="0" max="360" step="1" value="152" data-rp-hue aria-label="Hue"><div><div class="rp-bar" data-rp-bar></div><div class="rp-foot" data-rp-foot></div></div><div><div class="rp-use"><i data-rp-bg></i><i data-rp-surface></i><i data-rp-accent></i></div><div class="rp-key"><span>60 bg &middot; 100</span><span>30 surface &middot; 50</span><span>10 accent &middot; 800</span></div></div><div class="rp-read"><span class="x-lbl">step</span><b data-rp-sel>800</b><code data-rp-selhex>#2B7351</code><em data-rp-rate>AA 4.8:1</em></div></div><div class="lab-foot"><button class="x-cp" type="button" data-rp-copy>Copy variables</button><span class="lab-read">tap a step <b>rates and copies</b></span></div></article>
+<article class="lab-card" data-widget="sh"><div class="lab-head"><span class="lab-num">12</span><span class="lab-name">Shadow stack</span><span class="lab-kind">css</span></div><p class="lab-line">One elevation slider over three faint shadows instead of one big one. The shadow rule from the reels, made adjustable.</p><div class="lab-body"><div class="sh-stage"><div class="sh-card" data-sh-card><b>Project card</b><span>Shadow, rebuilt</span></div></div><div class="x-row between"><span class="x-lbl">Elevation</span><span class="x-val" data-sh-val>2.0</span></div><input class="x-range" type="range" min="0" max="4" step="0.25" value="2" data-sh-range aria-label="Elevation"><div class="x-code" data-sh-code></div></div><div class="lab-foot"><button class="x-cp" type="button" data-sh-copy>Copy box-shadow</button><span class="lab-read">layers <b>3</b></span></div></article>
 
-<article class="lab-card" data-widget="sh"><div class="lab-head"><span class="lab-num">13</span><span class="lab-name">Shadow stack</span><span class="lab-kind">css</span></div><p class="lab-line">One elevation slider over three faint shadows instead of one big one. The shadow rule from the reels, made adjustable.</p><div class="lab-body"><div class="sh-stage"><div class="sh-card" data-sh-card><b>Project card</b><span>Shadow, rebuilt</span></div></div><div class="x-row between"><span class="x-lbl">Elevation</span><span class="x-val" data-sh-val>2.0</span></div><input class="x-range" type="range" min="0" max="4" step="0.25" value="2" data-sh-range aria-label="Elevation"><div class="x-code" data-sh-code></div></div><div class="lab-foot"><button class="x-cp" type="button" data-sh-copy>Copy box-shadow</button><span class="lab-read">layers <b>3</b></span></div></article>
+<article class="lab-card" data-widget="rd"><div class="lab-head"><span class="lab-num">13</span><span class="lab-name">Nested radius</span><span class="lab-kind">layout</span></div><p class="lab-line">Outer radius and padding in, the inner radius out, so the corners sit concentric. The reel rule: inner = outer minus padding.</p><div class="lab-body"><div class="rd-stage"><div class="rd-outer" data-rd-outer><div class="rd-inner" data-rd-inner>inner</div></div></div><div class="x-row between"><span class="x-lbl">Outer radius</span><span class="x-val" data-rd-ov>28px</span></div><input class="x-range" type="range" min="0" max="44" step="1" value="28" data-rd-outer-in aria-label="Outer radius"><div class="x-row between"><span class="x-lbl">Padding</span><span class="x-val" data-rd-pv>16px</span></div><input class="x-range" type="range" min="0" max="28" step="1" value="16" data-rd-pad aria-label="Padding"><div class="lab-read" data-rd-out></div></div><div class="lab-foot"><button class="x-cp" type="button" data-rd-copy>Copy values</button><span class="lab-read">concentric <b>corners</b></span></div></article>
 
-<article class="lab-card" data-widget="rd"><div class="lab-head"><span class="lab-num">14</span><span class="lab-name">Nested radius</span><span class="lab-kind">layout</span></div><p class="lab-line">Outer radius and padding in, the inner radius out, so the corners sit concentric. The reel rule: inner = outer minus padding.</p><div class="lab-body"><div class="rd-stage"><div class="rd-outer" data-rd-outer><div class="rd-inner" data-rd-inner>inner</div></div></div><div class="x-row between"><span class="x-lbl">Outer radius</span><span class="x-val" data-rd-ov>28px</span></div><input class="x-range" type="range" min="0" max="44" step="1" value="28" data-rd-outer-in aria-label="Outer radius"><div class="x-row between"><span class="x-lbl">Padding</span><span class="x-val" data-rd-pv>16px</span></div><input class="x-range" type="range" min="0" max="28" step="1" value="16" data-rd-pad aria-label="Padding"><div class="lab-read" data-rd-out></div></div><div class="lab-foot"><button class="x-cp" type="button" data-rd-copy>Copy values</button><span class="lab-read">concentric <b>corners</b></span></div></article>
+<article class="lab-card" data-widget="ok"><div class="lab-head"><span class="lab-num">14</span><span class="lab-name">Colour blend</span><span class="lab-kind">colour</span></div><p class="lab-line">The same two colours blended in sRGB and in OKLCH. The grey in the middle is the one the reel warns about, and it shows up in the lower bar.</p><div class="lab-body"><div class="x-row between"><span class="x-lbl">From and to</span><div class="ok-in"><input type="color" value="#1E5AA8" data-ok-a aria-label="First colour"><input type="color" value="#E8C24A" data-ok-b aria-label="Second colour"></div></div><div class="ok-grads"><div><div class="ok-g" data-ok-g-srgb></div><div class="ok-mid"><span>sRGB middle</span><i data-ok-mid-srgb></i><b class="x-num" data-ok-hex-srgb></b></div></div><div><div class="ok-g" data-ok-g-oklch></div><div class="ok-mid"><span>OKLCH middle</span><i data-ok-mid-oklch></i><b class="x-num" data-ok-hex-oklch></b></div></div></div></div><div class="lab-foot"><button class="x-cp" type="button" data-ok-copy>Copy gradient</button><span class="lab-read">12 stops <b>each</b></span></div></article>
 
-<article class="lab-card" data-widget="bl"><div class="lab-head"><span class="lab-num">15</span><span class="lab-name">Button lab</span><span class="lab-kind">component</span></div><p class="lab-line">Type any label and the button keeps its shape, because the padding is in ems. Four shadows, and every state. Both rules from the reels.</p><div class="lab-body"><div class="bl-stage"><button class="bl-btn" type="button" data-bl-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="bl-txt" data-bl-txt>Save changes</span></button></div><input class="bl-in" type="text" value="Save changes" maxlength="42" data-bl-in aria-label="Button label"><div class="x-seg" data-bl-states><button type="button" data-bl-state="idle" class="on">Idle</button><button type="button" data-bl-state="loading">Loading</button><button type="button" data-bl-state="long">Long label</button><button type="button" data-bl-state="off">Disabled</button></div></div><div class="lab-foot"><button class="x-cp" type="button" data-bl-copy>Copy CSS</button><span class="lab-read">padding <b>.62em / 1.05em</b></span></div></article>
+<article class="lab-card" data-widget="bl"><div class="lab-head"><span class="lab-num">15</span><span class="lab-name">Button maths</span><span class="lab-kind">component</span></div><p class="lab-line">Half an em of top padding, the sides worked out from the line height, an icon that stays put, and the four shadows that make a button look expensive. The button-padding reel and the premium-buttons reel, with the numbers live.</p><div class="lab-body"><div class="bm-stage"><button class="bm-btn" type="button" data-bm-btn><svg class="bm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg><span data-bm-label>Save changes</span><span class="bm-spin" data-bm-spin aria-hidden="true"></span></button></div>
+<div class="x-row between"><span class="x-lbl">Label</span><span class="x-val" data-bm-fs>15px</span></div>
+<input class="x-range" type="range" min="12" max="24" step="1" value="15" data-bm-size aria-label="Font size">
+<input class="bm-text" type="text" value="Save changes" data-bm-input aria-label="Button label" spellcheck="false">
+<div class="x-seg" data-bm-state><button type="button" data-st="idle" class="on">Idle</button><button type="button" data-st="hover">Hover</button><button type="button" data-st="press">Pressed</button><button type="button" data-st="load">Loading</button><button type="button" data-st="off">Disabled</button></div>
+<div class="bm-math"><span>top <b data-bm-top>7.5px</b></span><span>sides <b data-bm-side>10.9px</b></span><span>icon <b data-bm-icon>-3.4px</b></span></div>
+<p class="sp-note" data-bm-note>sides = top + (line height - cap height) / 2, so 7.5 + 3.4 = 10.9px.</p></div><div class="lab-foot"><span class="lab-read">tap target <b data-bm-h>--</b></span></div></article>
 
-<article class="lab-card" data-widget="ez"><div class="lab-head"><span class="lab-num">16</span><span class="lab-name">Easing curve</span><span class="lab-kind">motion</span></div><p class="lab-line">Drag either handle and the same 900ms run changes character. The start-fast-land-soft curve from the reels, cubic-bezier(.22, 1, .36, 1).</p><div class="lab-body"><div class="ez-wrap"><div class="ez-graph"><svg viewBox="0 0 200 122" data-ez-svg aria-label="Bezier curve editor" role="img"><line x1="0" y1="110" x2="200" y2="110" stroke="var(--border-warm)" stroke-width="1"/><line x1="0" y1="10" x2="200" y2="10" stroke="var(--border-subtle)" stroke-width="1"/><line x1="0" y1="10" x2="0" y2="110" stroke="var(--border-warm)" stroke-width="1"/><line x1="200" y1="10" x2="200" y2="110" stroke="var(--border-subtle)" stroke-width="1"/><line data-ez-l1 x1="0" y1="110" x2="0" y2="110" stroke="var(--border-warm)" stroke-width="1" stroke-dasharray="3 3"/><line data-ez-l2 x1="200" y1="10" x2="200" y2="10" stroke="var(--border-warm)" stroke-width="1" stroke-dasharray="3 3"/><path data-ez-path d="" fill="none" stroke="var(--accent-moss)" stroke-width="2"/><circle data-ez-h1 cx="44" cy="10" r="6" fill="var(--bg-warm-card)" stroke="var(--accent-moss)" stroke-width="2" style="cursor:grab"/><circle data-ez-h2 cx="72" cy="10" r="6" fill="var(--bg-warm-card)" stroke="var(--accent-gold)" stroke-width="2" style="cursor:grab"/></svg></div><div class="ez-track"><span class="ez-ghost" data-ez-ghost></span><span class="ez-dot" data-ez-dot></span></div><div class="x-seg" data-ez-presets><button type="button" data-c=".22,1,.36,1" class="on">Standard</button><button type="button" data-c=".4,0,.2,1">Gentle</button><button type="button" data-c=".16,1,.3,1">Snap</button><button type="button" data-c=".34,1.4,.64,1">Spring</button><button type="button" data-c="0,0,1,1">Linear</button></div><div class="x-code" data-ez-code></div></div></div><div class="lab-foot"><button class="x-cp" type="button" data-ez-copy>Copy cubic-bezier</button><span class="lab-read">duration <b>900ms</b></span></div></article>
+<article class="lab-card" data-widget="sp"><div class="lab-head"><span class="lab-num">16</span><span class="lab-name">Spacing rhythm</span><span class="lab-kind">layout</span></div><p class="lab-line">One scale of 4, 8, 16, 24, 32, 48; gaps inside a group smaller than gaps between groups; padding that follows the type size. The spacing reel, with the 8px grid to check against.</p><div class="lab-body">
+<div class="sp-demo" data-sp-demo>
+  <div class="sp-group"><span class="sp-lab">Revenue</span><div class="sp-field">Label and its field</div></div>
+  <div class="sp-group"><span class="sp-lab">Retention</span><div class="sp-field">Second group</div></div>
+</div>
+<div class="x-row between"><span class="x-lbl">Inside a group</span><span class="x-val" data-sp-iv>8px</span></div>
+<input class="x-range" type="range" min="4" max="32" step="1" value="8" data-sp-in aria-label="Space inside a group">
+<div class="x-row between"><span class="x-lbl">Between groups</span><span class="x-val" data-sp-bv>32px</span></div>
+<input class="x-range" type="range" min="4" max="48" step="1" value="32" data-sp-bt aria-label="Space between groups">
+<div class="x-seg" data-sp-tools><button type="button" data-sp-snap class="on">Snap to 4/8/16/24/32/48</button><button type="button" data-sp-grid>8px grid</button></div>
+<p class="sp-note" data-sp-note>8 inside, 32 between. The eye groups them without a divider.</p>
+</div><div class="lab-foot"><span class="lab-read">scale <b>4 8 16 24 32 48</b></span></div></article>
 
-<article class="lab-card" data-widget="ok"><div class="lab-head"><span class="lab-num">17</span><span class="lab-name">Colour blend</span><span class="lab-kind">colour</span></div><p class="lab-line">The same two colours blended in sRGB and in OKLCH. The grey in the middle is the one the reel warns about, and it shows up in the lower bar.</p><div class="lab-body"><div class="x-row between"><span class="x-lbl">From and to</span><div class="ok-in"><input type="color" value="#1E5AA8" data-ok-a aria-label="First colour"><input type="color" value="#E8C24A" data-ok-b aria-label="Second colour"></div></div><div class="ok-grads"><div><div class="ok-g" data-ok-g-srgb></div><div class="ok-mid"><span>sRGB middle</span><i data-ok-mid-srgb></i><b class="x-num" data-ok-hex-srgb></b></div></div><div><div class="ok-g" data-ok-g-oklch></div><div class="ok-mid"><span>OKLCH middle</span><i data-ok-mid-oklch></i><b class="x-num" data-ok-hex-oklch></b></div></div></div></div><div class="lab-foot"><button class="x-cp" type="button" data-ok-copy>Copy gradient</button><span class="lab-read">12 stops <b>each</b></span></div></article>
+<article class="lab-card" data-widget="fl"><div class="lab-head"><span class="lab-num">17</span><span class="lab-name">Floating label</span><span class="lab-kind">input</span></div><p class="lab-line">The label lifts on focus and the underline grows from the middle, both from :focus-within. The inputs reel: two rules, no JavaScript.</p><div class="lab-body">
+<label class="fl-field" data-fl>
+  <input class="fl-input" type="text" placeholder=" " aria-label="Email address" data-fl-input>
+  <span class="fl-label">Email address</span>
+  <span class="fl-line" data-fl-line></span>
+</label>
+<div class="x-seg" data-fl-org><button type="button" data-org="centre" class="on">From the centre</button><button type="button" data-org="left">From the left</button></div>
+<p class="sp-note">Focus the field, then type and blur: the label lifts on :focus-within and stays up while there is text.</p>
+</div><div class="lab-foot"><span class="lab-read">two rules <b>no JS</b></span></div></article>
 
-<article class="lab-card" data-widget="cpl"><div class="lab-head"><span class="lab-num">18</span><span class="lab-name">Jump palette</span><span class="lab-kind">pattern</span></div><p class="lab-line">Type a few letters to jump to any card on this page, arrow keys to move, Enter to go. No library, about sixty lines of plain JavaScript.</p><div class="lab-body"><div class="cp-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input type="text" placeholder="Jump to a card" data-cpl-in aria-label="Jump to a card"><kbd>&#8984;K</kbd></div><ul class="cp-list" data-cpl-list role="listbox" aria-label="Cards"></ul></div><div class="lab-foot"><span class="lab-read"><b data-cpl-count>30</b> cards indexed</span><span class="lab-read">Esc <b>closes</b></span></div></article>
+<article class="lab-card" data-widget="sl"><div class="lab-head"><span class="lab-num">18</span><span class="lab-name">Material slider</span><span class="lab-kind">component</span></div><p class="lab-line">A 16px track, a 4 by 44 handle, 6px gaps, and a real range input on top so the keyboard still works. The material-slider recipe from the six pure-CSS details reel.</p><div class="lab-body">
+<div class="sl-wrap" data-sl>
+  <div class="sl-track"><div class="sl-fill" data-sl-fill></div><div class="sl-handle" data-sl-handle></div></div>
+  <input class="sl-input" type="range" min="0" max="100" step="1" value="40" data-sl-in aria-label="Slider value">
+</div>
+<div class="x-row between"><span class="x-lbl">Value</span><span class="x-val" data-sl-v>40</span></div>
+<p class="sp-note">16px track, a 4 by 44 handle, a 6px gap at each end, and the real input sits on top so the arrow keys still work.</p>
+</div><div class="lab-foot"><span class="lab-read">track <b>16px</b></span></div></article>
 
-<article class="lab-card" data-widget="hc"><div class="lab-head"><span class="lab-num">19</span><span class="lab-name">Hold to confirm</span><span class="lab-kind">pattern</span></div><p class="lab-line">Press and hold for a second; let go early and nothing happens. The hold-to-confirm button from React Bits, rebuilt without React.</p><div class="lab-body"><div class="hc-stage"><button class="hc-btn" type="button" data-hc-btn aria-label="Hold for one second to delete"><svg class="hc-ring" viewBox="0 0 62 62" aria-hidden="true"><circle class="hc-bg" cx="31" cy="31" r="29.5"/><circle class="hc-fg" cx="31" cy="31" r="29.5" data-hc-ring/></svg><svg class="hc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9.5 7V5.2h5V7"/><path d="M6.4 7l.8 12.1h9.6L17.6 7"/><path d="M10.4 10.6v5.6M13.6 10.6v5.6"/></svg></button><div class="hc-txt"><b data-hc-title>Delete project</b><span data-hc-msg>Hold the button for one second.</span></div></div></div><div class="lab-foot"><span class="lab-read">hold <b>1.0s</b></span><span class="lab-read">release <b>cancels</b></span></div></article>
+<article class="lab-card" data-widget="sq"><div class="lab-head"><span class="lab-num">19</span><span class="lab-name">Squircle corners</span><span class="lab-kind">css</span></div><p class="lab-line">corner-shape: superellipse(2) gives the corner Apple uses: round is 1, squircle 2, bevel 0, scoop -1. From the six pure-CSS details reel, which warns to check support first.</p><div class="lab-body">
+<div class="sq-stage">
+  <div class="sq-box" data-sq-box></div>
+</div>
+<div class="x-row between"><span class="x-lbl">Radius</span><span class="x-val" data-sq-rv>28px</span></div>
+<input class="x-range" type="range" min="0" max="60" step="1" value="28" data-sq-r aria-label="Corner radius">
+<div class="x-seg" data-sq-shape><button type="button" data-shape="superellipse(2)" class="on">Squircle 2</button><button type="button" data-shape="round">Round 1</button><button type="button" data-shape="bevel">Bevel 0</button><button type="button" data-shape="scoop">Scoop -1</button></div>
+<p class="sp-note" data-sq-note>corner-shape: superellipse(2).</p>
+</div><div class="lab-foot"><span class="lab-read">support <b data-sq-sup>checking</b></span></div></article>
 
-<article class="lab-card" data-widget="to"><div class="lab-head"><span class="lab-num">20</span><span class="lab-name">Toast stack</span><span class="lab-kind">pattern</span></div><p class="lab-line">Fire a toast and the one above it gives way, using :has(). The notification nudge from the reels, at card size.</p><div class="lab-body"><div class="to-stage" data-to-stage aria-live="polite" aria-label="Notifications"><div class="to-item" data-to-seed><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><p>Saved to your projects.</p><button type="button" aria-label="Dismiss">&#10005;</button></div></div><div class="x-seg" data-to-btns><button type="button" data-to="ok">Saved</button><button type="button" data-to="warn">Warning</button><button type="button" data-to="info">Info</button></div></div><div class="lab-foot"><span class="lab-read">dismiss <b>4s</b></span><span class="lab-read">stack <b>4 deep</b></span></div></article>
+<article class="lab-card" data-widget="ms"><div class="lab-head"><span class="lab-num">20</span><span class="lab-name">Cut shapes</span><span class="lab-kind">creative</span></div><p class="lab-line">A tile and two avatars cut into Material's shapes with an SVG mask rather than a polygon. From the mask reel; each shape is one line of CSS.</p><div class="lab-body"><div class="ms-view"><div class="ms-tile" data-ms-tile>PR</div><div><div class="x-row" style="gap:.4rem"><span class="ms-av" data-ms-av1>DS</span><span class="ms-av" data-ms-av2>ML</span></div><div class="ms-chips" data-ms-chips style="margin-top:.4rem"></div></div></div></div><div class="lab-foot"><button class="x-cp" type="button" data-ms-copy>Copy mask</button><span class="lab-read">mask <b>not clip-path</b></span></div></article>
+
+<article class="lab-card" data-widget="ba"><div class="lab-head"><span class="lab-num">21</span><span class="lab-name">Twenty tells</span><span class="lab-kind">review</span></div><p class="lab-line">Every tell from the AI-made-page reel on one card: tap a tell to switch it off and the mock cleans up, then kill all twenty. From the reel that names them, and the six-step rebuild that followed.</p><div class="lab-body"><div class="ba-stage"><div class="ba-mock" data-ba-mock>
+<div class="ba-glow" data-tell="11"></div>
+<span class="ba-num" data-tell="9">01</span>
+<span class="ba-pill" data-tell="15">New</span>
+<div class="ba-eyebrow" data-tell="3">Introducing</div>
+<h3 class="ba-h"><span class="ba-ital" data-tell="5">Truly</span> <span data-tell="8">seamless</span> <span data-tell="16">real</span> results</h3>
+<p class="ba-p"><span data-tell="18">Move fast.</span> <span data-tell="2" class="ba-dot">&#183;</span> Built for teams that ship</p>
+<div class="ba-stats"><b data-tell="17">10x faster</b><i class="ba-pulse" data-tell="10"></i><span data-tell="6" class="ba-spark">&#10022;</span></div>
+<button class="ba-cta" type="button"><span data-tell="1">Get started &#8594;</span></button>
+<div class="ba-cards"><div class="ba-mini" data-tell="14"><i></i>Fast</div><div class="ba-mini" data-tell="14"><i></i>Clear</div><div class="ba-mini" data-tell="14"><i></i>Free</div></div>
+<div class="ba-edge" data-tell="13"></div>
+<div class="ba-dither" data-tell="20"></div>
+</div></div>
+<div class="ba-chips" data-ba-chips></div>
+<div class="x-seg"><button type="button" data-ba-kill>Kill all twenty</button><button type="button" data-ba-reset>Put them back</button></div>
+<p class="sp-note" data-ba-note>The reel's five most missed: blurry hero glows, Instrument Serif, coloured left borders, three icon cards in a row, pills above the headline.</p></div><div class="lab-foot"><span class="lab-read">tells left <b data-ba-count>20</b></span></div></article>
 
 </div>
 </section>
 <section class="pv-panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
 <div class="pv-grid">
 
-<article class="lab-card" data-widget="cu"><div class="lab-head"><span class="lab-num">21</span><span class="lab-name">Count up</span><span class="lab-kind">motion</span></div><p class="lab-line">Three figures that count up when the card comes into view, in tabular digits so nothing shifts. Magic UI's number ticker, rebuilt in plain JavaScript.</p><div class="lab-body"><div class="cu-row"><div class="cu-cell"><b data-cu-n="1284">0</b><span>rows cleaned</span></div><div class="cu-cell"><b data-cu-n="94.2" data-cu-dec="1" data-cu-suf="%">0</b><span>model accuracy</span></div><div class="cu-cell"><b data-cu-n="6">0</b><span>live dashboards</span></div></div></div><div class="lab-foot"><button class="x-cp" type="button" data-cu-replay>Replay</button><span class="lab-read">starts <b>on view</b></span></div></article>
+<article class="lab-card" data-widget="r3"><div class="lab-head"><span class="lab-num">22</span><span class="lab-name">3D ring</span><span class="lab-kind">motion</span></div><p class="lab-line">Eight panels on a ring, spun by dragging. A parent with preserve-3d and one rotateY per panel, from the carousel reel.</p><div class="lab-body"><div class="r3-view" data-r3-view><div class="r3-stage" data-r3-stage></div></div><div class="r3-nav"><button class="x-cp" type="button" data-r3-prev aria-label="Spin left">&#8592;</button><button class="x-cp" type="button" data-r3-next aria-label="Spin right">&#8594;</button></div></div><div class="lab-foot"><span class="lab-read">panels <b>8</b></span><span class="lab-read">drag <b>to spin</b></span></div></article>
 
-<article class="lab-card" data-widget="mq"><div class="lab-head"><span class="lab-num">22</span><span class="lab-name">Marquee</span><span class="lab-kind">motion</span></div><p class="lab-line">Two rows running opposite ways with their edges faded by a mask, paused the moment you touch or hover. Magic UI's marquee, in plain CSS.</p><div class="lab-body"><div class="mq" data-mq><div class="mq-track"><div class="mq-run" data-mq-run></div></div></div><div class="mq rev" data-mq><div class="mq-track"><div class="mq-run" data-mq-run></div></div></div><div class="x-row between"><span class="x-lbl">Speed</span><span class="x-val" data-mq-sv>26s</span></div><input class="x-range" type="range" min="10" max="50" step="2" value="26" data-mq-speed aria-label="Marquee speed"></div><div class="lab-foot"><span class="lab-read">hover <b>pauses</b></span><span class="lab-read">edges <b>masked</b></span></div></article>
+<article class="lab-card" data-widget="wv"><div class="lab-head"><span class="lab-num">23</span><span class="lab-name">Wave loader</span><span class="lab-kind">motion</span></div><p class="lab-line">A wave cut out of the bar with a mask and moved exactly one wave per loop, so the seam never shows. From the wavy-loading-bar reel.</p><div class="lab-body"><div class="wv-bar"><div class="wv-fill" data-wv-fill></div></div><div class="x-row between"><button class="x-cp" type="button" data-wv-run>Run</button><span class="lab-read">progress <b data-wv-p>0%</b></span></div></div><div class="lab-foot"><span class="lab-read">mask <b>20px</b></span><span class="lab-read">step <b>one wave</b></span></div></article>
 
-<article class="lab-card" data-widget="r3"><div class="lab-head"><span class="lab-num">23</span><span class="lab-name">3D ring</span><span class="lab-kind">motion</span></div><p class="lab-line">Eight panels on a ring, spun by dragging. A parent with preserve-3d and one rotateY per panel, from the carousel reel.</p><div class="lab-body"><div class="r3-view" data-r3-view><div class="r3-stage" data-r3-stage></div></div><div class="r3-nav"><button class="x-cp" type="button" data-r3-prev aria-label="Spin left">&#8592;</button><button class="x-cp" type="button" data-r3-next aria-label="Spin right">&#8594;</button></div></div><div class="lab-foot"><span class="lab-read">panels <b>8</b></span><span class="lab-read">drag <b>to spin</b></span></div></article>
+<article class="lab-card" data-widget="gb"><div class="lab-head"><span class="lab-num">24</span><span class="lab-name">Border spin</span><span class="lab-kind">css</span></div><p class="lab-line">A gradient that paints only the border and turns, with the middle still see-through. The border-area trick from the reels, plus the fallback it needs today.</p><div class="lab-body"><div class="gb-stage"><button class="gb-btn" type="button" data-gb-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>Get the template</button></div><div class="x-seg" data-gb-seg><button type="button" data-gb="new" class="on">border-area</button><button type="button" data-gb="old">Fallback</button></div></div><div class="lab-foot"><span class="lab-read">support <b data-gb-support>checking</b></span><span class="lab-read">angle <b>360deg</b></span></div></article>
 
-<article class="lab-card" data-widget="sdr"><div class="lab-head"><span class="lab-num">24</span><span class="lab-name">Scroll header</span><span class="lab-kind">motion</span></div><p class="lab-line">Scroll inside the panel and the header shrinks, driven by the scroll position rather than a listener. From the reels, with a small fallback for older browsers.</p><div class="lab-body"><div class="sdr-view" data-sdr><div class="sdr-head" data-sdr-head><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg><b>Projects</b></div><div class="sdr-body"><p>Churn model, flight fares, Nassau Candy, coffee telemetry. Scroll the panel and the bar above closes up.</p><div><span>Churn model</span><span>7,204 rows</span></div><div><span>Flight fares</span><span>1,860 rows</span></div><div><span>Nassau Candy</span><span>4,410 rows</span></div><p>Past seventy pixels the header stays closed until you scroll back up, and it opens again on the way back. No listener runs: the animation is attached to the scroll position of this panel, so it costs nothing on the main thread while the rest of the page is busy. The fallback does the same thing with a scroll handler for browsers that do not have it yet.</p></div></div></div><div class="lab-foot"><span class="lab-read">range <b>0–70px</b></span><span class="lab-read">driver <b data-sdr-mode>CSS</b></span></div></article>
+<article class="lab-card" data-widget="hc"><div class="lab-head"><span class="lab-num">25</span><span class="lab-name">Hold to confirm</span><span class="lab-kind">pattern</span></div><p class="lab-line">Press and hold for a second; let go early and nothing happens. The hold-to-confirm button from React Bits, rebuilt without React.</p><div class="lab-body"><div class="hc-stage"><button class="hc-btn" type="button" data-hc-btn aria-label="Hold for one second to delete"><svg class="hc-ring" viewBox="0 0 62 62" aria-hidden="true"><circle class="hc-bg" cx="31" cy="31" r="29.5"/><circle class="hc-fg" cx="31" cy="31" r="29.5" data-hc-ring/></svg><svg class="hc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9.5 7V5.2h5V7"/><path d="M6.4 7l.8 12.1h9.6L17.6 7"/><path d="M10.4 10.6v5.6M13.6 10.6v5.6"/></svg></button><div class="hc-txt"><b data-hc-title>Delete project</b><span data-hc-msg>Hold the button for one second.</span></div></div></div><div class="lab-foot"><span class="lab-read">hold <b>1.0s</b></span><span class="lab-read">release <b>cancels</b></span></div></article>
 
-<article class="lab-card" data-widget="wv"><div class="lab-head"><span class="lab-num">25</span><span class="lab-name">Wave loader</span><span class="lab-kind">motion</span></div><p class="lab-line">A wave cut out of the bar with a mask and moved exactly one wave per loop, so the seam never shows. From the wavy-loading-bar reel.</p><div class="lab-body"><div class="wv-bar"><div class="wv-fill" data-wv-fill></div></div><div class="x-row between"><button class="x-cp" type="button" data-wv-run>Run</button><span class="lab-read">progress <b data-wv-p>0%</b></span></div></div><div class="lab-foot"><span class="lab-read">mask <b>20px</b></span><span class="lab-read">step <b>one wave</b></span></div></article>
+<article class="lab-card" data-widget="fb"><div class="lab-head"><span class="lab-num">26</span><span class="lab-name">Unfolding FAB</span><span class="lab-kind">motion</span></div><p class="lab-line">Pills unfold upward with a bounce: @starting-style gives them a before, allow-discrete makes display wait for the transition, and one stagger per item. The FAB reel.</p><div class="lab-body"><div class="fb-stage">
+<div class="fb-pills" data-fb-pills>
+<button class="fb-pill" type="button" style="--i:0">New note</button>
+<button class="fb-pill" type="button" style="--i:1">Upload</button>
+<button class="fb-pill" type="button" style="--i:2">Share</button>
+</div>
+<button class="fb-fab" type="button" data-fb-fab aria-expanded="false" aria-label="Open actions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
+</div>
+<p class="sp-note">The pills are display: none until the button is pressed. @starting-style supplies the before values, allow-discrete holds display open for the transition, and the delay is 45ms per item.</p></div><div class="lab-foot"><span class="lab-read">stagger <b>45ms</b></span></div></article>
 
-<article class="lab-card" data-widget="gb"><div class="lab-head"><span class="lab-num">26</span><span class="lab-name">Border spin</span><span class="lab-kind">css</span></div><p class="lab-line">A gradient that paints only the border and turns, with the middle still see-through. The border-area trick from the reels, plus the fallback it needs today.</p><div class="lab-body"><div class="gb-stage"><button class="gb-btn" type="button" data-gb-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>Get the template</button></div><div class="x-seg" data-gb-seg><button type="button" data-gb="new" class="on">border-area</button><button type="button" data-gb="old">Fallback</button></div></div><div class="lab-foot"><span class="lab-read">support <b data-gb-support>checking</b></span><span class="lab-read">angle <b>360deg</b></span></div></article>
-
-<article class="lab-card" data-widget="sx"><div class="lab-head"><span class="lab-num">27</span><span class="lab-name">Word reveal</span><span class="lab-kind">motion</span></div><p class="lab-line">A headline that rises word by word when it comes into view. React Bits' split text, rebuilt with plain CSS transitions and no dependency.</p><div class="lab-body"><h3 class="sx-head" data-sx-head>Data work that reads like a story, not a spreadsheet.</h3></div><div class="lab-foot"><button class="x-cp" type="button" data-sx-replay>Replay</button><span class="lab-read">stagger <b>55ms</b></span></div></article>
-
-<article class="lab-card" data-widget="ba"><div class="lab-head"><span class="lab-num">28</span><span class="lab-name">Before and after</span><span class="lab-kind">pattern</span></div><p class="lab-line">Drag the divider to see one card twice: once with the AI tells from your reels, once with them taken out.</p><div class="lab-body"><div class="ba-view" data-ba-view><div class="ba-layer ba-after"><span class="ba-tag r">after</span><div class="ba-mock"><div class="ba-row"><b>Churn, by tenure</b><i>7,204</i></div><span>New accounts leave first, and the drop is steepest in month one.</span><span class="ba-cta">Read the model</span></div></div><div class="ba-layer ba-before"><span class="ba-tag l">before</span><div class="ba-mock dirty"><span class="ba-pill">Insights</span><div class="ba-row"><b>Churn, by tenure</b><i>7,204</i></div><span>Seamlessly leveraging data to unlock real insights.</span><span class="ba-cta">Click here &rarr;</span></div></div><div class="ba-handle" data-ba-handle></div></div></div><div class="lab-foot"><span class="lab-read">drag <b>the line</b></span><span class="lab-read">two <b>layers</b></span></div></article>
-
-<article class="lab-card" data-widget="st"><div class="lab-head"><span class="lab-num">29</span><span class="lab-name">Card stack</span><span class="lab-kind">pattern</span></div><p class="lab-line">Four cards; throw the top one aside and it drops to the back. Drag it or use the arrow keys, with no library behind it.</p><div class="lab-body"><div class="st-view" data-st-view></div></div><div class="lab-foot"><span class="lab-read">drag <b>or arrows</b></span><span class="lab-read">cards <b>4</b></span></div></article>
-
-<article class="lab-card" data-widget="ms"><div class="lab-head"><span class="lab-num">30</span><span class="lab-name">Cut shapes</span><span class="lab-kind">creative</span></div><p class="lab-line">A tile and two avatars cut into Material's shapes with an SVG mask rather than a polygon. From the mask reel; each shape is one line of CSS.</p><div class="lab-body"><div class="ms-view"><div class="ms-tile" data-ms-tile>PR</div><div><div class="x-row" style="gap:.4rem"><span class="ms-av" data-ms-av1>DS</span><span class="ms-av" data-ms-av2>ML</span></div><div class="ms-chips" data-ms-chips style="margin-top:.4rem"></div></div></div></div><div class="lab-foot"><button class="x-cp" type="button" data-ms-copy>Copy mask</button><span class="lab-read">mask <b>not clip-path</b></span></div></article>
+<article class="lab-card" data-widget="fr"><div class="lab-head"><span class="lab-num">27</span><span class="lab-name">Frosted panel</span><span class="lab-kind">surface</span></div><p class="lab-line">A half-transparent panel with backdrop-filter and saturate(1.4), the Android 17 blur. Switch it to filter and the panel text blurs with it. From the Android blur reel.</p><div class="lab-body"><div class="fr-stage">
+<div class="fr-bg" aria-hidden="true"><span>40</span><span>60</span><span>80</span><span>20</span><span>100</span><span>70</span></div>
+<div class="fr-panel" data-fr-panel><b>Volume</b><i>40%</i><p>The panel blurs what is behind it, not itself.</p></div>
+</div>
+<div class="x-seg" data-fr-mode><button type="button" data-m="backdrop" class="on">backdrop-filter</button><button type="button" data-m="filter">filter</button><button type="button" data-m="none">none</button></div>
+<p class="sp-note" data-fr-note>backdrop-filter: blur(18px) saturate(1.4). The text on the panel stays sharp.</p></div><div class="lab-foot"><span class="lab-read">blur <b>18px</b></span></div></article>
 
 </div>
 </section>
-<p class="pv-foot">Thirty cards in three tabs. Reset on the palette card returns the page to its original colours and font.</p>
+<p class="pv-foot">Twenty-seven cards in three tabs. Reset on the palette card returns the page to its original colours and font.</p>
 </main>
 <script>
 (function () {
@@ -1431,6 +1585,87 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
     draw();
   }
 
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---------------- 16 spacing rhythm ---------------- */
+  function initSP(card) {
+    var demo = $('[data-sp-demo]', card), inn = $('[data-sp-in]', card), bt = $('[data-sp-bt]', card);
+    var iv = $('[data-sp-iv]', card), bv = $('[data-sp-bv]', card), note = $('[data-sp-note]', card);
+    var snap = $('[data-sp-snap]', card), grid = $('[data-sp-grid]', card);
+    var SCALE = [4, 8, 16, 24, 32, 48];
+    var snapped = true;
+    function near(v) { var best = SCALE[0]; SCALE.forEach(function (s) { if (Math.abs(s - v) < Math.abs(best - v)) best = s; }); return best; }
+    function draw() {
+      var a = +inn.value, b = +bt.value;
+      if (snapped) { a = near(a); b = near(b); inn.value = a; bt.value = b; }
+      var groups = $$('.sp-group', demo);
+      groups.forEach(function (g) { g.style.rowGap = a + 'px'; });
+      demo.style.rowGap = b + 'px';
+      iv.textContent = a + 'px'; bv.textContent = b + 'px';
+      var ok = a < b;
+      note.textContent = ok
+        ? a + ' inside, ' + b + ' between. The eye groups them without a divider.'
+        : a + ' inside, ' + b + ' between. The gaps are too close, so the two groups read as one list.';
+      note.classList.toggle('warn', !ok);
+    }
+    inn.addEventListener('input', draw); bt.addEventListener('input', draw);
+    snap.addEventListener('click', function () { snapped = !snapped; snap.classList.toggle('on', snapped); draw(); });
+    grid.addEventListener('click', function () { grid.classList.toggle('on'); demo.classList.toggle('grid'); });
+    draw();
+  }
+
+  /* ---------------- 17 floating label ---------------- */
+  function initFL(card) {
+    var field = $('[data-fl]', card), org = $('[data-fl-org]', card);
+    $$('button', org).forEach(function (b) {
+      b.addEventListener('click', function () {
+        $$('button', org).forEach(function (x) { x.classList.remove('on'); });
+        b.classList.add('on');
+        field.classList.toggle('origin-left', b.getAttribute('data-org') === 'left');
+      });
+    });
+  }
+
+  /* ---------------- 18 material slider ---------------- */
+  function initSL(card) {
+    var wrap = $('[data-sl]', card), input = $('[data-sl-in]', card), v = $('[data-sl-v]', card);
+    function draw() {
+      var p = (+input.value) / (+input.max);
+      wrap.style.setProperty('--p', (p * 100) + '%');
+      wrap.style.setProperty('--pf', p);
+      v.textContent = input.value;
+    }
+    input.addEventListener('input', draw);
+    draw();
+  }
+
+  /* ---------------- 19 squircle corners ---------------- */
+  function initSQ(card) {
+    var box = $('[data-sq-box]', card), r = $('[data-sq-r]', card), rv = $('[data-sq-rv]', card);
+    var shapeWrap = $('[data-sq-shape]', card), note = $('[data-sq-note]', card), sup = $('[data-sq-sup]', card);
+    var supported = false;
+    try { supported = !!(window.CSS && CSS.supports && CSS.supports('corner-shape', 'superellipse(2)')); } catch (e) { supported = false; }
+    if (sup) sup.textContent = supported ? 'yes' : 'fallback';
+    if (!supported) { box.style.cornerShape = 'round'; }
+    function draw() {
+      box.style.borderRadius = r.value + 'px';
+      rv.textContent = r.value + 'px';
+    }
+    r.addEventListener('input', draw);
+    $$('button', shapeWrap).forEach(function (b) {
+      b.addEventListener('click', function () {
+        $$('button', shapeWrap).forEach(function (x) { x.classList.remove('on'); });
+        b.classList.add('on');
+        var sh = b.getAttribute('data-shape');
+        if (supported) box.style.cornerShape = sh;
+        note.textContent = 'corner-shape: ' + sh + (supported ? '.' : ' - this browser has no corner-shape, so the corner stays a plain radius.');
+      });
+    });
+    draw();
+  }
+
   /* ---------------- boot ---------------- */
   function paintPresets() {
     document.querySelectorAll('.pk-preset').forEach(function (b) {
@@ -1445,7 +1680,7 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
   function boot() {
     wirePickers();
     paintPresets();
-    var inits = { mess: initMess, pareto: initPareto, corr: initCorr, kmeans: initKmeans, chart: initChart, monte: initMonte, econ: initEcon, ab: initAB, contrast: initContrast };
+    var inits = { mess: initMess, pareto: initPareto, corr: initCorr, kmeans: initKmeans, chart: initChart, monte: initMonte, econ: initEcon, ab: initAB, contrast: initContrast, sp: initSP, fl: initFL, sl: initSL, sq: initSQ };
     document.querySelectorAll('[data-widget]').forEach(function (card) {
       var fn = inits[card.getAttribute('data-widget')];
       if (fn) { try { fn(card); } catch (e) { console.error('lab widget', card.getAttribute('data-widget'), e); } }
@@ -2253,12 +2488,118 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
     apply(current);
   }
 
+
+  /* ---------------- 15 button maths ---------------- */
+  function initBM(card) {
+    var btn = $('[data-bm-btn]', card), size = $('[data-bm-size]', card), text = $('[data-bm-input]', card);
+    var label = $('[data-bm-label]', card), icon = $('.bm-ico', card);
+    var fsOut = $('[data-bm-fs]', card), topOut = $('[data-bm-top]', card), sideOut = $('[data-bm-side]', card);
+    var iconOut = $('[data-bm-icon]', card), hOut = $('[data-bm-h]', card), note = $('[data-bm-note]', card);
+    var states = $('[data-bm-state]', card);
+    function draw() {
+      var fs = +size.value;
+      var lh = fs * 1.15;            /* line height, 1.15 in the stylesheet */
+      var cap = fs * 0.7;            /* cap height of the sans face */
+      var top = fs * 0.5;            /* half an em, in ems so it scales */
+      var side = top + (lh - cap) / 2;
+      btn.style.fontSize = fs + 'px';
+      btn.style.padding = (0.5).toFixed(2) + 'em ' + (side / fs).toFixed(3) + 'em';
+      icon.style.marginLeft = ((top - side) / fs).toFixed(3) + 'em';
+      fsOut.textContent = fs + 'px';
+      topOut.textContent = top.toFixed(1) + 'px';
+      sideOut.textContent = side.toFixed(1) + 'px';
+      iconOut.textContent = (top - side).toFixed(1) + 'px';
+      var h = Math.round(btn.getBoundingClientRect().height);
+      hOut.textContent = h + 'px' + (h >= 48 ? ' ok' : ' under 48');
+      note.textContent = 'sides = top + (line height - cap height) / 2 = ' + top.toFixed(1) + ' + ' + ((lh - cap) / 2).toFixed(1) + ' = ' + side.toFixed(1) + 'px. The icon takes a ' + (top - side).toFixed(1) + 'px margin.';
+    }
+    size.addEventListener('input', draw);
+    text.addEventListener('input', function () { label.textContent = text.value || 'Save changes'; draw(); });
+    $$('button', states).forEach(function (b) {
+      b.addEventListener('click', function () {
+        $$('button', states).forEach(function (x) { x.classList.remove('on'); });
+        b.classList.add('on');
+        var st = b.getAttribute('data-st');
+        btn.classList.remove('is-hover', 'is-press', 'is-load', 'is-off');
+        if (st !== 'idle') btn.classList.add('is-' + st);
+        if (st === 'off') btn.setAttribute('disabled', 'disabled'); else btn.removeAttribute('disabled');
+      });
+    });
+    draw();
+  }
+
+  /* ---------------- 21 twenty tells ---------------- */
+  function initBA(card) {
+    var mock = $('[data-ba-mock]', card), chips = $('[data-ba-chips]', card), count = $('[data-ba-count]', card);
+    var note = $('[data-ba-note]', card), kill = $('[data-ba-kill]', card), reset = $('[data-ba-reset]', card);
+    var TELLS = [
+      [1, 'arrow on the button'], [2, 'dots between words'], [3, 'eyebrow labels'], [4, 'cream background'],
+      [5, 'one italic word'], [6, 'sparkle icons'], [7, 'everything in a card'], [8, 'the word seamless'],
+      [9, 'numbered sections'], [10, 'pulsing green dots'], [11, 'blurry hero glow'], [12, 'Instrument Serif'],
+      [13, 'coloured left border'], [14, 'three icon cards'], [15, 'pill above the headline'], [16, 'the word real'],
+      [17, 'made-up stats'], [18, 'two-word sentences'], [19, 'sections fading in'], [20, 'dithering']
+    ];
+    var CLASS = { 4: 'cream', 7: 'cardframe', 12: 'serif', 19: 'fade' };
+    var on = {};
+    TELLS.forEach(function (t) { on[t[0]] = true; });
+    function apply() {
+      var left = 0;
+      TELLS.forEach(function (t) {
+        var n = t[0], live = on[n];
+        if (live) left++;
+        $$('[data-tell="' + n + '"]', card).forEach(function (el) { el.hidden = !live; });
+        if (CLASS[n]) mock.classList.toggle(CLASS[n], live);
+      });
+      count.textContent = left;
+      note.textContent = left === 0
+        ? 'All twenty off. What is left is the reel\'s rebuild: one headline, one action, real specs, nothing decorating.'
+        : (left === 20 ? 'Every tell the reel names, on one mock. Tap a chip to switch that tell off.' : (20 - left) + ' of twenty switched off.');
+      $$('.ba-chip', chips).forEach(function (c) { c.classList.toggle('off', !on[+c.getAttribute('data-tell')]); });
+    }
+    chips.innerHTML = TELLS.map(function (t) { return '<button class="ba-chip" type="button" data-tell="' + t[0] + '">' + t[0] + '. ' + t[1] + '</button>'; }).join('');
+    $$('.ba-chip', chips).forEach(function (c) {
+      c.addEventListener('click', function () { var n = +c.getAttribute('data-tell'); on[n] = !on[n]; apply(); });
+    });
+    kill.addEventListener('click', function () { TELLS.forEach(function (t) { on[t[0]] = false; }); apply(); });
+    reset.addEventListener('click', function () { TELLS.forEach(function (t) { on[t[0]] = true; }); apply(); });
+    apply();
+  }
+
+  /* ---------------- 26 unfolding FAB ---------------- */
+  function initFB(card) {
+    var stage = $('.fb-stage', card), fab = $('[data-fb-fab]', card);
+    fab.addEventListener('click', function () {
+      var open = stage.classList.toggle('fb-open');
+      fab.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+
+  /* ---------------- 27 frosted panel ---------------- */
+  function initFR(card) {
+    var stage = $('.fr-stage', card), seg = $('[data-fr-mode]', card), note = $('[data-fr-note]', card);
+    var COPY = {
+      backdrop: 'backdrop-filter: blur(18px) saturate(1.4). The panel blurs what is behind it, and the text on the panel stays sharp.',
+      filter: 'filter: blur(5px) blurs the panel and its own text, which is the mistake the reel warns about.',
+      none: 'No blur: the panel is just a solid surface, and the colour behind it is lost.'
+    };
+    $$('button', seg).forEach(function (b) {
+      b.addEventListener('click', function () {
+        $$('button', seg).forEach(function (x) { x.classList.remove('on'); });
+        b.classList.add('on');
+        var m = b.getAttribute('data-m');
+        stage.classList.remove('mode-filter', 'mode-none');
+        if (m !== 'backdrop') stage.classList.add('mode-' + m);
+        note.textContent = COPY[m];
+      });
+    });
+  }
+
   /* ---------------- boot ---------------- */
   var inits = {
-    ts: initTS, rp: initRP, sh: initSH, rd: initRD, bl: initBL, ez: initEZ, ok: initOK,
+    ts: initTS, rp: initRP, sh: initSH, rd: initRD, bl: initBM, ez: initEZ, ok: initOK,
     cpl: initCPL, hc: initHC, to: initTO,
     cu: initCU, mq: initMQ, r3: initR3, sdr: initSDR, wv: initWV, gb: initGB, sx: initSX,
-    ba: initBA, st: initST, ms: initMS
+    ba: initBA, st: initST, fb: initFB, fr: initFR, ms: initMS
   };
   $$('[data-widget]').forEach(function (card) {
     var fn = inits[card.getAttribute('data-widget')];
