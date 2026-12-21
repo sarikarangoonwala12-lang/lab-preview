@@ -675,6 +675,9 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
 .rm-step b{position:absolute;left:4px;bottom:3px;font-size:.44rem;font-weight:600;letter-spacing:.02em}
 .rm-roles{display:flex;justify-content:space-between;font-size:.48rem;letter-spacing:.07em;text-transform:uppercase;color:var(--text-subtle)}
 .rm-roles i{display:inline-block;width:8px;height:8px;border-radius:3px;margin-right:.28rem;vertical-align:-1px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+
+html.msr-on .pv-intro,html.msr-on .lab-line,html.msr-on .pv-foot{max-width:var(--lab-measure,66ch)}
+.slp-key{font-size:.6rem;color:var(--text-subtle);margin-top:.4rem}
 </style>
 <style id="lab-inst">
 /* page instruments: one set of variables the cards write and the page reads */
@@ -687,12 +690,46 @@ html{font-size:var(--lab-base)}
 .lab-card,.x-cp,.x-seg button,.pv-tab,.pal-cell,.hc-btn{transition-timing-function:var(--lab-ease);transition-duration:var(--lab-dur)}
 .lab-card .x-code,.lab-card .sp-field,.lab-card .bm-text,.lab-card .lab-verdict{border-radius:max(0px,calc(var(--lab-radius) - 12px))}
 </style>
+
+<style id="lab-round2">
+.cv-seg{display:flex;gap:.25rem;flex-wrap:wrap}
+.cv-seg button{border:1px solid var(--border-warm);background:var(--bg-warm-card);color:var(--text-muted);border-radius:8px;padding:.3rem .5rem;font-family:var(--font-sans);font-size:.62rem;font-weight:600;line-height:1;min-height:26px;cursor:pointer;transition:all .18s ease}
+.cv-seg button.on{background:var(--accent-moss-soft);border-color:var(--accent-moss);color:var(--accent-moss)}
+.cv-pairs{display:flex;flex-direction:column;gap:.3rem;margin-top:.65rem}
+.cv-row{display:flex;align-items:center;gap:.3rem;font-size:.58rem;letter-spacing:.05em;text-transform:uppercase;color:var(--text-subtle);font-weight:600}
+.cv-chip{width:24px;height:16px;border-radius:4px;border:1px solid rgba(0,0,0,.14);flex:0 0 auto}
+.cv-arrow{color:var(--text-subtle);font-size:.62rem;margin:0 .05rem}
+.cv-name{font-size:.54rem}
+.cv-chip.dim{opacity:.35}
+.cv-de{margin-left:auto;font-variant-numeric:tabular-nums;font-size:.62rem;color:var(--text-muted);letter-spacing:0}
+.cv-de.bad{color:var(--accent-amber);font-weight:700}
+.cv-verdict{font-size:.68rem;line-height:1.55;color:var(--text-muted);margin-top:.55rem}
+.cv-defs{position:absolute;width:0;height:0;overflow:hidden}
+.spk-in,.slp-in{width:100%;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.62rem;line-height:1.5;color:var(--text-main);background:var(--bg-warm-card);border:1px solid var(--border-subtle);border-radius:8px;padding:.4rem .5rem;resize:vertical;min-height:2.3rem;box-sizing:border-box}
+.slp-in{min-height:5.4rem}
+.spk-stage,.slp-stage{margin-top:.55rem;background:var(--bg-warm-card);border:1px solid var(--border-subtle);border-radius:9px;padding:.45rem;display:flex;justify-content:center;overflow:hidden}
+.spk-stage svg,.slp-stage svg{display:block;max-width:100%;height:auto}
+.slp-line{transition:opacity .18s ease}
+.slp-stage.focus .slp-line{opacity:.18}
+.slp-stage.focus .slp-line.hot{opacity:1}
+.fgn-switch{display:flex;align-items:center;gap:.5rem}
+.fgn-col{display:flex;flex-direction:column;gap:.15rem;margin-top:.6rem;font-family:var(--font-sans);font-size:.9rem;color:var(--text-main);width:7.4rem}
+.fgn-col b{font-weight:500;text-align:left;display:block}
+.fgn-col b span{display:inline-block}
+.fgn-col.tab b{font-variant-numeric:tabular-nums}
+.msr-note{font-size:.68rem;color:var(--text-muted);margin-top:.4rem;font-variant-numeric:tabular-nums}
+.msr-range{-webkit-appearance:none;appearance:none;display:block;width:100%;margin:0;height:24px;background:transparent;outline:none;cursor:pointer}
+.msr-range::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--border-subtle) 0 23.6%,var(--accent-moss-soft) 23.6% 86.1%,var(--border-subtle) 86.1%)}
+.msr-range::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent-moss);border:2px solid var(--bg-warm-card);margin-top:-5px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.msr-range::-moz-range-track{height:6px;border-radius:99px;background:var(--border-subtle)}
+.msr-range::-moz-range-thumb{width:16px;height:16px;border:2px solid var(--bg-warm-card);border-radius:50%;background:var(--accent-moss)}
+</style>
 </head>
 <body>
 <main class="pv">
 <div class="pv-eyebrow">Lab / preview</div>
 <h1>Small Interactive Experiments</h1>
-<p class="pv-intro">Four cards, all live: the palette and the contrast check, then the 3D ring and the frosted panel. Press the palette card's Recolour key and this whole page repaints; drag the ring to spin it, and switch the frosted panel to filter to see what changes. Everything is plain HTML, CSS and JavaScript - no libraries, no backend.</p>
+<p class="pv-intro">Nine cards, all live: the palette, the contrast check, the 3D ring and the frosted panel, then five that work on colour vision, numbers and line length. Press the palette card's Recolour key and this whole page repaints; drag the ring to spin it, and switch the frosted panel to filter to see what changes. Everything is plain HTML, CSS and JavaScript - no libraries, no backend.</p>
 <p class="pv-note">Preview build for review. Not linked from the portfolio and not part of the Lab section yet.</p>
 
 <section class="pv-panel" id="panel-1" aria-label="Lab cards">
@@ -707,9 +744,27 @@ html{font-size:var(--lab-base)}
 </div>
 <div class="x-seg" data-fr-mode><button type="button" data-m="backdrop" class="on">backdrop-filter</button><button type="button" data-m="filter">filter</button><button type="button" data-m="none">none</button></div>
 <p class="sp-note" data-fr-note>backdrop-filter: blur(18px) saturate(1.4). The text on the panel stays sharp.</p></div><div class="lab-foot"><span class="lab-read">blur <b>18px</b></span></div></article>
+<article class="lab-card" data-widget="cvd"><div class="lab-head"><span class="lab-num">05</span><span class="lab-name">CVD check</span><span class="lab-kind">accessibility</span></div><p class="lab-line">Pick a deficiency and the whole page is simulated, this card included.</p><div class="lab-body">
+<svg class="cv-defs" aria-hidden="true" focusable="false"><defs>
+<filter id="cvd-protan" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.11238 0.88762 0.00000 0 0  0.11238 0.88762 0.00000 0 0  0.00401 -0.00401 1.00000 0 0  0 0 0 1 0"/></filter>
+<filter id="cvd-deutan" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="0.29275 0.70725 0.00000 0 0  0.29275 0.70725 0.00000 0 0  -0.02234 0.02234 1.00000 0 0  0 0 0 1 0"/></filter>
+<filter id="cvd-tritan" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="1.00000 0.14461 -0.14461 0 0  0.00000 0.85924 0.14076 0 0  0.00000 0.85924 0.14076 0 0  0 0 0 1 0"/></filter>
+</defs></svg>
+<div class="cv-seg" data-cv-mode><button type="button" data-m="off" class="on">Off</button><button type="button" data-m="protan">Protanopia</button><button type="button" data-m="deutan">Deuteranopia</button><button type="button" data-m="tritan">Tritanopia</button></div>
+<div class="cv-pairs" data-cv-pairs></div>
+<p class="cv-verdict" data-cv-verdict></p>
+</div><div class="lab-foot"><button class="x-cp" type="button" data-cv-copy>Copy filter</button><span class="lab-read" data-cv-state>normal vision</span><span class="lab-read">&middot; Vi&eacute;not 1999</span></div></article>
+<article class="lab-card" data-widget="spark"><div class="lab-head"><span class="lab-num">06</span><span class="lab-name">Sparkline</span><span class="lab-kind">data</span></div><p class="lab-line">Paste numbers, drag the width, copy the SVG. Tufte's word-sized graphic, at his 5 to 1.</p><div class="lab-body"><textarea class="spk-in" data-spk-in spellcheck="false" aria-label="Numbers, separated by commas">12, 18, 15, 24, 22, 31, 28, 35, 33, 41</textarea><div class="spk-stage" data-spk-stage></div><div class="x-row between"><span class="x-lbl">Width</span><span class="x-val" data-spk-w>220px</span></div><input class="x-range" type="range" min="120" max="320" step="4" value="220" data-spk-range aria-label="Width of the sparkline"></div><div class="lab-foot"><button class="x-cp" type="button" data-spk-copy>Copy SVG</button><span class="lab-read" data-spk-read>10 points</span></div></article>
+<article class="lab-card" data-widget="slope"><div class="lab-head"><span class="lab-num">07</span><span class="lab-name">Slope</span><span class="lab-kind">data</span></div><p class="lab-line">Paste label, before, after. Hover a line to isolate it, then copy the SVG.</p><div class="lab-body"><textarea class="slp-in" data-slp-in spellcheck="false" aria-label="One series per line: label, before, after">Revenue, 42, 58
+Margin, 31, 29
+Churn, 18, 12
+Activation, 55, 71
+Retention, 62, 60</textarea><div class="slp-stage" data-slp-stage></div></div><div class="lab-foot"><button class="x-cp" type="button" data-slp-copy>Copy SVG</button><span class="lab-read" data-slp-read>5 series</span></div></article>
+<article class="lab-card" data-widget="figures"><div class="lab-head"><span class="lab-num">08</span><span class="lab-name">Figures</span><span class="lab-kind">data</span></div><p class="lab-line">Flip it and every number on this page stops jittering. Copy the two lines.</p><div class="lab-body"><div class="cv-seg" data-fgn-mode><button type="button" data-m="prop" class="on">Proportional</button><button type="button" data-m="tab">Tabular</button></div><div class="fgn-col" data-fgn-col><b><span>1,111,111</span></b><b><span>8,888,888</span></b><b><span>1,010,101</span></b><b><span>9,999,999</span></b></div></div><div class="lab-foot"><button class="x-cp" type="button" data-fgn-copy>Copy CSS</button><span class="lab-read" data-fgn-read>proportional figures</span></div></article>
+<article class="lab-card" data-widget="measure"><div class="lab-head"><span class="lab-num">09</span><span class="lab-name">Measure</span><span class="lab-kind">type</span></div><p class="lab-line">Drag it and this page's paragraphs reflow. Butterick's 45 to 90 window is the lit part.</p><div class="lab-body"><div class="x-row between"><span class="x-lbl">Measure</span><span class="x-val" data-msr-v>66ch</span></div><input class="msr-range" type="range" min="28" max="100" step="1" value="66" data-msr-range aria-label="Measure in characters"><p class="msr-note" data-msr-note>drag to set the column</p></div><div class="lab-foot"><button class="x-cp" type="button" data-msr-copy>Copy max-width</button><span class="lab-read">45 to 90</span></div></article>
 </div>
 </section>
-<p class="pv-foot">Four cards. Reset on the palette card returns the page to its original colours and font.</p>
+<p class="pv-foot">Nine cards. Reset on the palette card returns the page to its original colours and font.</p>
 </main>
 <script>
 (function () {
@@ -2670,6 +2725,254 @@ html{font-size:var(--lab-base)}
   });
 })();
 
+</script>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s);};
+var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
+
+/* ---------- colour maths ---------- */
+function hex2rgb(h){h=h.replace('#','');if(h.length===3){h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];}return [parseInt(h.slice(0,2),16)/255,parseInt(h.slice(2,4),16)/255,parseInt(h.slice(4,6),16)/255];}
+function s2l(c){return c<=0.04045?c/12.92:Math.pow((c+0.055)/1.055,2.4);}
+function l2s(c){c=Math.max(0,Math.min(1,c));return c<=0.0031308?c*12.92:1.055*Math.pow(c,1/2.4)-0.055;}
+function toHex(rgb){return '#'+rgb.map(function(v){var x=Math.round(Math.max(0,Math.min(1,v))*255).toString(16);return x.length<2?'0'+x:x;}).join('');}
+var MAT={
+ protan:[0.11238,0.88762,0.00000, 0.11238,0.88762,0.00000, 0.00401,-0.00401,1.00000],
+ deutan:[0.29275,0.70725,0.00000, 0.29275,0.70725,0.00000, -0.02234,0.02234,1.00000],
+ tritan:[1.00000,0.14461,-0.14461, 0.00000,0.85924,0.14076, 0.00000,0.85924,0.14076]
+};
+function simulate(hex,mode){
+ var c=hex2rgb(hex), m=MAT[mode];
+ if(!m) return hex;
+ var lin=c.map(s2l);
+ var out=[0,1,2].map(function(i){return l2s(m[i*3]*lin[0]+m[i*3+1]*lin[1]+m[i*3+2]*lin[2]);});
+ return toHex(out);
+}
+function lab(hex){
+ var c=hex2rgb(hex).map(s2l);
+ var X=(0.4124*c[0]+0.3576*c[1]+0.1805*c[2])/0.95047;
+ var Y=(0.2126*c[0]+0.7152*c[1]+0.0722*c[2]);
+ var Z=(0.0193*c[0]+0.1192*c[1]+0.9505*c[2])/1.08883;
+ function f(t){return t>0.008856?Math.pow(t,1/3):(7.787*t)+16/116;}
+ var fx=f(X),fy=f(Y),fz=f(Z);
+ return [116*fy-16,500*(fx-fy),200*(fy-fz)];
+}
+function dE(a,b){var A=lab(a),B=lab(b);return Math.round(Math.sqrt(Math.pow(A[0]-B[0],2)+Math.pow(A[1]-B[1],2)+Math.pow(A[2]-B[2],2)));}
+
+/* ---------- 05 CVD check ---------- */
+function initCVD(card){
+ var seg=$('[data-cv-mode]',card), pairs=$('[data-cv-pairs]',card), verdict=$('[data-cv-verdict]',card), state=$('[data-cv-state]',card), copy=$('[data-cv-copy]',card);
+ var mode='off';
+ function vars(){var cs=getComputedStyle(document.documentElement);return {
+   accent:cs.getPropertyValue('--accent-moss').trim()||'#2E5339',
+   gold:cs.getPropertyValue('--accent-gold').trim()||'#C28E3A',
+   amber:cs.getPropertyValue('--accent-amber').trim()||'#D97736'};}
+ var PAIRS=[['accent','gold'],['accent','amber'],['gold','amber']];
+ function render(){
+  var v=vars();
+  pairs.innerHTML=PAIRS.map(function(p){
+    var a=v[p[0]], b=v[p[1]];
+    var sa=mode==='off'?a:simulate(a,mode), sb=mode==='off'?b:simulate(b,mode);
+    var d=dE(sa,sb);
+    return '<div class="cv-row"><i class="cv-chip" style="background:'+a+'"></i><i class="cv-chip" style="background:'+b+'"></i><span class="cv-arrow">&#8594;</span><i class="cv-chip'+(mode==='off'?' dim':'')+'" style="background:'+sa+'"></i><i class="cv-chip'+(mode==='off'?' dim':'')+'" style="background:'+sb+'"></i><span class="cv-name">'+p[0]+' / '+p[1]+'</span><span class="cv-de'+(d<20?' bad':'')+'">&Delta;E '+d+'</span></div>';
+  }).join('');
+  var worst=PAIRS.map(function(p){var a=v[p[0]],b=v[p[1]];return {n:p[0]+' and '+p[1],d:dE(mode==='off'?a:simulate(a,mode),mode==='off'?b:simulate(b,mode))};}).sort(function(x,y){return x.d-y.d;})[0];
+  var normal=PAIRS.map(function(p){return dE(v[p[0]],v[p[1]]);}).sort(function(x,y){return x-y;})[0];
+  verdict.innerHTML = mode==='off'
+    ? 'Normal vision: the closest pair is &Delta;E '+normal+'. Switch a deficiency on to see it move.'
+    : (worst.d<20
+        ? 'Under this deficiency '+worst.n+' fall to &Delta;E '+worst.d+' from '+normal+'. They cannot carry meaning on their own: label them or change the hue.'
+        : 'Under this deficiency the closest pair is still &Delta;E '+worst.d+'. Colour survives, at least between these three.');
+  state.textContent = mode==='off'?'normal vision':('simulating '+mode);
+  $$('button',seg).forEach(function(b){b.classList.toggle('on',b.getAttribute('data-m')===mode);});
+  document.documentElement.style.filter = mode==='off'?'':('url(#cvd-'+mode+')');
+ }
+ seg.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;mode=b.getAttribute('data-m');render();});
+ copy.addEventListener('click',function(){
+  var label=copy.textContent;copy.textContent='Copied';
+  try{navigator.clipboard.writeText('html{filter:url(#'+(mode==='off'?'cvd-deutan':('cvd-'+mode))+')}');}catch(err){}
+  setTimeout(function(){copy.textContent=label;},1100);
+ });
+ render();
+}
+
+/* ---------- boot ---------- */
+var map={cvd:initCVD};
+$$('[data-widget]').forEach(function(card){
+ var fn=map[card.getAttribute('data-widget')];
+ if(fn){try{fn(card);}catch(e){console.error('round2 card',card.getAttribute('data-widget'),e);}}
+});
+})();
+</script>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s);};
+var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
+var NS='http://www.w3.org/2000/svg';
+function num(v){v=parseFloat(v);return isFinite(v)?v:null;}
+function parseNums(t){return t.split(/[^\-0-9.]+/).map(num).filter(function(v){return v!==null;});}
+function copy(btn,getText){
+ var label=btn.textContent;
+ btn.addEventListener('click',function(){
+   try{navigator.clipboard.writeText(getText());}catch(e){}
+   btn.textContent='Copied';setTimeout(function(){btn.textContent=label;},1100);
+ });
+}
+
+/* ---------- 06 Sparkline ---------- */
+function initSPK(card){
+ var ta=$('[data-spk-in]',card), stage=$('[data-spk-stage]',card), range=$('[data-spk-range]',card), wOut=$('[data-spk-w]',card), read=$('[data-spk-read]',card), cp=$('[data-spk-copy]',card);
+ var svgText='';
+ function draw(){
+  var vals=parseNums(ta.value);
+  var W=+range.value, H=Math.round(W/5);
+  wOut.textContent=W+'px';
+  if(vals.length<2){stage.innerHTML='';svgText='';read.textContent='need two numbers';return;}
+  var min=Math.min.apply(null,vals), max=Math.max.apply(null,vals), span=(max-min)||1;
+  var pad=3, x=function(i){return pad+(i*(W-pad*2))/(vals.length-1);}, y=function(v){return H-pad-((v-min)/span)*(H-pad*2);};
+  var pts=vals.map(function(v,i){return x(i).toFixed(1)+','+y(v).toFixed(1);}).join(' ');
+  var last=[x(vals.length-1).toFixed(1),y(vals[vals.length-1]).toFixed(1)];
+  var col=getComputedStyle(document.documentElement).getPropertyValue('--accent-moss').trim()||'#2E5339';
+  svgText='<svg xmlns="'+NS+'" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Sparkline"><polyline fill="none" stroke="'+col+'" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" points="'+pts+'"/><circle cx="'+last[0]+'" cy="'+last[1]+'" r="2.2" fill="'+col+'"/></svg>';
+  stage.innerHTML=svgText;
+  read.textContent=vals.length+' points, '+min+' to '+max;
+ }
+ ta.addEventListener('input',draw); range.addEventListener('input',draw);
+ copy(cp,function(){return svgText;});
+ draw();
+}
+
+/* ---------- 07 Slope ---------- */
+function initSLP(card){
+ var ta=$('[data-slp-in]',card), stage=$('[data-slp-stage]',card), read=$('[data-slp-read]',card), cp=$('[data-slp-copy]',card);
+ var svgText='';
+ function rows(){
+  return ta.value.split(/\n+/).map(function(l){
+    var p=l.split(',');if(p.length<3)return null;
+    var a=num(p[1]),b=num(p[2]);
+    if(a===null||b===null)return null;
+    return {n:p[0].trim(),a:a,b:b};
+  }).filter(Boolean);
+ }
+ function draw(){
+  var d=rows();
+  if(!d.length){stage.innerHTML='';read.textContent='no rows';svgText='';return;}
+  var W=300,H=Math.max(130,d.length*24+34),padX=76,padY=18;
+  var all=[];d.forEach(function(r){all.push(r.a,r.b);});
+  var min=Math.min.apply(null,all),max=Math.max.apply(null,all),span=(max-min)||1;
+  var x0=padX,x1=W-padX;
+  var y=function(v){return padY+(1-(v-min)/span)*(H-padY*2);};
+  var cs=getComputedStyle(document.documentElement);
+  var accent=cs.getPropertyValue('--accent-moss').trim()||'#2E5339';
+  var gold=cs.getPropertyValue('--accent-gold').trim()||'#C28E3A';
+  var muted=cs.getPropertyValue('--text-subtle').trim()||'#8C8276';
+  var parts=['<svg xmlns="'+NS+'" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Slope chart">'];
+  function spread(items,minGap){
+   var idx=items.map(function(_,i){return i;}).sort(function(p,q){return items[p]-items[q];});
+   var out=items.slice();
+   for(var k=1;k<idx.length;k++){
+     var prev=idx[k-1],cur=idx[k];
+     if(out[cur]-out[prev]<minGap) out[cur]=out[prev]+minGap;
+   }
+   var overflow=out[idx[idx.length-1]]-(H-padY);
+   if(overflow>0){for(var k2=idx.length-1;k2>=0;k2--){var j=idx[k2];out[j]-=overflow;if(k2>0&&out[j]-out[idx[k2-1]]<minGap){overflow=(minGap-(out[j]-out[idx[k2-1]]));}else{overflow=0;}if(!overflow)break;}}
+   return out;
+  }
+  var ya=spread(d.map(function(r){return y(r.a);}),11);
+  var yb=spread(d.map(function(r){return y(r.b);}),11);
+  d.forEach(function(r,i){
+   var up=r.b>=r.a, col=up?accent:gold;
+   parts.push('<g class="slp-line" data-i="'+i+'"><line x1="'+x0+'" y1="'+y(r.a).toFixed(1)+'" x2="'+x1+'" y2="'+y(r.b).toFixed(1)+'" stroke="'+col+'" stroke-width="1.7" stroke-linecap="round"/>'
+    +'<circle cx="'+x0+'" cy="'+y(r.a).toFixed(1)+'" r="2.6" fill="'+col+'"/><circle cx="'+x1+'" cy="'+y(r.b).toFixed(1)+'" r="2.6" fill="'+col+'"/>'
+    +'<text x="'+(x0-7)+'" y="'+(ya[i]+3).toFixed(1)+'" text-anchor="end" font-size="9" fill="'+muted+'">'+r.n+'</text>'
+    +'<text x="'+(x1+7)+'" y="'+(yb[i]+3).toFixed(1)+'" font-size="9" fill="'+col+'">'+r.b+'</text></g>');
+  });
+  parts.push('</svg>');
+  svgText=parts.join('');
+  stage.innerHTML=svgText;
+  read.textContent=d.length+' series';
+  $$('.slp-line',stage).forEach(function(g){
+   g.style.cursor='pointer';
+   g.addEventListener('mouseenter',function(){stage.classList.add('focus');g.classList.add('hot');});
+   g.addEventListener('mouseleave',function(){stage.classList.remove('focus');g.classList.remove('hot');});
+  });
+ }
+ ta.addEventListener('input',draw);
+ copy(cp,function(){return svgText;});
+ draw();
+}
+
+/* ---------- 08 Figures ---------- */
+function initFGN(card){
+ var seg=$('[data-fgn-mode]',card), col=$('[data-fgn-col]',card), read=$('[data-fgn-read]',card), cp=$('[data-fgn-copy]',card);
+ var mode='prop';
+ function widths(){
+  return $$('b span',col).map(function(b){return Math.round(b.getBoundingClientRect().width*10)/10;});
+ }
+ function draw(){
+  var tab=mode==='tab';
+  document.documentElement.style.fontVariantNumeric=tab?'tabular-nums':'';
+  col.classList.toggle('tab',tab);
+  $$('button',seg).forEach(function(b){b.classList.toggle('on',b.getAttribute('data-m')===mode);});
+  var w=widths(), spread=Math.round((Math.max.apply(null,w)-Math.min.apply(null,w))*10)/10;
+  read.textContent=tab?('all four at '+w[0]+'px'):(spread+'px of ragged edge');
+ }
+ seg.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;mode=b.getAttribute('data-m');draw();});
+ copy(cp,function(){return 'font-variant-numeric: tabular-nums;\ntext-align: right;';});
+ draw();
+ if(document.fonts&&document.fonts.ready){document.fonts.ready.then(draw);}
+ window.addEventListener('load',draw);
+}
+
+/* ---------- 09 Measure ---------- */
+function initMSR(card){
+ var range=$('[data-msr-range]',card), out=$('[data-msr-v]',card), note=$('[data-msr-note]',card), cp=$('[data-msr-copy]',card);
+ var on=false, avg=0;
+ function measureAvg(){
+  var el=document.querySelector('.pv-intro'); if(!el) return 0;
+  var cs=getComputedStyle(el);
+  var probe=document.createElement('span');
+  probe.textContent='abcdefghijklmnopqrstuvwxyz0123456789';
+  probe.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;font:'+cs.font+';letter-spacing:'+cs.letterSpacing;
+  document.body.appendChild(probe);
+  var w=probe.getBoundingClientRect().width/36;
+  probe.parentNode.removeChild(probe);
+  return w;
+ }
+ function cpl(){
+  var p=document.querySelector('.pv-intro'); if(!p) return 0;
+  var r=document.createRange(); r.selectNodeContents(p);
+  var rects=[].slice.call(r.getClientRects()).filter(function(x){return x.width>4;});
+  var chars=p.textContent.replace(/\s+/g,' ').trim().length;
+  return rects.length?Math.round(chars/rects.length):0;
+ }
+ function draw(){
+  var v=+range.value;
+  if(!avg) avg=measureAvg();
+  var px=Math.round(v*avg);
+  document.documentElement.style.setProperty('--lab-measure',px+'px');
+  if(!on){document.documentElement.classList.add('msr-on');on=true;}
+  out.textContent=v+'ch';
+  var c=cpl(), ok=c>=45&&c<=90;
+  note.textContent=c+' characters per line'+(ok?'':' - outside Butterick\'s 45 to 90');
+ }
+ range.addEventListener('input',draw);
+ copy(cp,function(){var v=+range.value;if(!avg)avg=measureAvg();return 'max-width: '+Math.round(v*avg)+'px;';});
+ out.textContent=range.value+'ch';
+ note.textContent='drag to set the column';
+ if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){avg=measureAvg();if(on)draw();});}
+}
+
+var map={spark:initSPK,slope:initSLP,figures:initFGN,measure:initMSR};
+$$('[data-widget]').forEach(function(card){
+ var fn=map[card.getAttribute('data-widget')];
+ if(fn){try{fn(card);}catch(e){console.error('round2 card',card.getAttribute('data-widget'),e);}}
+});
+})();
 </script>
 </body>
 </html>
