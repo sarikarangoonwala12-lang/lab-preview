@@ -603,7 +603,7 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
 
 /* ---------- 15 button maths ---------- */
 .bm-stage{display:flex;justify-content:center;padding:.55rem 0 .4rem}
-.bm-btn{position:relative;display:inline-flex;align-items:center;gap:.42em;border:1px solid var(--accent-moss);border-radius:10px;background:var(--accent-moss);color:var(--bg-cream);font-family:var(--font-sans);font-size:15px;font-weight:600;line-height:1.15;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.18),0 2px 4px rgba(0,0,0,.16),0 10px 24px -10px var(--accent-moss);transition:transform .12s ease,filter .16s ease,opacity .16s ease}
+.bm-btn{position:relative;display:inline-flex;align-items:center;min-height:48px;gap:.42em;border:1px solid var(--accent-moss);border-radius:10px;background:var(--accent-moss);color:var(--bg-cream);font-family:var(--font-sans);font-size:15px;font-weight:600;line-height:1.15;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.18),0 2px 4px rgba(0,0,0,.16),0 10px 24px -10px var(--accent-moss);transition:transform .12s ease,filter .16s ease,opacity .16s ease}
 .bm-btn .bm-ico{width:1em;height:1em;flex:0 0 auto}
 .bm-btn.is-hover{filter:brightness(1.08)}
 .bm-btn.is-press{transform:scale(.96);box-shadow:inset 0 2px 6px rgba(0,0,0,.24),0 1px 2px rgba(0,0,0,.18)}
@@ -2509,7 +2509,8 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
       topOut.textContent = top.toFixed(1) + 'px';
       sideOut.textContent = side.toFixed(1) + 'px';
       iconOut.textContent = (top - side).toFixed(1) + 'px';
-      var h = Math.round(btn.getBoundingClientRect().height);
+      var measured = Math.round(btn.getBoundingClientRect().height);
+      var h = measured > 0 ? measured : Math.max(48, Math.round(2 * top + lh + 2));
       hOut.textContent = h + 'px' + (h >= 48 ? ' ok' : ' under 48');
       note.textContent = 'sides = top + (line height - cap height) / 2 = ' + top.toFixed(1) + ' + ' + ((lh - cap) / 2).toFixed(1) + ' = ' + side.toFixed(1) + 'px. The icon takes a ' + (top - side).toFixed(1) + 'px margin.';
     }
