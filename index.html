@@ -1565,7 +1565,7 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
     var steps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900];
     var L = [96, 92, 86, 79, 70, 60, 50, 40, 31, 22];
     var S = [34, 42, 50, 56, 58, 58, 56, 52, 46, 40];
-    var hexes = [], sel = 7;
+    var hexes = [], sel = 8;
     function lum(hex) {
       var c = hex.replace('#', '');
       var ch = [0, 2, 4].map(function (i) { return parseInt(c.substr(i, 2), 16) / 255; });
@@ -1582,7 +1582,7 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
       var grade = r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : r >= 3 ? 'AA large' : 'not for text';
       selEl.textContent = steps[sel];
       selHex.textContent = hexes[sel].toUpperCase();
-      rateEl.textContent = grade + ' ' + (Math.round(r * 10) / 10) + ':1';
+      rateEl.textContent = grade + ' ' + r.toFixed(1) + ':1';
       $$('.rp-sw', bar).forEach(function (sw, i) { sw.classList.toggle('on', i === sel); });
     }
     function render() {
@@ -1595,7 +1595,7 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
       foot.innerHTML = hexes.map(function (c) { return '<span>' + c.toUpperCase().replace('#', '') + '</span>'; }).join('');
       $('[data-rp-bg]', card).style.background = hexes[1];
       $('[data-rp-surface]', card).style.background = hexes[0];
-      $('[data-rp-accent]', card).style.background = hexes[7];
+      $('[data-rp-accent]', card).style.background = hexes[8];
       $$('.rp-sw', bar).forEach(function (sw, i) {
         sw.addEventListener('click', function () {
           sel = i;
