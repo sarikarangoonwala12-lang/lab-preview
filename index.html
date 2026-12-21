@@ -325,18 +325,20 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
 .x-lbl{font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-subtle);font-weight:600}
 .x-row{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
 .x-row.between{justify-content:space-between}
-.x-cp{display:inline-flex;align-items:center;gap:.32rem;border:1px solid var(--border-warm);background:var(--bg-warm-card);color:var(--text-muted);border-radius:8px;padding:.3rem .55rem;font-family:var(--font-sans);font-size:.62rem;font-weight:600;line-height:1;cursor:pointer;transition:all .18s ease;white-space:nowrap}
+.x-cp{display:inline-flex;align-items:center;gap:.32rem;border:1px solid var(--border-warm);background:var(--bg-warm-card);color:var(--text-muted);border-radius:8px;padding:.3rem .55rem;min-height:24px;font-family:var(--font-sans);font-size:.62rem;font-weight:600;line-height:1;cursor:pointer;transition:all .18s ease;white-space:nowrap}
 .x-cp:hover{border-color:var(--accent-moss-light);color:var(--accent-moss)}
 .x-cp.ok{background:var(--accent-moss);border-color:var(--accent-moss);color:var(--bg-cream)}
 .x-cp svg{width:11px;height:11px;display:block}
 .x-code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.58rem;line-height:1.55;color:var(--text-muted);background:var(--bg-warm-card);border:1px solid var(--border-subtle);border-radius:8px;padding:.4rem .5rem;overflow:auto;white-space:pre-wrap;word-break:break-word;max-height:5.4rem}
 .x-num{font-variant-numeric:tabular-nums}
 .x-val{font-size:.68rem;font-weight:600;color:var(--text-main);font-variant-numeric:tabular-nums;min-width:3.2rem;text-align:right}
-.x-range{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:3px;background:var(--border-warm);outline:none;margin:.2rem 0}
-.x-range::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--accent-moss);border:2px solid var(--bg-warm-card);box-shadow:0 1px 4px rgba(0,0,0,.18);cursor:pointer}
+.x-range{-webkit-appearance:none;appearance:none;width:100%;height:24px;border-radius:0;background:transparent;outline:none;margin:-.05rem 0;cursor:pointer;touch-action:pan-y}
+.x-range::-webkit-slider-runnable-track{height:4px;border-radius:3px;background:var(--border-warm)}
+.x-range::-moz-range-track{height:4px;border-radius:3px;background:var(--border-warm)}
+.x-range::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--accent-moss);border:2px solid var(--bg-warm-card);box-shadow:0 1px 4px rgba(0,0,0,.18);cursor:pointer;margin-top:-5px}
 .x-range::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--accent-moss);border:2px solid var(--bg-warm-card);cursor:pointer}
 .x-seg{display:flex;gap:.25rem;flex-wrap:wrap}
-.x-seg button{border:1px solid var(--border-warm);background:var(--bg-warm-card);color:var(--text-muted);font-family:var(--font-sans);font-size:.6rem;font-weight:600;padding:.26rem .45rem;border-radius:7px;cursor:pointer;line-height:1.15;transition:all .16s ease}
+.x-seg button{border:1px solid var(--border-warm);background:var(--bg-warm-card);color:var(--text-muted);font-family:var(--font-sans);font-size:.6rem;font-weight:600;padding:.26rem .45rem;min-height:24px;border-radius:7px;cursor:pointer;line-height:1.15;transition:all .16s ease}
 .x-seg button:hover{border-color:var(--accent-moss-light);color:var(--accent-moss)}
 .x-seg button.on{background:var(--accent-moss);border-color:var(--accent-moss);color:var(--bg-cream)}
 
@@ -354,7 +356,13 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
 .rp-sw:hover{transform:translateY(-2px)}
 .rp-sw b{position:absolute;left:0;right:0;bottom:3px;text-align:center;font-size:.44rem;font-weight:700;letter-spacing:.02em;font-family:var(--font-sans)}
 .rp-foot{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;margin-top:2px}
-.rp-foot span{font-size:.44rem;text-align:center;color:var(--text-subtle);font-variant-numeric:tabular-nums}
+.rp-foot span{font-size:.48rem;letter-spacing:-.01em;text-align:center;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.rp-sw{cursor:pointer;transition:outline-color .15s ease}
+.rp-sw.on{outline:2px solid var(--text-main);outline-offset:1px}
+.rp-read{display:flex;align-items:center;gap:.4rem;margin-top:.42rem;padding:.3rem .42rem;border:1px solid var(--border-subtle);border-radius:8px;background:var(--bg-warm-card)}
+.rp-read b{font-family:var(--font-sans);font-size:.62rem;color:var(--text-main);font-variant-numeric:tabular-nums}
+.rp-read code{font-family:var(--font-sans);font-size:.6rem;color:var(--text-muted);letter-spacing:.02em}
+.rp-read em{margin-left:auto;font-style:normal;font-size:.58rem;font-weight:600;color:var(--accent-moss);font-variant-numeric:tabular-nums}
 .rp-use{display:flex;height:7px;border-radius:4px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);margin-top:.1rem}
 .rp-use i{box-shadow:inset 0 0 0 1px rgba(0,0,0,.10)}
 .rp-use i:nth-child(1){flex:60}.rp-use i:nth-child(2){flex:30}.rp-use i:nth-child(3){flex:10}
@@ -439,7 +447,7 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
 .to-item.warn svg{color:var(--accent-amber)}
 .to-item.info svg{color:var(--accent-gold)}
 .to-item p{margin:0;font-size:.64rem;line-height:1.4;color:var(--text-main);flex:1;min-width:0}
-.to-item button{border:0;background:transparent;color:var(--text-subtle);cursor:pointer;padding:0;line-height:1;font-size:.7rem;flex:0 0 auto}
+.to-item button{border:0;background:transparent;color:var(--text-subtle);cursor:pointer;padding:0;line-height:1;font-size:.7rem;flex:0 0 auto;min-width:24px;min-height:24px;display:grid;place-items:center;margin:-.25rem -.25rem -.25rem 0;border-radius:6px}
 .to-item:has(+ .to-item){transform:translateY(-1px)}
 @keyframes toin{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
 
@@ -599,7 +607,7 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
 
 <article class="lab-card" data-widget="ts"><div class="lab-head"><span class="lab-num">11</span><span class="lab-name">Type scale</span><span class="lab-kind">type</span></div><p class="lab-line">Base size and a ratio in, a whole scale out, ready to paste. Built from the reel rule that every font size snaps to one scale.</p><div class="lab-body"><div class="x-row between"><span class="x-lbl">Base size</span><span class="x-val" data-ts-base>16px</span></div><input class="x-range" type="range" min="14" max="20" step="1" value="16" data-ts-range aria-label="Base font size"><div class="x-seg" data-ts-ratios><button type="button" data-r="1.125">1.125</button><button type="button" data-r="1.2">1.2</button><button type="button" data-r="1.25" class="on">1.25</button><button type="button" data-r="1.333">1.333</button><button type="button" data-r="1.5">1.5</button></div><div class="ts-scale" data-ts-out></div></div><div class="lab-foot"><button class="x-cp" type="button" data-ts-copy>Copy CSS</button><span class="lab-read">ratio <b data-ts-ratio>1.25</b></span></div></article>
 
-<article class="lab-card" data-widget="rp"><div class="lab-head"><span class="lab-num">12</span><span class="lab-name">Accent ramp</span><span class="lab-kind">colour</span></div><p class="lab-line">One hue, nine steps, and where each one goes on a 60/30/10 page. The reel rule that a screen keeps one accent ramp from a single hue.</p><div class="lab-body"><div class="x-row between"><span class="x-lbl">Hue</span><span class="x-val" data-rp-huev>152</span></div><input class="x-range" type="range" min="0" max="360" step="1" value="152" data-rp-hue aria-label="Hue"><div><div class="rp-bar" data-rp-bar></div><div class="rp-foot" data-rp-foot></div></div><div><div class="rp-use"><i data-rp-bg></i><i data-rp-surface></i><i data-rp-accent></i></div><div class="rp-key"><span>60 background</span><span>30 surface</span><span>10 accent</span></div></div></div><div class="lab-foot"><button class="x-cp" type="button" data-rp-copy>Copy variables</button><span class="lab-read">tap a step <b>to copy it</b></span></div></article>
+<article class="lab-card" data-widget="rp"><div class="lab-head"><span class="lab-num">12</span><span class="lab-name">Accent ramp</span><span class="lab-kind">colour</span></div><p class="lab-line">One hue, ten steps, and where each one goes on a 60/30/10 page. The reel rule that a screen keeps one accent ramp from a single hue.</p><div class="lab-body"><div class="x-row between"><span class="x-lbl">Hue</span><span class="x-val" data-rp-huev>152</span></div><input class="x-range" type="range" min="0" max="360" step="1" value="152" data-rp-hue aria-label="Hue"><div><div class="rp-bar" data-rp-bar></div><div class="rp-foot" data-rp-foot></div></div><div><div class="rp-use"><i data-rp-bg></i><i data-rp-surface></i><i data-rp-accent></i></div><div class="rp-key"><span>60 bg &middot; 100</span><span>30 surface &middot; 50</span><span>10 accent &middot; 800</span></div></div><div class="rp-read"><span class="x-lbl">step</span><b data-rp-sel>800</b><code data-rp-selhex>#2B7351</code><em data-rp-rate>AA 4.8:1</em></div></div><div class="lab-foot"><button class="x-cp" type="button" data-rp-copy>Copy variables</button><span class="lab-read">tap a step <b>rates and copies</b></span></div></article>
 
 <article class="lab-card" data-widget="sh"><div class="lab-head"><span class="lab-num">13</span><span class="lab-name">Shadow stack</span><span class="lab-kind">css</span></div><p class="lab-line">One elevation slider over three faint shadows instead of one big one. The shadow rule from the reels, made adjustable.</p><div class="lab-body"><div class="sh-stage"><div class="sh-card" data-sh-card><b>Project card</b><span>Shadow, rebuilt</span></div></div><div class="x-row between"><span class="x-lbl">Elevation</span><span class="x-val" data-sh-val>2.0</span></div><input class="x-range" type="range" min="0" max="4" step="0.25" value="2" data-sh-range aria-label="Elevation"><div class="x-code" data-sh-code></div></div><div class="lab-foot"><button class="x-cp" type="button" data-sh-copy>Copy box-shadow</button><span class="lab-read">layers <b>3</b></span></div></article>
 
@@ -1378,6 +1386,12 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
     redraws.push(draw); draw();
   }
 
+  /* one contrast row: the ratio, the two colour dots and the two verdicts */
+  function row(p) {
+    var g = function (k) { return document.querySelector('[data-' + p + '-' + k + ']'); };
+    return { r: g('r'), a: g('a'), b: g('b'), aa: g('aa'), aaa: g('aaa') };
+  }
+
   /* ---------------- 14 contrast + colour blind ---------------- */
   function initContrast(card) {
     var fg = card.querySelector('[data-fg]'), bg = card.querySelector('[data-bg]');
@@ -1547,10 +1561,30 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
   /* ---------------- 12 accent ramp ---------------- */
   function initRP(card) {
     var bar = $('[data-rp-bar]', card), foot = $('[data-rp-foot]', card), hue = $('[data-rp-hue]', card);
+    var selEl = $('[data-rp-sel]', card), selHex = $('[data-rp-selhex]', card), rateEl = $('[data-rp-rate]', card);
     var steps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900];
     var L = [96, 92, 86, 79, 70, 60, 50, 40, 31, 22];
     var S = [34, 42, 50, 56, 58, 58, 56, 52, 46, 40];
-    var hexes = [];
+    var hexes = [], sel = 7;
+    function lum(hex) {
+      var c = hex.replace('#', '');
+      var ch = [0, 2, 4].map(function (i) { return parseInt(c.substr(i, 2), 16) / 255; });
+      var f = ch.map(function (v) { return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+      return 0.2126 * f[0] + 0.7152 * f[1] + 0.0722 * f[2];
+    }
+    function ratio(a, b) {
+      var l1 = lum(a), l2 = lum(b), hi = Math.max(l1, l2), lo = Math.min(l1, l2);
+      return (hi + 0.05) / (lo + 0.05);
+    }
+    function readout() {
+      if (!selEl) return;
+      var r = ratio(hexes[sel], hexes[1]);
+      var grade = r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : r >= 3 ? 'AA large' : 'not for text';
+      selEl.textContent = steps[sel];
+      selHex.textContent = hexes[sel].toUpperCase();
+      rateEl.textContent = grade + ' ' + (Math.round(r * 10) / 10) + ':1';
+      $$('.rp-sw', bar).forEach(function (sw, i) { sw.classList.toggle('on', i === sel); });
+    }
     function render() {
       var h = +hue.value;
       $('[data-rp-huev]', card).textContent = h + '\u00B0';
@@ -1559,16 +1593,19 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
         return '<div class="rp-sw" data-hex="' + c.toUpperCase() + '" style="background:' + c + ';color:' + inkOn(c) + '" title="' + c.toUpperCase() + '"><b>' + steps[i] + '</b></div>';
       }).join('');
       foot.innerHTML = hexes.map(function (c) { return '<span>' + c.toUpperCase().replace('#', '') + '</span>'; }).join('');
-      $('[data-rp-bg]', card).style.background = hexes[2];
-      $('[data-rp-surface]', card).style.background = hexes[9];
-      $('[data-rp-accent]', card).style.background = hexes[6];
-      $$('.rp-sw', bar).forEach(function (sw) {
+      $('[data-rp-bg]', card).style.background = hexes[1];
+      $('[data-rp-surface]', card).style.background = hexes[0];
+      $('[data-rp-accent]', card).style.background = hexes[7];
+      $$('.rp-sw', bar).forEach(function (sw, i) {
         sw.addEventListener('click', function () {
+          sel = i;
+          readout();
           copyText(sw.getAttribute('data-hex'));
           var b = $('b', sw), t = b.textContent;
           b.textContent = 'copied'; setTimeout(function () { b.textContent = t; }, 800);
         });
       });
+      readout();
     }
     hue.addEventListener('input', render);
     copyBtn($('[data-rp-copy]', card), function () {
