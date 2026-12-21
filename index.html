@@ -666,18 +666,38 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
 .fr-panel p{margin:.32rem 0 0;font-size:.58rem;line-height:1.42;color:#2C2621}
 .fr-stage.mode-filter .fr-panel{backdrop-filter:none;-webkit-backdrop-filter:none;filter:blur(5px)}
 .fr-stage.mode-none .fr-panel{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg-warm-card)}
+
+/* ---------- page instrument: ramp ---------- */
+.rm-band{position:relative;height:36px;border-radius:10px;cursor:ew-resize;touch-action:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.rm-pin{position:absolute;top:-5px;bottom:-5px;width:3px;border-radius:2px;background:var(--text-main);box-shadow:0 0 0 2px var(--bg-surface);transform:translateX(-50%);pointer-events:none}
+.rm-steps{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;height:40px}
+.rm-step{border-radius:6px;position:relative;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05)}
+.rm-step b{position:absolute;left:4px;bottom:3px;font-size:.44rem;font-weight:600;letter-spacing:.02em}
+.rm-roles{display:flex;justify-content:space-between;font-size:.48rem;letter-spacing:.07em;text-transform:uppercase;color:var(--text-subtle)}
+.rm-roles i{display:inline-block;width:8px;height:8px;border-radius:3px;margin-right:.28rem;vertical-align:-1px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+</style>
+<style id="lab-inst">
+/* page instruments: one set of variables the cards write and the page reads */
+:root{--lab-base:16px;--lab-ratio:1.25;--lab-space:16px;--lab-radius:20px;--lab-ease:ease;--lab-dur:300ms}
+html{font-size:var(--lab-base)}
+.pv h1{font-size:clamp(calc(2rem * var(--lab-ratio) * .8),calc(4.2vw * var(--lab-ratio) * .8),calc(3rem * var(--lab-ratio) * .8))}
+.pv-grid{gap:var(--lab-space)}
+.lab-card{border-radius:var(--lab-radius);padding:calc(var(--lab-space) * 1.1) calc(var(--lab-space) * 1.2) calc(var(--lab-space) * 1.2)}
+.lab-body{gap:calc(var(--lab-space) * .65)}
+.lab-card,.x-cp,.x-seg button,.pv-tab,.pal-cell,.hc-btn{transition-timing-function:var(--lab-ease);transition-duration:var(--lab-dur)}
+.lab-card .x-code,.lab-card .sp-field,.lab-card .bm-text,.lab-card .lab-verdict{border-radius:max(0px,calc(var(--lab-radius) - 12px))}
 </style>
 </head>
 <body>
 <main class="pv">
 <div class="pv-eyebrow">Lab / preview</div>
 <h1>Small Interactive Experiments</h1>
-<p class="pv-intro">Twenty-seven cards, all live, in three tabs: data instruments, design parts and motion studies. Press the palette card's Recolour key and this whole page repaints; drag, click and type in the rest. Everything is plain HTML, CSS and JavaScript - no libraries, no backend.</p>
+<p class="pv-intro">32 cards, all live, in three tabs: data instruments, design parts and motion studies. Press the palette card's Recolour key and this whole page repaints; drag, click and type in the rest. Everything is plain HTML, CSS and JavaScript - no libraries, no backend.</p>
 <p class="pv-note">Preview build for review. Not linked from the portfolio and not part of the Lab section yet.</p>
 <div class="pv-tabs" role="tablist" aria-label="Lab cards">
 <button class="pv-tab" type="button" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" data-tab="1">Data<i>01&ndash;10</i></button>
-<button class="pv-tab" type="button" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" data-tab="2" tabindex="-1">Design<i>11&ndash;21</i></button>
-<button class="pv-tab" type="button" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" data-tab="3" tabindex="-1">Motion<i>22&ndash;27</i></button>
+<button class="pv-tab" type="button" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" data-tab="2" tabindex="-1">Design<i>11&ndash;25</i></button>
+<button class="pv-tab" type="button" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" data-tab="3" tabindex="-1">Motion<i>26&ndash;32</i></button>
 </div>
 <section class="pv-panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
 <div class="pv-grid">
@@ -696,16 +716,29 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
 </section>
 <section class="pv-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
 <div class="pv-grid">
+<article class="lab-card" data-widget="ramp"><div class="lab-head"><span class="lab-num">11</span><span class="lab-name">Ramp</span><span class="lab-kind">the page</span></div><p class="lab-line">Drag across the band and this whole page repaints from one hue: ten steps, with the background, card and accent roles assigned 60/30/10. From the accent-ramp reel; the ten variables are yours to copy.</p><div class="lab-body"><div class="rm-band" data-rm-band tabindex="0" role="slider" aria-label="Hue of the page ramp" aria-valuemin="0" aria-valuemax="360" aria-valuenow="140"><span class="rm-pin" data-rm-pin></span></div><div class="rm-steps" data-rm-steps></div><div class="rm-roles"><span><i data-rm-role="bg"></i>60 background</span><span><i data-rm-role="card"></i>30 card</span><span><i data-rm-role="accent"></i>10 accent</span></div></div><div class="lab-foot"><button class="x-cp" type="button" data-rm-copy>Copy variables</button><span class="lab-read">hue <b data-rm-hue>140</b></span></div></article>
 
-<article class="lab-card" data-widget="rp"><div class="lab-head"><span class="lab-num">11</span><span class="lab-name">Accent ramp</span><span class="lab-kind">colour</span></div><p class="lab-line">One hue, ten steps, and where each one goes on a 60/30/10 page. The reel rule that a screen keeps one accent ramp from a single hue.</p><div class="lab-body"><div class="x-row between"><span class="x-lbl">Hue</span><span class="x-val" data-rp-huev>152</span></div><input class="x-range" type="range" min="0" max="360" step="1" value="152" data-rp-hue aria-label="Hue"><div><div class="rp-bar" data-rp-bar></div><div class="rp-foot" data-rp-foot></div></div><div><div class="rp-use"><i data-rp-bg></i><i data-rp-surface></i><i data-rp-accent></i></div><div class="rp-key"><span>60 bg &middot; 100</span><span>30 surface &middot; 50</span><span>10 accent &middot; 800</span></div></div><div class="rp-read"><span class="x-lbl">step</span><b data-rp-sel>800</b><code data-rp-selhex>#2B7351</code><em data-rp-rate>AA 4.8:1</em></div></div><div class="lab-foot"><button class="x-cp" type="button" data-rp-copy>Copy variables</button><span class="lab-read">tap a step <b>rates and copies</b></span></div></article>
 
-<article class="lab-card" data-widget="sh"><div class="lab-head"><span class="lab-num">12</span><span class="lab-name">Shadow stack</span><span class="lab-kind">css</span></div><p class="lab-line">One elevation slider over three faint shadows instead of one big one. The shadow rule from the reels, made adjustable.</p><div class="lab-body"><div class="sh-stage"><div class="sh-card" data-sh-card><b>Project card</b><span>Shadow, rebuilt</span></div></div><div class="x-row between"><span class="x-lbl">Elevation</span><span class="x-val" data-sh-val>2.0</span></div><input class="x-range" type="range" min="0" max="4" step="0.25" value="2" data-sh-range aria-label="Elevation"><div class="x-code" data-sh-code></div></div><div class="lab-foot"><button class="x-cp" type="button" data-sh-copy>Copy box-shadow</button><span class="lab-read">layers <b>3</b></span></div></article>
+<article class="lab-card" data-widget="type"><div class="lab-head"><span class="lab-num">12</span><span class="lab-name">Type</span><span class="lab-kind">the page</span></div><p class="lab-line">Two dials and the page re-sets itself: the base size everything is measured from, and the ratio between the display line and the body. From the reel rule that every size snaps to one scale.</p><div class="lab-body"><div class="x-row between"><span class="x-lbl">Base</span><span class="x-val" data-ty-base>16px</span></div>
+<input class="x-range" type="range" min="14" max="20" step="1" value="16" data-ty-basein aria-label="Base font size">
+<div class="x-row between"><span class="x-lbl">Ratio</span><span class="x-val" data-ty-ratio>1.25</span></div>
+<input class="x-range" type="range" min="110" max="160" step="5" value="125" data-ty-ratioin aria-label="Display to body ratio">
+<p class="sp-note" data-ty-note>display 44px, card title 19px, body 16px.</p></div><div class="lab-foot"><button class="x-cp" type="button" data-ty-copy>Copy scale</button><span class="lab-read">snap <b>one scale</b></span></div></article>
+<article class="lab-card" data-widget="rhythm"><div class="lab-head"><span class="lab-num">13</span><span class="lab-name">Spacing</span><span class="lab-kind">the page</span></div><p class="lab-line">One dial sets the rhythm the whole page is spaced on: the gaps between cards, the padding inside them, and the space between rows. From the spacing reel, one scale and three sizes.</p><div class="lab-body"><div class="x-row between"><span class="x-lbl">Rhythm</span><span class="x-val" data-rs-v>16px</span></div>
+<input class="x-range" type="range" min="8" max="32" step="2" value="16" data-rs-in aria-label="Spacing rhythm">
+<p class="sp-note" data-rs-note>tight 10px, default 16px, section 32px.</p></div><div class="lab-foot"><button class="x-cp" type="button" data-rs-copy>Copy tokens</button><span class="lab-read">scale <b>one</b></span></div></article>
+<article class="lab-card" data-widget="corners"><div class="lab-head"><span class="lab-num">14</span><span class="lab-name">Corners</span><span class="lab-kind">the page</span></div><p class="lab-line">One dial rounds or squares every card on the page at once, and the surfaces inside them stay concentric: inner radius is the outer radius minus the padding. From the corners reel.</p><div class="lab-body"><div class="x-row between"><span class="x-lbl">Outer radius</span><span class="x-val" data-cn-v>20px</span></div>
+<input class="x-range" type="range" min="0" max="34" step="1" value="20" data-cn-in aria-label="Outer radius">
+<p class="sp-note" data-cn-note>inner = 20px - 12px padding = 8px.</p></div><div class="lab-foot"><button class="x-cp" type="button" data-cn-copy>Copy rule</button><span class="lab-read">concentric <b>corners</b></span></div></article>
+<article class="lab-card" data-widget="rp"><div class="lab-head"><span class="lab-num">15</span><span class="lab-name">Accent ramp</span><span class="lab-kind">colour</span></div><p class="lab-line">One hue, ten steps, and where each one goes on a 60/30/10 page. The reel rule that a screen keeps one accent ramp from a single hue.</p><div class="lab-body"><div class="x-row between"><span class="x-lbl">Hue</span><span class="x-val" data-rp-huev>152</span></div><input class="x-range" type="range" min="0" max="360" step="1" value="152" data-rp-hue aria-label="Hue"><div><div class="rp-bar" data-rp-bar></div><div class="rp-foot" data-rp-foot></div></div><div><div class="rp-use"><i data-rp-bg></i><i data-rp-surface></i><i data-rp-accent></i></div><div class="rp-key"><span>60 bg &middot; 100</span><span>30 surface &middot; 50</span><span>10 accent &middot; 800</span></div></div><div class="rp-read"><span class="x-lbl">step</span><b data-rp-sel>800</b><code data-rp-selhex>#2B7351</code><em data-rp-rate>AA 4.8:1</em></div></div><div class="lab-foot"><button class="x-cp" type="button" data-rp-copy>Copy variables</button><span class="lab-read">tap a step <b>rates and copies</b></span></div></article>
 
-<article class="lab-card" data-widget="rd"><div class="lab-head"><span class="lab-num">13</span><span class="lab-name">Nested radius</span><span class="lab-kind">layout</span></div><p class="lab-line">Outer radius and padding in, the inner radius out, so the corners sit concentric. The reel rule: inner = outer minus padding.</p><div class="lab-body"><div class="rd-stage"><div class="rd-outer" data-rd-outer><div class="rd-inner" data-rd-inner>inner</div></div></div><div class="x-row between"><span class="x-lbl">Outer radius</span><span class="x-val" data-rd-ov>28px</span></div><input class="x-range" type="range" min="0" max="44" step="1" value="28" data-rd-outer-in aria-label="Outer radius"><div class="x-row between"><span class="x-lbl">Padding</span><span class="x-val" data-rd-pv>16px</span></div><input class="x-range" type="range" min="0" max="28" step="1" value="16" data-rd-pad aria-label="Padding"><div class="lab-read" data-rd-out></div></div><div class="lab-foot"><button class="x-cp" type="button" data-rd-copy>Copy values</button><span class="lab-read">concentric <b>corners</b></span></div></article>
+<article class="lab-card" data-widget="sh"><div class="lab-head"><span class="lab-num">16</span><span class="lab-name">Shadow stack</span><span class="lab-kind">css</span></div><p class="lab-line">One elevation slider over three faint shadows instead of one big one. The shadow rule from the reels, made adjustable.</p><div class="lab-body"><div class="sh-stage"><div class="sh-card" data-sh-card><b>Project card</b><span>Shadow, rebuilt</span></div></div><div class="x-row between"><span class="x-lbl">Elevation</span><span class="x-val" data-sh-val>2.0</span></div><input class="x-range" type="range" min="0" max="4" step="0.25" value="2" data-sh-range aria-label="Elevation"><div class="x-code" data-sh-code></div></div><div class="lab-foot"><button class="x-cp" type="button" data-sh-copy>Copy box-shadow</button><span class="lab-read">layers <b>3</b></span></div></article>
 
-<article class="lab-card" data-widget="ok"><div class="lab-head"><span class="lab-num">14</span><span class="lab-name">Colour blend</span><span class="lab-kind">colour</span></div><p class="lab-line">The same two colours blended in sRGB and in OKLCH. The grey in the middle is the one the reel warns about, and it shows up in the lower bar.</p><div class="lab-body"><div class="x-row between"><span class="x-lbl">From and to</span><div class="ok-in"><input type="color" value="#1E5AA8" data-ok-a aria-label="First colour"><input type="color" value="#E8C24A" data-ok-b aria-label="Second colour"></div></div><div class="ok-grads"><div><div class="ok-g" data-ok-g-srgb></div><div class="ok-mid"><span>sRGB middle</span><i data-ok-mid-srgb></i><b class="x-num" data-ok-hex-srgb></b></div></div><div><div class="ok-g" data-ok-g-oklch></div><div class="ok-mid"><span>OKLCH middle</span><i data-ok-mid-oklch></i><b class="x-num" data-ok-hex-oklch></b></div></div></div></div><div class="lab-foot"><button class="x-cp" type="button" data-ok-copy>Copy gradient</button><span class="lab-read">12 stops <b>each</b></span></div></article>
+<article class="lab-card" data-widget="rd"><div class="lab-head"><span class="lab-num">17</span><span class="lab-name">Nested radius</span><span class="lab-kind">layout</span></div><p class="lab-line">Outer radius and padding in, the inner radius out, so the corners sit concentric. The reel rule: inner = outer minus padding.</p><div class="lab-body"><div class="rd-stage"><div class="rd-outer" data-rd-outer><div class="rd-inner" data-rd-inner>inner</div></div></div><div class="x-row between"><span class="x-lbl">Outer radius</span><span class="x-val" data-rd-ov>28px</span></div><input class="x-range" type="range" min="0" max="44" step="1" value="28" data-rd-outer-in aria-label="Outer radius"><div class="x-row between"><span class="x-lbl">Padding</span><span class="x-val" data-rd-pv>16px</span></div><input class="x-range" type="range" min="0" max="28" step="1" value="16" data-rd-pad aria-label="Padding"><div class="lab-read" data-rd-out></div></div><div class="lab-foot"><button class="x-cp" type="button" data-rd-copy>Copy values</button><span class="lab-read">concentric <b>corners</b></span></div></article>
 
-<article class="lab-card" data-widget="bl"><div class="lab-head"><span class="lab-num">15</span><span class="lab-name">Button maths</span><span class="lab-kind">component</span></div><p class="lab-line">Half an em of top padding, the sides worked out from the line height, an icon that stays put, and the four shadows that make a button look expensive. The button-padding reel and the premium-buttons reel, with the numbers live.</p><div class="lab-body"><div class="bm-stage"><button class="bm-btn" type="button" data-bm-btn><svg class="bm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg><span data-bm-label>Save changes</span><span class="bm-spin" data-bm-spin aria-hidden="true"></span></button></div>
+<article class="lab-card" data-widget="ok"><div class="lab-head"><span class="lab-num">18</span><span class="lab-name">Colour blend</span><span class="lab-kind">colour</span></div><p class="lab-line">The same two colours blended in sRGB and in OKLCH. The grey in the middle is the one the reel warns about, and it shows up in the lower bar.</p><div class="lab-body"><div class="x-row between"><span class="x-lbl">From and to</span><div class="ok-in"><input type="color" value="#1E5AA8" data-ok-a aria-label="First colour"><input type="color" value="#E8C24A" data-ok-b aria-label="Second colour"></div></div><div class="ok-grads"><div><div class="ok-g" data-ok-g-srgb></div><div class="ok-mid"><span>sRGB middle</span><i data-ok-mid-srgb></i><b class="x-num" data-ok-hex-srgb></b></div></div><div><div class="ok-g" data-ok-g-oklch></div><div class="ok-mid"><span>OKLCH middle</span><i data-ok-mid-oklch></i><b class="x-num" data-ok-hex-oklch></b></div></div></div></div><div class="lab-foot"><button class="x-cp" type="button" data-ok-copy>Copy gradient</button><span class="lab-read">12 stops <b>each</b></span></div></article>
+
+<article class="lab-card" data-widget="bl"><div class="lab-head"><span class="lab-num">19</span><span class="lab-name">Button maths</span><span class="lab-kind">component</span></div><p class="lab-line">Half an em of top padding, the sides worked out from the line height, an icon that stays put, and the four shadows that make a button look expensive. The button-padding reel and the premium-buttons reel, with the numbers live.</p><div class="lab-body"><div class="bm-stage"><button class="bm-btn" type="button" data-bm-btn><svg class="bm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg><span data-bm-label>Save changes</span><span class="bm-spin" data-bm-spin aria-hidden="true"></span></button></div>
 <div class="x-row between"><span class="x-lbl">Label</span><span class="x-val" data-bm-fs>15px</span></div>
 <input class="x-range" type="range" min="12" max="24" step="1" value="15" data-bm-size aria-label="Font size">
 <input class="bm-text" type="text" value="Save changes" data-bm-input aria-label="Button label" spellcheck="false">
@@ -713,7 +746,7 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
 <div class="bm-math"><span>top <b data-bm-top>7.5px</b></span><span>sides <b data-bm-side>10.9px</b></span><span>icon <b data-bm-icon>-3.4px</b></span></div>
 <p class="sp-note" data-bm-note>sides = top + (line height - cap height) / 2, so 7.5 + 3.4 = 10.9px.</p></div><div class="lab-foot"><span class="lab-read">tap target <b data-bm-h>--</b></span></div></article>
 
-<article class="lab-card" data-widget="sp"><div class="lab-head"><span class="lab-num">16</span><span class="lab-name">Spacing rhythm</span><span class="lab-kind">layout</span></div><p class="lab-line">One scale of 4, 8, 16, 24, 32, 48; gaps inside a group smaller than gaps between groups; padding that follows the type size. The spacing reel, with the 8px grid to check against.</p><div class="lab-body">
+<article class="lab-card" data-widget="sp"><div class="lab-head"><span class="lab-num">20</span><span class="lab-name">Spacing rhythm</span><span class="lab-kind">layout</span></div><p class="lab-line">One scale of 4, 8, 16, 24, 32, 48; gaps inside a group smaller than gaps between groups; padding that follows the type size. The spacing reel, with the 8px grid to check against.</p><div class="lab-body">
 <div class="sp-demo" data-sp-demo>
   <div class="sp-group"><span class="sp-lab">Revenue</span><div class="sp-field">Label and its field</div></div>
   <div class="sp-group"><span class="sp-lab">Retention</span><div class="sp-field">Second group</div></div>
@@ -726,7 +759,7 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
 <p class="sp-note" data-sp-note>8 inside, 32 between. The eye groups them without a divider.</p>
 </div><div class="lab-foot"><span class="lab-read">scale <b>4 8 16 24 32 48</b></span></div></article>
 
-<article class="lab-card" data-widget="fl"><div class="lab-head"><span class="lab-num">17</span><span class="lab-name">Floating label</span><span class="lab-kind">input</span></div><p class="lab-line">The label lifts on focus and the underline grows from the middle, both from :focus-within. The inputs reel: two rules, no JavaScript.</p><div class="lab-body">
+<article class="lab-card" data-widget="fl"><div class="lab-head"><span class="lab-num">21</span><span class="lab-name">Floating label</span><span class="lab-kind">input</span></div><p class="lab-line">The label lifts on focus and the underline grows from the middle, both from :focus-within. The inputs reel: two rules, no JavaScript.</p><div class="lab-body">
 <label class="fl-field" data-fl>
   <input class="fl-input" type="text" placeholder=" " aria-label="Email address" data-fl-input>
   <span class="fl-label">Email address</span>
@@ -736,7 +769,7 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
 <p class="sp-note">Focus the field, then type and blur: the label lifts on :focus-within and stays up while there is text.</p>
 </div><div class="lab-foot"><span class="lab-read">two rules <b>no JS</b></span></div></article>
 
-<article class="lab-card" data-widget="sl"><div class="lab-head"><span class="lab-num">18</span><span class="lab-name">Material slider</span><span class="lab-kind">component</span></div><p class="lab-line">A 16px track, a 4 by 44 handle, 6px gaps, and a real range input on top so the keyboard still works. The material-slider recipe from the six pure-CSS details reel.</p><div class="lab-body">
+<article class="lab-card" data-widget="sl"><div class="lab-head"><span class="lab-num">22</span><span class="lab-name">Material slider</span><span class="lab-kind">component</span></div><p class="lab-line">A 16px track, a 4 by 44 handle, 6px gaps, and a real range input on top so the keyboard still works. The material-slider recipe from the six pure-CSS details reel.</p><div class="lab-body">
 <div class="sl-wrap" data-sl>
   <div class="sl-track"><div class="sl-fill" data-sl-fill></div><div class="sl-handle" data-sl-handle></div></div>
   <input class="sl-input" type="range" min="0" max="100" step="1" value="40" data-sl-in aria-label="Slider value">
@@ -745,7 +778,7 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
 <p class="sp-note">16px track, a 4 by 44 handle, a 6px gap at each end, and the real input sits on top so the arrow keys still work.</p>
 </div><div class="lab-foot"><span class="lab-read">track <b>16px</b></span></div></article>
 
-<article class="lab-card" data-widget="sq"><div class="lab-head"><span class="lab-num">19</span><span class="lab-name">Squircle corners</span><span class="lab-kind">css</span></div><p class="lab-line">corner-shape: superellipse(2) gives the corner Apple uses: round is 1, squircle 2, bevel 0, scoop -1. From the six pure-CSS details reel, which warns to check support first.</p><div class="lab-body">
+<article class="lab-card" data-widget="sq"><div class="lab-head"><span class="lab-num">23</span><span class="lab-name">Squircle corners</span><span class="lab-kind">css</span></div><p class="lab-line">corner-shape: superellipse(2) gives the corner Apple uses: round is 1, squircle 2, bevel 0, scoop -1. From the six pure-CSS details reel, which warns to check support first.</p><div class="lab-body">
 <div class="sq-stage">
   <div class="sq-box" data-sq-box></div>
 </div>
@@ -755,9 +788,9 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
 <p class="sp-note" data-sq-note>corner-shape: superellipse(2).</p>
 </div><div class="lab-foot"><span class="lab-read">support <b data-sq-sup>checking</b></span></div></article>
 
-<article class="lab-card" data-widget="ms"><div class="lab-head"><span class="lab-num">20</span><span class="lab-name">Cut shapes</span><span class="lab-kind">creative</span></div><p class="lab-line">A tile and two avatars cut into Material's shapes with an SVG mask rather than a polygon. From the mask reel; each shape is one line of CSS.</p><div class="lab-body"><div class="ms-view"><div class="ms-tile" data-ms-tile>PR</div><div><div class="x-row" style="gap:.4rem"><span class="ms-av" data-ms-av1>DS</span><span class="ms-av" data-ms-av2>ML</span></div><div class="ms-chips" data-ms-chips style="margin-top:.4rem"></div></div></div></div><div class="lab-foot"><button class="x-cp" type="button" data-ms-copy>Copy mask</button><span class="lab-read">mask <b>not clip-path</b></span></div></article>
+<article class="lab-card" data-widget="ms"><div class="lab-head"><span class="lab-num">24</span><span class="lab-name">Cut shapes</span><span class="lab-kind">creative</span></div><p class="lab-line">A tile and two avatars cut into Material's shapes with an SVG mask rather than a polygon. From the mask reel; each shape is one line of CSS.</p><div class="lab-body"><div class="ms-view"><div class="ms-tile" data-ms-tile>PR</div><div><div class="x-row" style="gap:.4rem"><span class="ms-av" data-ms-av1>DS</span><span class="ms-av" data-ms-av2>ML</span></div><div class="ms-chips" data-ms-chips style="margin-top:.4rem"></div></div></div></div><div class="lab-foot"><button class="x-cp" type="button" data-ms-copy>Copy mask</button><span class="lab-read">mask <b>not clip-path</b></span></div></article>
 
-<article class="lab-card" data-widget="ba"><div class="lab-head"><span class="lab-num">21</span><span class="lab-name">Twenty tells</span><span class="lab-kind">review</span></div><p class="lab-line">Every tell from the AI-made-page reel on one card: tap a tell to switch it off and the mock cleans up, then kill all twenty. From the reel that names them, and the six-step rebuild that followed.</p><div class="lab-body"><div class="ba-stage"><div class="ba-mock" data-ba-mock>
+<article class="lab-card" data-widget="ba"><div class="lab-head"><span class="lab-num">25</span><span class="lab-name">Twenty tells</span><span class="lab-kind">review</span></div><p class="lab-line">Every tell from the AI-made-page reel on one card: tap a tell to switch it off and the mock cleans up, then kill all twenty. From the reel that names them, and the six-step rebuild that followed.</p><div class="lab-body"><div class="ba-stage"><div class="ba-mock" data-ba-mock>
 <div class="ba-glow" data-tell="11"></div>
 <span class="ba-num" data-tell="9">01</span>
 <span class="ba-pill" data-tell="15">New</span>
@@ -778,16 +811,22 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
 </section>
 <section class="pv-panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
 <div class="pv-grid">
+<article class="lab-card" data-widget="motion"><div class="lab-head"><span class="lab-num">26</span><span class="lab-name">Motion</span><span class="lab-kind">the page</span></div><p class="lab-line">Set the curve and the duration and every transition on the page follows it, so you feel it on the tabs, the cards and the buttons rather than in a box. The reel curve is cubic-bezier(.22, 1, .36, 1).</p><div class="lab-body"><div class="x-row between"><span class="x-lbl">Land soft</span><span class="x-val" data-mt-ease>ease</span></div>
+<input class="x-range" type="range" min="0" max="100" step="1" value="0" data-mt-easein aria-label="Curve">
+<div class="x-row between"><span class="x-lbl">Duration</span><span class="x-val" data-mt-dur>300ms</span></div>
+<input class="x-range" type="range" min="80" max="600" step="10" value="300" data-mt-durin aria-label="Duration">
+<p class="sp-note" data-mt-note>Hover a card or switch tabs to feel it.</p></div><div class="lab-foot"><button class="x-cp" type="button" data-mt-copy>Copy transition</button><span class="lab-read">all <b>transitions</b></span></div></article>
 
-<article class="lab-card" data-widget="r3"><div class="lab-head"><span class="lab-num">22</span><span class="lab-name">3D ring</span><span class="lab-kind">motion</span></div><p class="lab-line">Eight panels on a ring, spun by dragging. A parent with preserve-3d and one rotateY per panel, from the carousel reel.</p><div class="lab-body"><div class="r3-view" data-r3-view><div class="r3-stage" data-r3-stage></div></div><div class="r3-nav"><button class="x-cp" type="button" data-r3-prev aria-label="Spin left">&#8592;</button><button class="x-cp" type="button" data-r3-next aria-label="Spin right">&#8594;</button></div></div><div class="lab-foot"><span class="lab-read">panels <b>8</b></span><span class="lab-read">drag <b>to spin</b></span></div></article>
 
-<article class="lab-card" data-widget="wv"><div class="lab-head"><span class="lab-num">23</span><span class="lab-name">Wave loader</span><span class="lab-kind">motion</span></div><p class="lab-line">A wave cut out of the bar with a mask and moved exactly one wave per loop, so the seam never shows. From the wavy-loading-bar reel.</p><div class="lab-body"><div class="wv-bar"><div class="wv-fill" data-wv-fill></div></div><div class="x-row between"><button class="x-cp" type="button" data-wv-run>Run</button><span class="lab-read">progress <b data-wv-p>0%</b></span></div></div><div class="lab-foot"><span class="lab-read">mask <b>20px</b></span><span class="lab-read">step <b>one wave</b></span></div></article>
+<article class="lab-card" data-widget="r3"><div class="lab-head"><span class="lab-num">27</span><span class="lab-name">3D ring</span><span class="lab-kind">motion</span></div><p class="lab-line">Eight panels on a ring, spun by dragging. A parent with preserve-3d and one rotateY per panel, from the carousel reel.</p><div class="lab-body"><div class="r3-view" data-r3-view><div class="r3-stage" data-r3-stage></div></div><div class="r3-nav"><button class="x-cp" type="button" data-r3-prev aria-label="Spin left">&#8592;</button><button class="x-cp" type="button" data-r3-next aria-label="Spin right">&#8594;</button></div></div><div class="lab-foot"><span class="lab-read">panels <b>8</b></span><span class="lab-read">drag <b>to spin</b></span></div></article>
 
-<article class="lab-card" data-widget="gb"><div class="lab-head"><span class="lab-num">24</span><span class="lab-name">Border spin</span><span class="lab-kind">css</span></div><p class="lab-line">A gradient that paints only the border and turns, with the middle still see-through. The border-area trick from the reels, plus the fallback it needs today.</p><div class="lab-body"><div class="gb-stage"><button class="gb-btn" type="button" data-gb-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>Get the template</button></div><div class="x-seg" data-gb-seg><button type="button" data-gb="new" class="on">border-area</button><button type="button" data-gb="old">Fallback</button></div></div><div class="lab-foot"><span class="lab-read">support <b data-gb-support>checking</b></span><span class="lab-read">angle <b>360deg</b></span></div></article>
+<article class="lab-card" data-widget="wv"><div class="lab-head"><span class="lab-num">28</span><span class="lab-name">Wave loader</span><span class="lab-kind">motion</span></div><p class="lab-line">A wave cut out of the bar with a mask and moved exactly one wave per loop, so the seam never shows. From the wavy-loading-bar reel.</p><div class="lab-body"><div class="wv-bar"><div class="wv-fill" data-wv-fill></div></div><div class="x-row between"><button class="x-cp" type="button" data-wv-run>Run</button><span class="lab-read">progress <b data-wv-p>0%</b></span></div></div><div class="lab-foot"><span class="lab-read">mask <b>20px</b></span><span class="lab-read">step <b>one wave</b></span></div></article>
 
-<article class="lab-card" data-widget="hc"><div class="lab-head"><span class="lab-num">25</span><span class="lab-name">Hold to confirm</span><span class="lab-kind">pattern</span></div><p class="lab-line">Press and hold for a second; let go early and nothing happens. The hold-to-confirm button from React Bits, rebuilt without React.</p><div class="lab-body"><div class="hc-stage"><button class="hc-btn" type="button" data-hc-btn aria-label="Hold for one second to delete"><svg class="hc-ring" viewBox="0 0 62 62" aria-hidden="true"><circle class="hc-bg" cx="31" cy="31" r="29.5"/><circle class="hc-fg" cx="31" cy="31" r="29.5" data-hc-ring/></svg><svg class="hc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9.5 7V5.2h5V7"/><path d="M6.4 7l.8 12.1h9.6L17.6 7"/><path d="M10.4 10.6v5.6M13.6 10.6v5.6"/></svg></button><div class="hc-txt"><b data-hc-title>Delete project</b><span data-hc-msg>Hold the button for one second.</span></div></div></div><div class="lab-foot"><span class="lab-read">hold <b>1.0s</b></span><span class="lab-read">release <b>cancels</b></span></div></article>
+<article class="lab-card" data-widget="gb"><div class="lab-head"><span class="lab-num">29</span><span class="lab-name">Border spin</span><span class="lab-kind">css</span></div><p class="lab-line">A gradient that paints only the border and turns, with the middle still see-through. The border-area trick from the reels, plus the fallback it needs today.</p><div class="lab-body"><div class="gb-stage"><button class="gb-btn" type="button" data-gb-btn><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>Get the template</button></div><div class="x-seg" data-gb-seg><button type="button" data-gb="new" class="on">border-area</button><button type="button" data-gb="old">Fallback</button></div></div><div class="lab-foot"><span class="lab-read">support <b data-gb-support>checking</b></span><span class="lab-read">angle <b>360deg</b></span></div></article>
 
-<article class="lab-card" data-widget="fb"><div class="lab-head"><span class="lab-num">26</span><span class="lab-name">Unfolding FAB</span><span class="lab-kind">motion</span></div><p class="lab-line">Pills unfold upward with a bounce: @starting-style gives them a before, allow-discrete makes display wait for the transition, and one stagger per item. The FAB reel.</p><div class="lab-body"><div class="fb-stage">
+<article class="lab-card" data-widget="hc"><div class="lab-head"><span class="lab-num">30</span><span class="lab-name">Hold to confirm</span><span class="lab-kind">pattern</span></div><p class="lab-line">Press and hold for a second; let go early and nothing happens. The hold-to-confirm button from React Bits, rebuilt without React.</p><div class="lab-body"><div class="hc-stage"><button class="hc-btn" type="button" data-hc-btn aria-label="Hold for one second to delete"><svg class="hc-ring" viewBox="0 0 62 62" aria-hidden="true"><circle class="hc-bg" cx="31" cy="31" r="29.5"/><circle class="hc-fg" cx="31" cy="31" r="29.5" data-hc-ring/></svg><svg class="hc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9.5 7V5.2h5V7"/><path d="M6.4 7l.8 12.1h9.6L17.6 7"/><path d="M10.4 10.6v5.6M13.6 10.6v5.6"/></svg></button><div class="hc-txt"><b data-hc-title>Delete project</b><span data-hc-msg>Hold the button for one second.</span></div></div></div><div class="lab-foot"><span class="lab-read">hold <b>1.0s</b></span><span class="lab-read">release <b>cancels</b></span></div></article>
+
+<article class="lab-card" data-widget="fb"><div class="lab-head"><span class="lab-num">31</span><span class="lab-name">Unfolding FAB</span><span class="lab-kind">motion</span></div><p class="lab-line">Pills unfold upward with a bounce: @starting-style gives them a before, allow-discrete makes display wait for the transition, and one stagger per item. The FAB reel.</p><div class="lab-body"><div class="fb-stage">
 <div class="fb-pills" data-fb-pills>
 <button class="fb-pill" type="button" style="--i:0">New note</button>
 <button class="fb-pill" type="button" style="--i:1">Upload</button>
@@ -797,7 +836,7 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
 </div>
 <p class="sp-note">The pills are display: none until the button is pressed. @starting-style supplies the before values, allow-discrete holds display open for the transition, and the delay is 45ms per item.</p></div><div class="lab-foot"><span class="lab-read">stagger <b>45ms</b></span></div></article>
 
-<article class="lab-card" data-widget="fr"><div class="lab-head"><span class="lab-num">27</span><span class="lab-name">Frosted panel</span><span class="lab-kind">surface</span></div><p class="lab-line">A half-transparent panel with backdrop-filter and saturate(1.4), the Android 17 blur. Switch it to filter and the panel text blurs with it. From the Android blur reel.</p><div class="lab-body"><div class="fr-stage">
+<article class="lab-card" data-widget="fr"><div class="lab-head"><span class="lab-num">32</span><span class="lab-name">Frosted panel</span><span class="lab-kind">surface</span></div><p class="lab-line">A half-transparent panel with backdrop-filter and saturate(1.4), the Android 17 blur. Switch it to filter and the panel text blurs with it. From the Android blur reel.</p><div class="lab-body"><div class="fr-stage">
 <div class="fr-bg" aria-hidden="true"><span>40</span><span>60</span><span>80</span><span>20</span><span>100</span><span>70</span></div>
 <div class="fr-panel" data-fr-panel><b>Volume</b><i>40%</i><p>The panel blurs what is behind it, not itself.</p></div>
 </div>
@@ -806,7 +845,7 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
 
 </div>
 </section>
-<p class="pv-foot">Twenty-seven cards in three tabs. Reset on the palette card returns the page to its original colours and font.</p>
+<p class="pv-foot">32 cards in three tabs. Reset on the palette card returns the page to its original colours and font.</p>
 </main>
 <script>
 (function () {
@@ -2594,9 +2633,170 @@ canvas.lab-canvas{width:100%;display:block;border-radius:10px}
     });
   }
 
+
+  /* ---------------- 11 ramp: one hue repaints the page ---------------- */
+  function hueOf(hex) {
+    var c = hex.replace('#', '');
+    if (c.length === 3) c = c[0] + c[0] + c[1] + c[1] + c[2] + c[2];
+    var r = parseInt(c.slice(0, 2), 16) / 255, g = parseInt(c.slice(2, 4), 16) / 255, b = parseInt(c.slice(4, 6), 16) / 255;
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, h = 0;
+    if (!d) return 0;
+    if (mx === r) h = ((g - b) / d) % 6; else if (mx === g) h = (b - r) / d + 2; else h = (r - g) / d + 4;
+    h *= 60; return (h + 360) % 360;
+  }
+  function initRAMP(card) {
+    var band = $('[data-rm-band]', card), pin = $('[data-rm-pin]', card), steps = $('[data-rm-steps]', card);
+    var hueEl = $('[data-rm-hue]', card), copy = $('[data-rm-copy]', card);
+    var L = [97, 94, 88, 79, 68, 56, 45, 35, 26, 17], S = [26, 34, 44, 50, 54, 54, 50, 46, 40, 34];
+    var NAME = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900];
+    var hue = 140, hexes = [], drag = false;
+    var stops = [];
+    for (var i = 0; i <= 12; i++) stops.push('hsl(' + (i * 30) + ' 62% 52%)');
+    band.style.background = 'linear-gradient(90deg,' + stops.join(',') + ')';
+    function draw(paint) {
+      hexes = L.map(function (l, i) { return hsl2hex(hue, S[i], l); });
+      steps.innerHTML = hexes.map(function (c, i) {
+        return '<div class="rm-step" data-hex="' + c.toUpperCase() + '" style="background:' + c + ';color:' + inkOn(c) + '"><b>' + NAME[i] + '</b></div>';
+      }).join('');
+      $$('.rm-step', steps).forEach(function (el) {
+        el.addEventListener('click', function () { copyText(el.getAttribute('data-hex')); });
+      });
+      pin.style.left = (hue / 360 * 100) + '%';
+      hueEl.textContent = Math.round(hue) + '\u00B0';
+      band.setAttribute('aria-valuenow', String(Math.round(hue)));
+      var roles = { bg: hexes[1], card: hexes[0], accent: hexes[8] };
+      $$('[data-rm-role]', card).forEach(function (el) { el.style.background = roles[el.getAttribute('data-rm-role')]; });
+      if (paint) apply();
+    }
+    function apply() {
+      var r = document.documentElement.style;
+      var v = {
+        '--bg-cream': hexes[1], '--bg-warm-card': hexes[0], '--bg-surface': hexes[2],
+        '--accent-moss': hexes[8], '--accent-moss-light': hexes[6], '--accent-moss-soft': hexes[2],
+        '--accent-gold': hsl2hex(hue + 137.508, 50, 56), '--accent-amber': hsl2hex(hue + 137.508, 54, 48),
+        '--text-main': hexes[9], '--text-muted': hsl2hex(hue, 18, 34), '--text-subtle': hsl2hex(hue, 14, 46),
+        '--border-warm': hsl2hex(hue, 26, 86), '--border-subtle': hsl2hex(hue, 22, 91)
+      };
+      Object.keys(v).forEach(function (k) { r.setProperty(k, v[k]); });
+    }
+    function setHue(h) { hue = ((h % 360) + 360) % 360; draw(true); }
+    function fromEvent(e) { var b = band.getBoundingClientRect(); return Math.max(0, Math.min(360, (e.clientX - b.left) / b.width * 360)); }
+    band.addEventListener('pointerdown', function (e) { drag = true; try { band.setPointerCapture(e.pointerId); } catch (err) { } setHue(fromEvent(e)); });
+    band.addEventListener('pointermove', function (e) { if (drag) setHue(fromEvent(e)); });
+    band.addEventListener('pointerup', function () { drag = false; });
+    band.addEventListener('pointercancel', function () { drag = false; });
+    band.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); setHue(hue - 4); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); setHue(hue + 4); }
+    });
+    var acc = getComputedStyle(document.documentElement).getPropertyValue('--accent-moss').trim();
+    if (acc) hue = hueOf(acc);
+    draw(false);
+    copyBtn(copy, function () {
+      return ':root {\n' + NAME.map(function (n, i) { return '  --ramp-' + n + ': ' + hexes[i].toUpperCase() + ';'; }).join('\n') + '\n}';
+    });
+  }
+
+
+  /* ---------------- 12 type: base and ratio on the page ---------------- */
+  function initTYPE(card) {
+    var baseIn = $('[data-ty-basein]', card), ratioIn = $('[data-ty-ratioin]', card);
+    var baseOut = $('[data-ty-base]', card), ratioOut = $('[data-ty-ratio]', card);
+    var note = $('[data-ty-note]', card), copy = $('[data-ty-copy]', card);
+    var root = document.documentElement;
+    function draw() {
+      var base = +baseIn.value, ratio = (+ratioIn.value) / 100;
+      root.style.setProperty('--lab-base', base + 'px');
+      root.style.setProperty('--lab-ratio', String(ratio));
+      baseOut.textContent = base + 'px';
+      ratioOut.textContent = ratio.toFixed(2);
+      var h1 = document.querySelector('.pv h1'), body = document.querySelector('.pv-intro'), name = document.querySelector('.lab-name');
+      var px = function (el) { return el ? Math.round(parseFloat(getComputedStyle(el).fontSize)) : 0; };
+      note.textContent = 'display ' + px(h1) + 'px, card title ' + px(name) + 'px, body ' + px(body) + 'px.';
+    }
+    baseIn.addEventListener('input', draw); ratioIn.addEventListener('input', draw);
+    copyBtn(copy, function () {
+      var base = +baseIn.value, ratio = (+ratioIn.value) / 100;
+      return 'html { font-size: ' + base + 'px; }\n\n/* every size below is on one scale, ratio ' + ratio.toFixed(2) + ' */\n:root { --type-base: ' + base + 'px; --type-ratio: ' + ratio.toFixed(2) + '; }';
+    });
+    var m = getComputedStyle(root).fontSize;
+    if (m) baseIn.value = Math.round(parseFloat(m));
+    draw();
+  }
+
+  /* ---------------- 13 spacing: one rhythm for the page ---------------- */
+  function initRHYTHM(card) {
+    var dial = $('[data-rs-in]', card), out = $('[data-rs-v]', card), note = $('[data-rs-note]', card), copy = $('[data-rs-copy]', card);
+    var root = document.documentElement;
+    function vals() { var s = +dial.value; return { s: s, tight: Math.round(s * 0.65), def: s, sec: s * 2 }; }
+    function draw() {
+      var v = vals();
+      root.style.setProperty('--lab-space', v.s + 'px');
+      out.textContent = v.s + 'px';
+      note.textContent = 'tight ' + v.tight + 'px, default ' + v.def + 'px, section ' + v.sec + 'px.';
+    }
+    dial.addEventListener('input', draw);
+    copyBtn(copy, function () {
+      var v = vals();
+      return ':root {\n  --space-tight: ' + v.tight + 'px;\n  --space: ' + v.def + 'px;\n  --space-section: ' + v.sec + 'px;\n}';
+    });
+    var g = document.querySelector('.pv-grid');
+    if (g) { var gap = parseFloat(getComputedStyle(g).gap || getComputedStyle(g).rowGap); if (gap) dial.value = Math.round(gap); }
+    draw();
+  }
+
+  /* ---------------- 14 corners: one radius for every card ---------------- */
+  function initCORNERS(card) {
+    var dial = $('[data-cn-in]', card), out = $('[data-cn-v]', card), note = $('[data-cn-note]', card), copy = $('[data-cn-copy]', card);
+    var root = document.documentElement;
+    function draw() {
+      var r = +dial.value, inner = Math.max(0, r - 12);
+      root.style.setProperty('--lab-radius', r + 'px');
+      out.textContent = r + 'px';
+      note.textContent = 'inner = ' + r + 'px - 12px padding = ' + inner + 'px.';
+    }
+    dial.addEventListener('input', draw);
+    copyBtn(copy, function () {
+      var r = +dial.value;
+      return '.card { border-radius: ' + r + 'px; padding: 12px; }\n.card .inside { border-radius: max(0px, calc(' + r + 'px - 12px)); }';
+    });
+    var c = document.querySelector('.lab-card');
+    if (c) { var rad = parseFloat(getComputedStyle(c).borderRadius); if (rad) dial.value = Math.round(rad); }
+    draw();
+  }
+
+  /* ---------------- 23 motion: one curve for every transition ---------------- */
+  function initMOTION(card) {
+    var easeIn = $('[data-mt-easein]', card), durIn = $('[data-mt-durin]', card);
+    var easeOut = $('[data-mt-ease]', card), durOut = $('[data-mt-dur]', card);
+    var note = $('[data-mt-note]', card), copy = $('[data-mt-copy]', card);
+    var root = document.documentElement;
+    function curve() {
+      var t = (+easeIn.value) / 100;
+      var x1 = 0.25 + (0.22 - 0.25) * t, y1 = 0.10 + (1.00 - 0.10) * t;
+      var x2 = 0.25 + (0.36 - 0.25) * t, y2 = 1;
+      return 'cubic-bezier(' + x1.toFixed(2) + ', ' + y1.toFixed(2) + ', ' + x2.toFixed(2) + ', ' + y2.toFixed(2) + ')';
+    }
+    function draw() {
+      var c = curve(), d = +durIn.value;
+      root.style.setProperty('--lab-ease', c);
+      root.style.setProperty('--lab-dur', d + 'ms');
+      easeOut.textContent = (+easeIn.value === 0) ? 'ease' : c;
+      durOut.textContent = d + 'ms';
+      note.textContent = (+easeIn.value === 0)
+        ? 'The browser ease, which is what the page shipped with. Drag right to land softer.'
+        : 'Hover a card or switch tabs to feel it on the whole page.';
+    }
+    easeIn.addEventListener('input', draw); durIn.addEventListener('input', draw);
+    copyBtn(copy, function () {
+      return 'transition: all ' + (+durIn.value) + 'ms ' + curve() + ';';
+    });
+    draw();
+  }
+
   /* ---------------- boot ---------------- */
   var inits = {
-    ts: initTS, rp: initRP, sh: initSH, rd: initRD, bl: initBM, ez: initEZ, ok: initOK,
+    ts: initTS, ramp: initRAMP, type: initTYPE, rhythm: initRHYTHM, corners: initCORNERS, motion: initMOTION, rp: initRP, sh: initSH, rd: initRD, bl: initBM, ez: initEZ, ok: initOK,
     cpl: initCPL, hc: initHC, to: initTO,
     cu: initCU, mq: initMQ, r3: initR3, sdr: initSDR, wv: initWV, gb: initGB, sx: initSX,
     ba: initBA, st: initST, fb: initFB, fr: initFR, ms: initMS
